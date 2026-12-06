@@ -111,7 +111,7 @@ The code looks like the below and can be downloaded in Python, TypeScript and .N
 
 You can reuse your cloned voice when you come to the Generate speech page again on Google AI Studio from the `Custom voices` section.
 
-There you have it: cloning your own voice and using it to generate speech from any text is easy. 
+There you have it: cloning your own voice and using it to generate speech from any text is easy. If your end goal is a video rather than an audio file, VEED's [AI clone](https://www.veed.io/tools/ai-clone) is another option that pairs a clone of your voice with an on-screen version of you to present your script.
 
 ## Conclusion
 
