@@ -183,7 +183,9 @@ The model will reply. You can also configure the models by clicking the `setting
 
 <img class="center" src="/images/ollama-docker-compose/10open-webui-ollama-configs.jpg" loading="lazy" title="You can change Ollama configs on Open WebUI interface" alt="You can change Ollama configs on Open WebUI interface">
 
-You now have your mini chatGPT running locally. Since it is Ollama and the model has been downloaded, it can run even without the internet on a plane. Depending on the resources available, such as disk space, CPU/GPU, and memory, you can download other models, such as Llama, Microsoft Phi, Gemma 2, or DeepSeek, from Ollama’s [model registry](https://ollama.com/search). 
+You now have your mini chatGPT running locally. Since it is Ollama and the model has been downloaded, it can run even without the internet on a plane. Depending on the resources available, such as disk space, CPU/GPU, and memory, you can download other models, such as Llama, Microsoft Phi, Gemma 2, or DeepSeek, from Ollama’s [model registry](https://ollama.com/search).
+
+If you frequently travel or work in places with limited internet connectivity, Atomic Chat is another option for running [offline AI](https://atomic.chat/offline-ai) on your laptop. It allows you to interact with locally downloaded language models through a desktop interface without having to configure Docker containers.
 
 ## The docker images are huge
 
