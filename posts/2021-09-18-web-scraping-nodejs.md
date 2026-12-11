@@ -60,6 +60,8 @@ The second set of websites are mainly the Single Page Applications (SPA) that ar
 
 You can use [Bright data](https://brightdata.grsm.io/gva84uxcbadg) to scarpe data from multiple sources. It also has proxy to make web scraping even more easier.
 
+You can also make use of [static residential proxies](https://www.proxy-cheap.com/services/static-residential-proxies) to prevent your IP address from getting blocked when doing web scraping.
+
 ### Axios and Cheerio for Node.js web scraping
 
 Prior to writing some code to scrape out information. It is best we analyze some patterns that will make our work easier. There are two main things to consider while scraping content, they are the URL and the structure of the page(s) you want to scrape the information out of. URLs have patten, in our example, if you search for rental properties on Domain the URL with postcode looks like: `https://www.domain.com.au/rent/?postcode=2000&excludedeposittaken=1` so 2000 is the postcode part that can be changed to any valid postal code in Australia and it will work.
