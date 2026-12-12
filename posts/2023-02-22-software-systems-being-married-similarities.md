@@ -7,7 +7,7 @@ tags:
 - Software Engineering
 cover: "/images/software-systems-marriages/01software-systems-marriages.jpg"
 pagetitle: 5 similarities between software systems and being married (read with a pinch of salt)
-description: In this fun light hearted read, you will learn about 5 common things between software systems and marital relationship.
+description: In this fun light hearted read, you will learn about 5 common things between software systems and marital relationships.
 keywords: software systems
 ---
 Software systems and marriages have many things in common and there are differences too. In this post, you will learn about 5 things that are similar in both software systems and marriages, let’s get going!
@@ -23,7 +23,7 @@ Software systems and marriages have many things in common and there are differen
     * [Housekeeping is essential](#housekeeping-is-essential)
     * [CAP theorem - marriage version](#cap-theorem---marriage-version)
     * [Try new things but never forget the basics](#try-new-things-but-never-forget-the-basics)
-    * [Union of 2 families not 2 just individuals](#union-of-2-families-not-just-2-individuals)
+    * [Union of 2 families not just 2 individuals](#union-of-2-families-not-just-2-individuals)
 * [Other common things](#other-common-things)
 * [Conclusion](#conclusion)
 
@@ -37,7 +37,7 @@ I have been writing software professionally for more than 15 years now and have 
 
 Both new software systems and new marriages seem to work well for the first 2 years or a bit less. You are permitted to call it the [honeymoon phase](https://www.brides.com/honeymoon-phase-5097161) at your own risk. Then the friction and rust start to appear. 
 
-Every software ever written has a life. The average software engineer like us writes software that works well for around 5 years then it has its own share of problems. The first 1-2 years it will have fewer issues. Issues are less  also because the data the software has to deal with is less for the first couple of years. 
+Every software ever written has a life. The average software engineer like us writes software that works well for around 5 years then it has its own share of problems. The first 1-2 years it will have fewer issues. Issues are less also because the data the software has to deal with is less for the first couple of years. 
 
 The problems usually start with being tagged as “legacy” software after a couple of years. After 5+ years, some software systems are barely breathing but more oxygen (resources) are pumped to them to keep them functioning. 
 
@@ -50,8 +50,8 @@ You might be asking how it is common with marriages, look at a couple who marrie
 ### Housekeeping is essential
 
 Housekeeping is essential in both marriages and software systems. For example, in software systems, you should periodically upgrade dependencies.
-if you do not periodically upgrade your dependencies managed by a package manager like NPM, Composer, PIP, etc then when the time comes to upgrade,
-many of these packages at once it becomes a big headache. 
+If you do not periodically upgrade your dependencies managed by a package manager like NPM, Composer, PIP, etc., then when the time comes to upgrade
+many of these packages at once, it becomes a big headache. 
 
 The same thing happens with other things in software systems like the version of your language/runtime or framework not being updated for long. Some code refactoring or rewriting (read tech debt) left as is for a long time. All these are bad housekeeping practices that will bite you soon. The issue is exacerbated when you have an issue and these kinds of issues become a blocker to solving the issue.
 
@@ -61,7 +61,7 @@ Not doing the housekeeping chores in the house will breed the same problems. Yes
 
 ### CAP theorem - marriage version
 
-In software systems, for data stores, there is a popular theorem abbreviated as [CAP Theorem](https://www.educative.io/blog/what-is-cap-theorem) by Eric Brewer.  The CAP here stands for Consistency, Availability, and Partition tolerance and the theorem states you can have 2 of these three. So either CA, CP, or AP. 
+In software systems, for data stores, there is a popular theorem abbreviated as [CAP Theorem](https://www.educative.io/blog/what-is-cap-theorem) by Eric Brewer. The CAP here stands for Consistency, Availability, and Partition tolerance and the theorem states you can have 2 of these three. So either CA, CP, or AP. 
 
 > For instance relational databases like MySQL, PostgreSQL are CA (Consistent and Available) but not partition tolerant meaning if there is an issue with the connection it will fail. 
 
@@ -73,7 +73,7 @@ Coming back to the point, a similar CAP theorem applies to marital relationships
 
 ### Try new things but never forget the basics
 
-In both a software system and marital relationship you have to be strong in your basics as pointed out in one of my [talks](/blog/2017/02/things-i-wished-i-knew-as-a-junior-developer-slides/). Being strong in the basics for software systems include knowing your datastore well, understanding the fundamentals of networking/HTTP, having knowledge about how the browser works etc. These things are indispensable for a software engineer that works with web applications.
+In both a software system and marital relationship you have to be strong in your basics as pointed out in one of my [talks](/blog/2017/02/things-i-wished-i-knew-as-a-junior-developer-slides/). Being strong in the basics for software systems includes knowing your datastore well, understanding the fundamentals of networking/HTTP, having knowledge about how the browser works etc. These things are indispensable for a software engineer that works with web applications.
 
 Once the basics are covered well you can wander off bravely to try out the new language and framework. 
 
@@ -91,11 +91,11 @@ In the software systems land, these two families are the customers and the build
 
 The builder's family has a wide range of skills in it. There are software engineers (backend and frontend), designers, platform (read cloud or devops) engineers, product managers, probably mobile engineers and QA engineers. These days there are other data roles as well like data analyst, data engineer and data scientist. These folks help extract insights from data. Let's not even venture to the Machine Learning/AI part.
 
-The PM and UX researchers are the interface through which customers talk to the company. Still, this long running association doesn’t have the star bride and groom as such but needs to keep the family of the bride (or groom, depending on the culture), which is the customer is always a priority.
+The PM and UX researchers are the interface through which customers talk to the company. Still, this long running association doesn’t have the star bride and groom as such but needs to keep the family of the bride (or groom, depending on the culture), which is the customer, always a priority.
 
-> The main point here is to take care of the other family’s members. In a marital relationship lookout and help your partner’s family members as you would do for your own.
+> The main point here is to take care of the other family’s members. In a marital relationship look out for and help your partner’s family members as you would do for your own.
 
-Similarly in software systems, the customer’s valid needs should always get the priority it deserves.
+Similarly in software systems, the customer’s valid needs should always get the priority they deserve.
 
 ## Other common things
 
@@ -106,7 +106,7 @@ There are other common things between software systems and being married. For in
 
 There you have it, a fun read about the similarities between software systems and marital relationships. So to sum up, marital relationships are similar to software systems. Both run well for the first 2 years then start showing their true colors. Both of them need continuous housekeeping or you will get a burnt smell. 
 
-Both software systems and marriages have a CAP theorem with a different P :). You have to be strong in the basics for both to try our new things. Finally both marriages and software systems are a union of 2 families and there is always a delicate balance to maintain.
+Both software systems and marriages have a CAP theorem with a different P :). You have to be strong in the basics for both to try out new things. Finally both marriages and software systems are a union of 2 families and there is always a delicate balance to maintain.
 
 > Knowing about these similarities you should be able to predict and debug issues in software systems (and complex marital relationships) much better now. 
 

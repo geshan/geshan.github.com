@@ -12,7 +12,7 @@ description: "Learn how to use JavaScript Set type in ES6 from a beginner's poin
 keywords: javascript set, set javascript, nodejs set
 
 ---
-JavaScript Sets are a new type of object (with ES6) that allows creating a collection of unique values. The values stored in a set can either be primitives like strings or integers or more complex types like arrays or objects. In this post, we will look into how to use Sets from a beginner’s point of view, let’s get started!
+JavaScript Sets are a new type of object (with ES6) that allows creating a collection of unique values. The values stored in a set can either be primitives like strings or integers or more complex types like arrays or objects. In this post, we will look into how to use Sets from a beginner’s point of view. Let’s get started!
 
 <!-- more -->
 
@@ -30,11 +30,11 @@ JavaScript Sets are a new type of object (with ES6) that allows creating a colle
 
 ## What is a JavaScript Set
 
-As discussed earlier, JavaScript set is an object that only stores unique values both primitive and complex types. The uniqueness is [compared](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#value_equality) with the `===` operator. JavaScript set is reported to be [faster](https://medium.com/@bretcameron/how-to-make-your-code-faster-using-JavaScript-sets-b432457a4a77) than array’s includes method possibly because the elements in a set are unique. Let’s look at a quick and useful example of removing duplicates from an array using sets.
+As discussed earlier, a JavaScript Set is an object that only stores unique values, both primitive and complex types. The uniqueness is [compared](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#value_equality) with the `===` operator. A JavaScript Set is reported to be [faster](https://medium.com/@bretcameron/how-to-make-your-code-faster-using-JavaScript-sets-b432457a4a77) than an array’s includes method possibly because the elements in a set are unique. Let’s look at a quick and useful example of removing duplicates from an array using sets.
 
 ## Remove duplicates from an array using JavaScript set
 
-If there is a need to remove duplicates from an array, it can be done easily using Sets. We can deduplicate an array easily with the following ES6 code with spread operator:
+If there is a need to remove duplicates from an array, it can be done easily using Sets. We can deduplicate an array easily with the following ES6 code with the spread operator:
 
 ```js
 const arrayWithDuplicateValues = [1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9];
@@ -43,7 +43,7 @@ const uniqueValues = [...new Set(arrayWithDuplicateValues)];
 console.log(uniqueValues);
 ```
 
-The same code can be done without the use of `…` [spread operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) as follows using `Array.from`:
+The same code can be done without the use of the `…` [spread operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) as follows using `Array.from`:
 
 ```js
 const arrayWithDuplicateValues = [1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9];
@@ -52,7 +52,7 @@ const uniqueValues = Array.from(new Set(arrayWithDuplicateValues));
 console.log(uniqueValues);
 ```
 
-JavaScript Set can be used for more things too, like the one in the next section.
+JavaScript Set can be used for more things too, like the ones in the next section.
 
 ## More usage of JavaScript Set
 
@@ -72,7 +72,7 @@ set01.delete('b');
 set01.has('b');// false again
 ```
 
-As seen above a JavaScript Set has the `size` attribute that has the length of the Set. Similarly, to add an element the `add` method can be used and to check if a value is in the set the `has` method can be utilized. The delete method can be used to delete an existing element from the set. A JavaScript Set can be iterated through as well, below are some examples:
+As seen above a JavaScript Set has the `size` attribute that has the length of the Set. Similarly, to add an element the `add` method can be used and to check if a value is in the set the `has` method can be utilized. The delete method can be used to delete an existing element from the set. A JavaScript Set can be iterated through as well. Below are some examples:
 
 ```js
 for (let letter of set01) { 
@@ -80,7 +80,7 @@ for (let letter of set01) {
 }
 ```
 
-Another way using values method on JavaScript Set is as follows:
+Another way using the values method on a JavaScript Set is as follows:
 
 ```js
 const furnitureSet = new Set(['table', 'chair', 'sofa']);
@@ -106,7 +106,7 @@ furnitureSet.forEach(furniture => {
 
 ```
 
-That was pretty easy with a `foreach` loop that is available on the Set object. If you are interested in other basic set operations like union, intersection, and different please do [read more](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#implementing_basic_set_operations) about it.
+That was pretty easy with a `foreach` loop that is available on the Set object. If you are interested in other basic set operations like union, intersection, and difference please do [read more](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#implementing_basic_set_operations) about it.
 Next, we will look into the compatibility of using JavaScript Set in the browser and Node.js.
 
 ## Compatibility of JavaScript set

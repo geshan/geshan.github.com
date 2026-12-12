@@ -54,18 +54,18 @@ Please keep in mind that the examples are run on a Mac and will run on a *nix sy
 
 ## Run MongoDB with Docker
 
-For all the examples below, you are going to use the MongoDB 6-jammy docker tag which is  version 6 of Mongo on the Ubuntu Jammy OS. To Run MongoDB 6 with docker you can execute the [Docker run](https://geshan.com.np/blog/2022/05/docker-commands/#docker-run) command which will pull the docker image if not locally available and run it. The command is given below:
+For all the examples below, you are going to use the MongoDB 6-jammy docker tag which is version 6 of Mongo on the Ubuntu Jammy OS. To run MongoDB 6 with docker you can execute the [Docker run](https://geshan.com.np/blog/2022/05/docker-commands/#docker-run) command which will pull the docker image if not locally available and run it. The command is given below:
 
 
 ```bash
 docker run --rm --name mongo6-jammy -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=VRuAd2Nvmp4ELHh5 -e MONGO_INITDB_DATABASE=test -v /tmp/mongo-data:/data/db mongo:6-jammy
 ```
 
-You have run the Docker run command with the `--rm` flag which will remove the container after it stops. The added –name` parameters add a name to the running container which you can see from the [docker ps](https://geshan.com.np/blog/2022/05/docker-commands/#docker-ps) command. After naming the container `mongo6-jammy` you pass in 3 environment variables with the `-e` parameters. Those are `MONGO_INITDB_ROOT_USERNAME`, `MONGO_INITDB_ROOT_PASSWORD`, and `MONGO_INITDB_DATABASE` to specify the root username, password, and the database name respectively. After that you add the `-v` to include the volume in the running container, in the above example the local `/tmp/mongo-data` is mapped to `/data/db` on the container. This is done to keep the data intact when the container restarts. Note here that as you are using `/tmp` when the machine restarts data will be lost.
+You have run the Docker run command with the `--rm` flag which will remove the container after it stops. The added `--name` parameter adds a name to the running container which you can see from the [docker ps](https://geshan.com.np/blog/2022/05/docker-commands/#docker-ps) command. After naming the container `mongo6-jammy` you pass in 3 environment variables with the `-e` parameters. Those are `MONGO_INITDB_ROOT_USERNAME`, `MONGO_INITDB_ROOT_PASSWORD`, and `MONGO_INITDB_DATABASE` to specify the root username, password, and the database name respectively. After that you add the `-v` to include the volume in the running container, in the above example the local `/tmp/mongo-data` is mapped to `/data/db` on the container. This is done to keep the data intact when the container restarts. Note here that as you are using `/tmp` when the machine restarts data will be lost.
 
-After the container is running with the name `mongo6-jammy` and waiting for connections as seen in the mange below.
+The container is now running with the name `mongo6-jammy` and waiting for connections as seen in the image below.
 
-<img class="center" loading="lazy" src="/images/mongodb-docker-compose/02mongodb-running-with-docker.jpg" title="CLI output of MongoDB runnign with Docker" alt="CLI output of MongoDB runnign with Docker">
+<img class="center" loading="lazy" src="/images/mongodb-docker-compose/02mongodb-running-with-docker.jpg" title="CLI output of MongoDB running with Docker" alt="CLI output of MongoDB running with Docker">
 
 You can execute other commands inside the running container. For now, you will execute the mongo shell, then insert a document, and retrieve it. First, you will run the mongo shell (mongosh) by executing the following command:
 
@@ -75,7 +75,7 @@ docker exec -it mongo6-jammy mongosh -u admin -p VRuAd2Nvmp4ELHh5 --authenticati
 
 <img class="center" loading="lazy" src="/images/mongodb-docker-compose/03mongodb-shell.jpg" title="MongoDB shell for MongoDB running with Docker" alt="MongoDB shell for MongoDB running with Docker">
 
-The MongoDB server is running and you have access to it with the mongo shell from inside the container. Now to insert a document by running the following commands in the Mongo shell:
+The MongoDB server is running and you have access to it with the mongo shell from inside the container. Now you can insert a document by running the following command in the Mongo shell:
 
 ```bash
 db.tutorial.insertOne({title: "test tutorial", description: "description for test tutorial", published: false, createdAt: "2023-03-30T12:04:15.008Z", updatedAt: "2023-03-30T12:04:15.008Z" });
@@ -86,13 +86,13 @@ The above command will insert a tutorial titled “test tutorial” and also hav
 <img class="center" loading="lazy" src="/images/mongodb-docker-compose/04mongodb-insert-one.jpg" title="MongoDB shell Insert one Tutorial output" alt="MongoDB shell Insert one Tutorial output">
 
 
-As you have inserted a document in the `tutorial` database. Now to find the inserted document you can run:
+As you have inserted a document in the `tutorial` database, to find the inserted document you can run:
 
 ```bash
 db.tutorial.find({title: "test tutorial"});
 ```
 
-That will result in the following where it finds the inserted document in the database
+That will result in the following where it finds the inserted document in the database:
 
 <img class="center" loading="lazy" src="/images/mongodb-docker-compose/05mongodb-find.jpg" title="MongoDB shell Find Tutorial output" alt="MongoDB shell Find Tutorial output">
 
@@ -189,7 +189,7 @@ Let’s have a look at the contents of this docker-compose file:
 * Subsequently you define the mongodb service similar to the above docker-compose file, the only extra thing here is the inclusion of the network. The volumes are the same as the above docker-compose file.
 * Finally the network called `node-network` is defined as a `bridge` driver between the containers in the network.
 
-All the code for this app and the dockerzing process is available in this [GitHub](https://github.com/geshan/node-express-mongodb) repository, for your reference. Now, you can run the app and MongoDB in tandem with:
+All the code for this app and the dockerizing process is available in this [GitHub](https://github.com/geshan/node-express-mongodb) repository, for your reference. Now, you can run the app and MongoDB in tandem with:
 
 ```bash
 docker-compose up
@@ -205,18 +205,18 @@ To add a tutorial you can run the following cURL command:
 curl --location --request POST 'http://localhost:8085/api/tutorials' --header 'Content-Type: application/json' --data-raw '{ "title": "How to run MongoDB with docker and docker-compose; a step-by-step guide", "description": "You must read this post :)"}'
 ```
 
-If ran successfully it will give an output like the below:
+If run successfully it will give an output like the below:
 
-<img class="center" loading="lazy" src="/images/mongodb-docker-compose/07mongodb-insert-curl.jpg" title="MongoDB and Node.js app - insert Tutorail with a cURL command" alt="MongoDB and Node.js app - insert Tutorail with a cURL command">
+<img class="center" loading="lazy" src="/images/mongodb-docker-compose/07mongodb-insert-curl.jpg" title="MongoDB and Node.js app - insert Tutorial with a cURL command" alt="MongoDB and Node.js app - insert Tutorial with a cURL command">
 
 Now you can open the browser of your choice and hit `http://localhost:8085/api/tutorials` and you can see the following output:
 
-<img class="center" loading="lazy" src="/images/mongodb-docker-compose/08mongodb-nodejs-app-output.jpg" title="MongoDB and Node.js app - browser outupt to list tutorials" alt="MongoDB and Node.js app - browser outupt to list tutorials">
+<img class="center" loading="lazy" src="/images/mongodb-docker-compose/08mongodb-nodejs-app-output.jpg" title="MongoDB and Node.js app - browser output to list tutorials" alt="MongoDB and Node.js app - browser output to list tutorials">
 
 Congratulations! You have now successfully connected MongoDB running with Docker compose to a Node.js Express API that can show and manage tutorials.
 
 ## Conclusion
 
-In this post, you first learned about what is MongoDB and why to use it. Then you learned how to run Mongo DB with Docker run commands. Then you upped the complexity a bit by running the same `6-jammy` version of MongoDB with Docker compose. Then towards the end, you could connect and Node.js Express app with MongoDB all using Docker Compose.
+In this post, you first learned about what is MongoDB and why to use it. Then you learned how to run MongoDB with Docker run commands. Then you upped the complexity a bit by running the same `6-jammy` version of MongoDB with Docker compose. Then towards the end, you could connect a Node.js Express app with MongoDB all using Docker Compose.
 
 I hope you learned how to run MongoDB with Docker and Docker Compose, kudos!

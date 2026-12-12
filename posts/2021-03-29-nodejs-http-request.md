@@ -57,7 +57,7 @@ We will walk through five options to make the GET HTTP call to the placeholder A
 
 ### Standard Node.js HTTP(S) module
 
-Node.js comes with both [HTTP](https://nodejs.org/api/http.html) and [HTTPS](https://nodejs.org/api/https.html) modules in the standard library. For our example, as it is a HTTPS URL we will use the HTTPS module to perform the GET call. Below is the code example:
+Node.js comes with both [HTTP](https://nodejs.org/api/http.html) and [HTTPS](https://nodejs.org/api/https.html) modules in the standard library. For our example, as it is an HTTPS URL we will use the HTTPS module to perform the GET call. Below is the code example:
 
 
 ```js
@@ -86,11 +86,11 @@ https.get('https://jsonplaceholder.typicode.com/users', res => {
 });
 ```
 
-Let’s walk through the code. First, we require the `https` standard Node module, which is available with Node.js installation. No need for a `package.json` file or any `npm install --save` to get this running.
+Let’s walk through the code. First, we require the `https` standard Node module, which is available with a Node.js installation. No need for a `package.json` file or any `npm install --save` to get this running.
 
 We then call our JSONPlaceholder URL with the `get` method, which has a callback that provides the response we have put in the `res` variable.
 
-Next, we initialize `data` as an empty array, and after that, we log the status code and date from the respone’s header. Subsequently, whenever we get data, we push the chunk to the data array.
+Next, we initialize `data` as an empty array, and after that, we log the status code and date from the response’s header. Subsequently, whenever we get data, we push the chunk to the data array.
 
 Then, on the response end, we concat the array data, change it into a string, and parse the JSON to get the list of 10 users as an array of objects. Consequently, we loop through the 10 users and log the ID and name of the user object one at a time.
 
@@ -188,7 +188,7 @@ This code example is pretty similar to Axios, but with two main differences:
 
 Other things remained basically the same as the previous request with Axios. The example can be seen in this [pull request](https://github.com/geshan/nodejs-requests/pull/4/files) too.
 
-Next up, we will have a look at Superagent.
+Next up, we will have a look at SuperAgent.
 
 ### SuperAgent
 
@@ -285,7 +285,7 @@ Except for the HTTP/HTTPS standard Node module, all four other HTTP client libra
 
 <img class="center" loading="lazy" src="/images/nodejs-http-requests/03npm-trends.jpg" title="NPM trends of the 4 HTTP related NPM modules" alt="NPM trends of the 4 HTTP related NPM modules">
 
-In terms of weekly downloads, got was the most popular, and SuperAgent was the least popular in the past six months. Let’s scrutinize some other metrics for a better picture of popularity among these contenders thanks to the [comparison table](https://github.com/sindresorhus/got#comparison) on the Got GitHub repo:
+In terms of weekly downloads, Got was the most popular, and SuperAgent was the least popular in the past six months. Let’s scrutinize some other metrics for a better picture of popularity among these contenders thanks to the [comparison table](https://github.com/sindresorhus/got#comparison) on the Got GitHub repo:
 
 <table>
   <tr>
@@ -295,7 +295,7 @@ In terms of weekly downloads, got was the most popular, and SuperAgent was the l
    </td>
    <td><strong>Got</strong>
    </td>
-   <td><strong>Superagent</strong>
+   <td><strong>SuperAgent</strong>
    </td>
    <td><strong>node-fetch</strong>
    </td>

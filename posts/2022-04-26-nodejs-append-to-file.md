@@ -34,7 +34,7 @@ Node.js can be used for a multitude of things, file handling is one of them. In 
 
 Before diving deeper into the code, below are some requirements and/or nice to have:
 
-1. Having Node.js 10+ running on your machine/testing environment is required. I will be using Node 18 for the example below. You can use [Node.js withDocker](/blog/2020/11/nodejs-with-docker/) for this.
+1. Having Node.js 10+ running on your machine/testing environment is required. I will be using Node 18 for the example below. You can use [Node.js with Docker](/blog/2020/11/nodejs-with-docker/) for this.
 1. Any knowledge of using Node.js and its native file system (fs) module will be helpful but not required.
 1. Prior understanding of Node.js and how its event loop works would be advantageous.
 1. Knowledge of callback, promise (async-await), and sync calls in Node.js will be useful to follow along with the code examples.
@@ -47,7 +47,7 @@ There are multiple ways and use-cases to append a line or some data to a file us
 
 The `fs` module provides callback, promise based as well as some sync functions to do common and useful file operations, appending to a file is definitely one of those.
 
-We will see code examples with 3 ways to append a line to a text file in Node.js. The first one will be with a callback, then a promise-based example with async-await. Finally, we will witness a sync example, as known it is best not to use the sync example as it block the Node.js event loop until the append operation is completed. 
+We will see code examples with 3 ways to append a line to a text file in Node.js. The first one will be with a callback, then a promise-based example with async-await. Finally, we will witness a sync example, as known it is best not to use the sync example as it blocks the Node.js event loop until the append operation is completed. 
 
 In the next section, we will look into how to append a line to an existing/newly created text file.
 
@@ -75,9 +75,9 @@ fs.appendFile('file.txt', 'First line added!', 'utf-8', err => {
 });
 ```
 
-The code is pretty self-explanatory, first, we require the file system - `fs` module. Then we use the `fs.appendFile` method with a callback passing the file path, the test to be added, the encoding as `utf8` and finally the callback function.
+The code is pretty self-explanatory, first, we require the file system - `fs` module. Then we use the `fs.appendFile` method with a callback passing the file path, the text to be added, the encoding as `utf8` and finally the callback function.
 
-If there is an error we throw the error up, else we log that the first line has been written. Inside the callback, we call the `fs.appendFile` again to add a second line and essentialy repeat the process. This is a small example of the [callback hell](http://callbackhell.com/) scenario, in the consequent section we will use promises and async-await to come out the callback hell.
+If there is an error we throw the error up, else we log that the first line has been written. Inside the callback, we call the `fs.appendFile` again to add a second line and essentially repeat the process. This is a small example of the [callback hell](http://callbackhell.com/) scenario, in the consequent section we will use promises and async-await to come out of the callback hell.
 
 To run the above file saved as `callback.js` we can run the following command:
 
@@ -87,7 +87,7 @@ rm -f file.txt && node callback.js
 
 When we execute the above command and see the contents of the file we will see something like the below:
 
-<img class="center" loading="lazy" src="/images/nodejs-append-to-file/02nodejs-append-to-file-callback.jpg" title="Append contents to a file using Node.js with callbacks fs.apppendFile" alt="Append contents to a file using Node.js with callbacks fs.apppendFile">
+<img class="center" loading="lazy" src="/images/nodejs-append-to-file/02nodejs-append-to-file-callback.jpg" title="Append contents to a file using Node.js with callbacks fs.appendFile" alt="Append contents to a file using Node.js with callbacks fs.appendFile">
 
 As seen above, the file has two lines and they are appended with Node.js correctly. In the proceeding section, we will see the same task being done with Promises and async-await.
 
@@ -125,7 +125,7 @@ That will yield output like the below when we check the contents of the file:
 
 <img class="center" loading="lazy" src="/images/nodejs-append-to-file/03nodejs-append-to-file-promise.jpg" title="Append contents to a file using Node.js with Promise and async-await" alt="Append contents to a file using Node.js with Promise and async-await">
 
-The promise-based API is possibly the efficient and easy-to-write way to append contents to a file using Node.js. If you want to append contents to multiple files at once you can use [JavaScript Promise.all](/blog/2022/07/javascript-promise-all/). Next up, we will see a sync append to file example.
+The promise-based API is possibly the most efficient and easy-to-write way to append contents to a file using Node.js. If you want to append contents to multiple files at once you can use [JavaScript Promise.all](/blog/2022/07/javascript-promise-all/). Next up, we will see a sync append to file example.
 
 ### Sync file append using Node.js
 
@@ -148,7 +148,7 @@ try {
 
 Similar to the promises and async-await example, we require the `fs` native module first. Then we use a try-catch block without any async function. After that, we call the `appendFileSync` method on the fs module and add the two lines similar to the above two examples.
 
-The parameters remain the same, file path, then the content that can be a string or buffer and the options obejct/encoding as a string. Even in this example, we use the string `utf-8` for encoding. Then we have a `catch` part that logs if there is any error. 
+The parameters remain the same, file path, then the content that can be a string or buffer and the options object/encoding as a string. Even in this example, we use the string `utf-8` for encoding. Then we have a `catch` part that logs if there is any error. 
 
 If we execute the above file saved as `sync.js`:
 
@@ -160,7 +160,7 @@ Then it will show the following output:
 
 <img class="center" loading="lazy" src="/images/nodejs-append-to-file/04nodejs-append-to-file-sync.jpg" title="Append contents to a file using Node.js in a sync way" alt="Append contents to a file using Node.js in a sync way">
 
-If you want to write or append multiple times better use a stream. An example of using stream can be seen in the [Node.js CSV](/blog/2021/11/nodejs-read-write-csv/#write-csv-in-node.js-with-fast-csv) post.
+If you want to write or append multiple times better use a stream. An example of using a stream can be seen in the [Node.js CSV](/blog/2021/11/nodejs-read-write-csv/#write-csv-in-node.js-with-fast-csv) post.
 
 ## Conclusion
 

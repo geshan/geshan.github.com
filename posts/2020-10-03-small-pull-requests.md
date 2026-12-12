@@ -8,12 +8,12 @@ tags:
 cover: "/images/small-pull-requests/01small-pull-requests.jpg"
 pagetitle: How to create small pull requests with enabler code last
 description: Learn how to create small pull requests that get reviewed and approved
-  faster. With the enabler code last approach there is no effect to produciton too.
+  faster. With the enabler code last approach there is no effect on production too.
 keywords: small pull requests, small pull requests, smaller pull requests, pull request
   best practices
 
 ---
-There are multiple ways to create small pull requests for a single task. This post discusses an easy way to do it which has no impact on production code. The steps are laid out in a way that small pull requests will be reviewed faster with no effect on production too. Let’s see how that happens with enable code last:
+There are multiple ways to create small pull requests for a single task. This post discusses an easy way to do it which has no impact on production code. The steps are laid out in a way that small pull requests will be reviewed faster with no effect on production too. Let’s see how that happens with enabler code last:
 
 <!-- more -->
 
@@ -21,15 +21,15 @@ There are multiple ways to create small pull requests for a single task. This po
 
 ## Importance of small pull requests
 
-Without doubts, small pull requests are efficient and effective. Big pull requests with >200 lines of code have multiple disadvantages. As per a [study](https://smallbusinessprogramming.com/optimal-pull-request-size/), longer it takes for the reviewer to find a big enough slot of time to address it.
+Without doubt, small pull requests are efficient and effective. Big pull requests with >200 lines of code have multiple disadvantages. As per a [study](https://smallbusinessprogramming.com/optimal-pull-request-size/), it takes longer for the reviewer to find a big enough slot of time to address it.
 
-Similarly, larger pull requests have less chance it will pass code review on the first attempt and therefore require multiple reviews.
+Similarly, larger pull requests have less chance they will pass code review on the first attempt and therefore require multiple reviews.
 
 On the other hand, as Donald G. Reinertsen mentions in his book The [principles of product development flow](https://www.ontheagilepath.net/2017/02/key-take-aways-from-the-principles-of-product-development-flow.html) smaller batch size reduces cycle time and accelerates feedback.
 
 > Smaller batch sizes also reduce risk and overhead. Thereby, small pull requests also have the same effect.
 
-As per [Github's Octoverse 2020 Productivity report](https://octoverse.github.com/2020/), one of the first `key finding` is:
+As per [GitHub's Octoverse 2020 Productivity report](https://octoverse.github.com/2020/), one of the first `key finding` is:
 
 > Small pull requests drive innovation and productivity
 
@@ -43,14 +43,14 @@ So, great to know smaller pull requests get merged faster but the most important
 
 > Without doubt, large batch sizes reduce efficiency and the same definitely applies for large pull requests.
 
-I have mentioned this in my previous post about [how to get your pull request reviewed faster](/blog/2019/12/how-to-get-your-pull-request-pr-merged-quickly/) too, this time below is a practical example.
+I have mentioned this in my previous post about [how to get your pull request reviewed faster](/blog/2019/12/how-to-get-your-pull-request-pr-merged-quickly/) too. This time, below is a practical example.
 
 ### Some considerations
 
 1. The example below applies only to web applications (probably most of the software the readers of this blog write is web development in some way or form)
 2. As soon as we talk about a website or web application, the cement that glues together the path/URI with code (generally a controller) becomes a pivotal part of this approach
 3. For this solution to be really useful, utilizing a form of automated testing will be necessary. Unit tests would be an optimal choice in this case.
-4. Given example is of a backend API. Still, the same concepts can be easily used for a frontend application or any other web application.
+4. The given example is of a backend API. Still, the same concepts can be easily used for a frontend application or any other web application.
 
 ## Example of small pull requests
 
@@ -58,21 +58,21 @@ We will be using an example application that gives out currency conversion rates
 
 As we want to have small pull requests we will divide the task into two pull requests.
 
-> If you have a big system with code spread across over multiple files it can be broken down into more than two smaller pull requests.
+> If you have a big system with code spread across multiple files it can be broken down into more than two smaller pull requests.
 
-It will also be advisable to have new files/classes into different small pull requests. As these files will have their own tests it will be a lot easier to review and get merged.
+It will also be advisable to have new files/classes in different small pull requests. As these files will have their own tests it will be a lot easier to review and get merged.
 
-> The main trick here is in the last pull request with enabler/glue code. Until the last pull request with the enabler code that stitches all the code added prior to it with a route is not deployed there is no effect.
+> The main trick here is in the last pull request with enabler/glue code. Until the last pull request with the enabler code that stitches all the code added prior to it with a route is deployed, there is no effect.
 
 Let’s see how to do this.
 
 ### First small pull request
 
-The first small pull requests will have the functionality to list all the rates for a given currency. It will also have pagination implemented. We will verify that it works with unit tests.
+The first small pull request will have the functionality to list all the rates for a given currency. It will also have pagination implemented. We will verify that it works with unit tests.
 
 A better way to do this first part would be to write the functionality without pagination. It will have tests for this feature without pagination. The next step could have been to add the pagination part and the related tests or modify existing tests to accommodate the pagination changes in another small pull request.
 
-This is a very small application and it is not written in a SOLID way. So, our change to show all exchange rates for a given currency is incorporated in [this](https://github.com/geshan/currency-api/pull/96/files) small pull request. The main change is give below:
+This is a very small application and it is not written in a SOLID way. So, our change to show all exchange rates for a given currency is incorporated in [this](https://github.com/geshan/currency-api/pull/96/files) small pull request. The main change is given below:
 
 ``` js
 async function getByToCurrency(currentPage, currency) {
@@ -111,7 +111,7 @@ These 3 lines of enabler code act as the cement between the user hitting the URL
 
 > Following these simple steps, you can also learn the art of small pull requests.
 
-Not only will small pull requests be efficient and improve your team’s cycle time. It will also have no impact on production unless the final piece of code is deployed and released.
+Not only will small pull requests be efficient and improve your team’s cycle time, but they will also have no impact on production unless the final piece of code is deployed and released.
 
 To lessen the impact of the code and control the blast radius you can surely use [feature flags](/blog/2018/10/deployment-is-not-release/). You can have a look at an ultra-simple [example](/blog/2016/09/how-to-do-a-minimum-viable-feature-switch/) too.
 

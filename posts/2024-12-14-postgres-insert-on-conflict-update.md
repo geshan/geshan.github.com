@@ -47,7 +47,7 @@ Let's break down this powerful command:
 * `ON CONFLICT (unique_constraint)`: This is the core of the upsert operation.  You specify the unique constraint (typically a primary key or a unique index) that determines whether to perform an insert or an update. The unique constraint is crucial for identifying whether a row already exists. 
 
 * `SET column1 = excluded.column1, column2 = excluded.column2, ...`: If a conflict is identified (a row with the same unique constraint already exists), this section specifies the columns to update and their new values.  The keyword `excluded` refers to the values that were *originally* provided in the `VALUES` clause.  This helps efficiently update the existing row without any complex subqueries.
-* `RETURNING`: clause returns from the insert or update statement the values of any columns after the insert or update was run. You can select some columns or everything with a `*`.
+* `RETURNING`: This clause returns from the insert or update statement the values of any columns after the insert or update was run. You can select some columns or everything with a `*`.
 
 You can read more about the INSERT and INSERT ON CONFLICT part in the Postgres official [docs](https://www.postgresql.org/docs/current/sql-insert.html). You can also read about the [Postgres Node.js Tutorial](/blog/2021/01/nodejs-postgresql-tutorial/) if you want to create a simple Node.js app interacting with Postgres. Also, you can read [Postgres insert multiple rows](/blog/2024/08/postgres-insert-multiple-rows/) to learn about techniques to insert multiple rows into Postgres efficiently with the same example used below.
 
@@ -104,7 +104,7 @@ SET quote = excluded.quote, author = excluded.author, updated_at = DEFAULT
 RETURNING *;
 ```
 
-This query attempts to upsert a single quote. If a quote’s unique `id` (the primary key) already exists, both the `quote` and `author` columns will be updated to reflect the new value provided. The original `created_at` timestamp will be preserved, and `updated_at` will get the last updated time with the `DEFAULT` keyword, equating to the current timestamp. The values above don’t make sense, but they are used to show that the rows are being updated. If you provide the `id` as `null`, it will be inserted, as it will not conflict with any existing ID.
+This query attempts to upsert a single quote. If a quote’s unique `id` (the primary key) already exists, both the `quote` and `author` columns will be updated to reflect the new values provided. The original `created_at` timestamp will be preserved, and `updated_at` will get the last updated time with the `DEFAULT` keyword, equating to the current timestamp. The values above don’t make sense, but they are used to show that the rows are being updated. If you provide the `id` as `null`, it will be inserted, as it will not conflict with any existing ID.
 
 ### Upsert multiple rows on the quotes table
 

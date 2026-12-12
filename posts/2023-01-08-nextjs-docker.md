@@ -25,7 +25,7 @@ Next.js is a popular and opinionated React based meta-framework with a tagline o
 
 * [What is Next.js](#what-is-next.js)
 * [Next.js popularity](#next.js-popularity)
-* [Why use next.js with Docker](#why-use-next.js-with-docker)
+* [Why use Next.js with Docker](#why-use-next.js-with-docker)
 * [Prerequisites](#prerequisites)
 * [Install Next.js without Docker](#install-next.js-without-docker)
 * [Docker image for Next.js](#docker-image-for-next.js)
@@ -35,7 +35,7 @@ Next.js is a popular and opinionated React based meta-framework with a tagline o
 
 ## What is Next.js
 
-Before going further. let’s analyze why you need Next.js as a meta-framework on top of React. The debate is that React is just a library for building UI and not a framework. There are multiple ways and other libraries to do things in React (same as JavaScript). For instance, there are at least 6 libraries to do [state management in React](https://blog.openreplay.com/top-6-react-state-management-libraries-for-2022/). 
+Before going further, let’s analyze why you need Next.js as a meta-framework on top of React. The debate is that React is just a library for building UI and not a framework. There are multiple ways and other libraries to do things in React (same as JavaScript). For instance, there are at least 6 libraries to do [state management in React](https://blog.openreplay.com/top-6-react-state-management-libraries-for-2022/). 
 
 This is where Next.js and its opinionated decisions shine. Next.js brands itself as “The React Framework for Production” and it is open source, of course. Created by Vercel, Next.js is [reportedly](https://nextjs.org/showcase) used by Nike, Realtor, Door Dash, and TypeForm to name some. Some features of Next.js include hybrid static and server rendering, TypeScript support, and smart bundling.
 
@@ -43,31 +43,31 @@ The main feature and reason for Next.js I believe is that it is React++. By that
 
 > Next.js helps you get over the decision fatigue that comes with React (and JavaScript in general) as it makes those decisions for you to a great extent following the “best practices”.
 
-Don’t forget though, Next.js is a layer on top of React.js. It is the “framework” layer.  For one project we worked with in 2020, the need was to do Server side rendering, and React did not do it out of the box. This is a use case to use Next.js. Unfortunately, we went with another solution but looking at hindsight Next.js would have been the best option then. 
+Don’t forget though, Next.js is a layer on top of React.js. It is the “framework” layer.  For one project we worked with in 2020, the need was to do Server side rendering, and React did not do it out of the box. This is a use case to use Next.js. Unfortunately, we went with another solution but in hindsight Next.js would have been the best option then. 
 
 ## Next.js popularity
 
-Next.js is the most popular React meta-framework out there. As per NPM trends, it was downloaded 4.23 million times toward the end of Oct-2022. React is downloaded a lot more than Gatsby, Nuxt, Razzle, and Remix combined which are some of its competitors. As the picture speaks:
+Next.js is the most popular React meta-framework out there. As per NPM trends, it was downloaded 4.23 million times toward the end of Oct-2022. Next.js is downloaded a lot more than Gatsby, Nuxt, Razzle, and Remix combined which are some of its competitors. As the picture speaks:
 
 <img class="center" loading="lazy" src="/images/nextjs-docker/02nextjs-popularity.jpg" title="Next.js and its popularity recently" alt="Next.js and its popularity recently">
 
-If it was a popularity contest, Next.js blows the other competitor out of the water. Being backed by Vercel it is also easy to host a Next.js application on Vercel. In the next section, you will learn why to use Next.js with Docker.
+If it was a popularity contest, Next.js blows the other competitors out of the water. Being backed by Vercel it is also easy to host a Next.js application on Vercel. In the next section, you will learn why to use Next.js with Docker.
 
-## Why use next.js with Docker
+## Why use Next.js with Docker
 
-Similar to Dockerizing other applications, when you put the Next.js application on a docker container it has some advantages. There first one is that you [ship the whole stack not only your code](/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/#ship-the-whole-stack%2C-not-just-code), the stack includes the OS, any other language/executables in specific versions and your code. This means you get over works on my machine syndrome.
+Similar to Dockerizing other applications, when you put the Next.js application on a docker container it has some advantages. The first one is that you [ship the whole stack not only your code](/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/#ship-the-whole-stack%2C-not-just-code), the stack includes the OS, any other language/executables in specific versions and your code. This means you get over works on my machine syndrome.
 
 In addition to making it portable, Docker also helps to run multiple copies of your application that can be scaled horizontally. As spinning up a docker container is relatively easy and cheap this helps with scaling your applications much easier with a container orchestrator like Kubernetes. All of these benefits surely apply to your Next.js app.
 
-As Next.js also supports on [server side rendering](https://nextjs.org/docs/basic-features/pages#server-side-rendering) and [API routes](https://nextjs.org/docs/api-routes/introduction), the applications using these features cannot be cached on the CDN. This is where if the Next.js app is Dockerized it can be easily deployed into a Kubernetes cluster or even on [serverless containers](/blog/2023/04/serverless-containers/).
+As Next.js also supports [server side rendering](https://nextjs.org/docs/basic-features/pages#server-side-rendering) and [API routes](https://nextjs.org/docs/api-routes/introduction), the applications using these features cannot be cached on the CDN. This is where if the Next.js app is Dockerized it can be easily deployed into a Kubernetes cluster or even on [serverless containers](/blog/2023/04/serverless-containers/).
 
 
 ## Prerequisites
 
 Before you jump into the code, below are some requisites:
 
-* You should have Node.js installed on your system preferably the latest LTS which is Node.js v 18 at the time of writing. Similarly, some knowledge of npm and npx will also be needed.
-* Have Docker installed and  docker-compose installed on your machine
+* You should have Node.js installed on your system preferably the latest LTS which is Node.js v18 at the time of writing. Similarly, some knowledge of npm and npx will also be needed.
+* Have Docker and docker-compose installed on your machine.
 * Any prior experience with Next.js is beneficial but not necessary.
 
 In the next section, you will install Next.js without Docker and then Dockerize it.
@@ -100,7 +100,7 @@ You can click the names and play around. In the next section, you will Dockerize
 
 ## Docker image for Next.js
 
-To Dockerize the above app, you will add the following `Dockerfile` on the root of the project:
+To Dockerize the above app, you will add the following `Dockerfile` at the root of the project:
 
 ```
 FROM node:18-alpine AS deps
@@ -141,9 +141,9 @@ ENV PORT 3000
 CMD ["npm", "start"]
 ```
 
-This is a [multi-stage Dockerfile](/blog/2019/11/how-to-use-docker-multi-stage-build/) which starts with a `deps` stage. In this first stage which begins from the Node.js Alpine image. Then it adds `lib6-comat` package needed to build Next.js. As the stage is called deps for dependencies, in this stage the npm modules are installed next.
+This is a [multi-stage Dockerfile](/blog/2019/11/how-to-use-docker-multi-stage-build/) which starts with a `deps` stage. This first stage begins from the Node.js Alpine image. Then it adds the `lib6-comat` package needed to build Next.js. As the stage is called deps for dependencies, in this stage the npm modules are installed next.
 
-After that, you add the `builder` stage where the node modules are copied and the `npm run build` command is executed to build the Next.js project. You are also disabling the Next.js telemetry, this speed up the build a bit.
+After that, you add the `builder` stage where the node modules are copied and the `npm run build` command is executed to build the Next.js project. You are also disabling the Next.js telemetry, this speeds up the build a bit.
 
 After that, you define the `runner` stage. This is the main stage that runs Next.js. Here you use the Node.js 18 Alpine image similar to all the above stages. Then add a group and user for Next.js. It is also important for security. After that, you copy the next folder from the `builder` stage, and node modules and package.json file. Then you define the user to be `nextjs` that will execute the command to run the Next.js project. In the end, you run `npm start` which will start the container with that command.
 
@@ -184,7 +184,7 @@ To run the Next.js project with docker-compose you will build the docker image a
 COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build
 ```
 
-You are instructing docker to use Buildkit which will [speed up the docker build process](/blog/2020/10/docker-build-example-faster-docker-build/). The command if ran successfully will finish up as follows:
+You are instructing docker to use Buildkit which will [speed up the docker build process](/blog/2020/10/docker-build-example-faster-docker-build/). The command if run successfully will finish up as follows:
 
 <img class="center" loading="lazy" src="/images/nextjs-docker/05nextjs-docker-build.jpg" title="Next.js Docker build with Docker compose and build kit" alt="Next.js Docker build with Docker compose and build kit">
 
@@ -198,7 +198,7 @@ It will show the same output as running the app without docker when you hit `htt
 
 <img class="center" loading="lazy" src="/images/nextjs-docker/03nextjs-running.jpg" title="Next.js running locally with Docker" alt="Next.js running locally with Docker">
 
-If change the `pages/index.tsx` to return the following at the end of the file:
+If you change `pages/index.tsx` to return the following at the end of the file:
 
 ```js
 return (
@@ -217,12 +217,12 @@ The changes will be picked up pretty fast and show up on the browser as follows:
 
 <img class="center" loading="lazy" src="/images/nextjs-docker/06nextjs-with-docker.jpg" title="Next.js running with Docker and Docker compose locally" alt="Next.js running with Docker and Docker compose locally">
 
-Congrats! You have successfully Dockerized a Next.js project. As the app has been Dockerized you can run it on any service with or without Kubernetes. You can also try out [PostgreSQL with Docker](/blog/2021/12/docker-postgres/) and Docker compose and connect it with you Next.js application.
+Congrats! You have successfully Dockerized a Next.js project. As the app has been Dockerized you can run it on any service with or without Kubernetes. You can also try out [PostgreSQL with Docker](/blog/2021/12/docker-postgres/) and Docker compose and connect it with your Next.js application.
 
 Thank you for following along, you can find all the code of this tutorial in this [GitHub repository](https://github.com/geshan/next-js-api-routes-docker). For the docker-specific code please refer to this [pull request](https://github.com/geshan/next-js-api-routes-docker/pull/1).
 
 ## Conclusion
 
-In this step-by-step guide, you learned about Next.js and its popularity. Then you installed one of the Next.js examples with API routes and first ran it without Docker. After that, you added the Dockerile and the docker-compose file. With the two files added you then built the docker image and then ran it locally with `docker-compose up`. 
+In this step-by-step guide, you learned about Next.js and its popularity. Then you installed one of the Next.js examples with API routes and first ran it without Docker. After that, you added the Dockerfile and the docker-compose file. With the two files added you then built the docker image and then ran it locally with `docker-compose up`. 
 
 I hope you have learned how to dockerize any Next.js app. Keep learning!

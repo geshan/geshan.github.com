@@ -12,19 +12,19 @@ tags:
 pagetitle: How to make that first impression with your CV and initial interview, tech
   recruiters' view
 cover: "/images/tech-recruitment-aus-part02/for-hire.jpg"
-description: In this 1975+ words blog post, read the views of these 3 in-house tech
+description: In this 1975+ word blog post, read the views of these 3 in-house tech
   recruiters, save your resume from being ignored by internal tech recruiters in Australia.
   Get your CV and first impression sorted to land that tech role.
 keywords: what recruiters look for, tech recruiters, tech recruitment, tech jobs
 
 ---
-Applied to many jobs and haven't heard back? Not sure what is missing in your resume. Could not make that first impression in the initial interview? Then you must read forward. **In this post, three tech recruiters from Sydney's well-known companies unveil things they look for in a CV and points they evaluate in the initial interview**. You will know how to make that first impression with your CV and initial interview from a tech recruiter's view. As a bonus, there are tips for finding jobs in a pandemic, carry on reading.
+Applied to many jobs and haven't heard back? Not sure what is missing in your resume? Could not make that first impression in the initial interview? Then you must read forward. **In this post, three tech recruiters from Sydney's well-known companies unveil things they look for in a CV and points they evaluate in the initial interview**. You will know how to make that first impression with your CV and initial interview from a tech recruiter's view. As a bonus, there are tips for finding jobs in a pandemic, carry on reading.
 
 <!-- more -->
 
 <img class="center" loading="lazy" src="/images/tech-recruitment-aus-part02/for-hire.jpg" title="Points tech recruiters look for in your cv and the first interview part" alt="For Hire meter">
 
-Let's jump directly to the main thing, what do recruiters look for in the CV and the first interview. The following were the question for this time (as a follow up of the [last post](/blog/2019/01/things-tech-recruiters-look-for/)): 
+Let's jump directly to the main thing, what do recruiters look for in the CV and the first interview. The following were the questions for this time (as a follow up of the [last post](/blog/2019/01/things-tech-recruiters-look-for/)): 
 
 ## The questions
 
@@ -37,11 +37,11 @@ Let's jump directly to the main thing, what do recruiters look for in the CV and
 
 Let’s look at the answers from 3 tech recruiters from Canva, Domain, and Elmo. The big C, D, and E of Australia’s tech landscape :).
 
-### Jasmine Alderton (Domain) seeks for motivators and value alignment
+### Jasmine Alderton (Domain) seeks motivators and value alignment
 
 <img class="center" loading="lazy" src="/images/tech-recruitment-aus-part02/01jasmine-alderton.jpg" title="Jasmine Alderton (Domain) seeks for motivator and value alignment" alt="Jasmine Alderton working at Domain as a Senior Technical Recruiter">
 
-[Jasmine Alderdon](https://www.linkedin.com/in/jasmine-alderton/) has been working for Domain as a Senior Technical Recruiter for more than a year. If you are new to Australia and have not heard about Domain.com, you must be living under a rock :). The same goes if you have been living here for long. [Domain](https://domain.com.au) is synonymous with Property listing for renting and buying here in Australia.
+[Jasmine Alderton](https://www.linkedin.com/in/jasmine-alderton/) has been working for Domain as a Senior Technical Recruiter for more than a year. If you are new to Australia and have not heard about Domain.com, you must be living under a rock :). The same goes if you have been living here for long. [Domain](https://domain.com.au) is synonymous with Property listing for renting and buying here in Australia.
 
 > The Domain group currently has [10+ open tech roles](https://domaingroup.csod.com/ux/ats/careersite/4/home?c=domaingroup).
 
@@ -56,7 +56,7 @@ For a Software Engineer role, **we can receive anywhere from 20 - 60 application
 
 #### What are the things you look for in a resume sent for a technical role?
 
-There's no real right or wrong answer for that we look for in a resume, so long as*it's easy to read, clearly articulates the technologies you've worked with, and, **most importantly, focuses on the value you've added to your team/company**. 
+There's no real right or wrong answer for what we look for in a resume, so long as it's easy to read, clearly articulates the technologies you've worked with, and, **most importantly, focuses on the value you've added to your team/company**. 
 
 > I see many many resumes who only talk about 'roles & responsibilities', which is essentially a reverse job description when what we're really interested in is what are you really great at and where have you created the most impact? 
 
@@ -73,7 +73,7 @@ The [Tech Lead](https://www.youtube.com/watch?v=xpaz7nrNmXA) talks about getting
 There are a few things we're assessing in the first interview, which will influence the candidate going through to the next stage:
 
 1. **Their motivators** for leaving their current role and for wanting a new role - I encourage people to go away and brainstorm their [intrinsic vs. extrinsic motivators](https://www.limeade.com/en/blog/watch-webinar-on-demand-the-power-of-intrinsic-motivation/) if they've not figured this out yet.
-1. Do they **align with Domain's values** of Open minds open doors, Leap grow repeat, Have adventures and Passion is contagious
+1. Do they **align with Domain's values** of Open minds open doors, Leap grow repeat, Have adventures and Passion is contagious?
 1. Have they **got the potential** to do this role?
 
 #### What would be your most important tip to job seekers while we are going through this COVID-19 pandemic situation?
@@ -99,11 +99,11 @@ Jasmine has jotted down essential tips in her reply, from the tech interview han
 
 <img class="center" loading="lazy" src="/images/tech-recruitment-aus-part02/02scott-crowe.jpg" title="Scott Crowe (Canva) looks for relevant experience and technical capability" alt="Scott Crowe -- Lead recruiter at Canva">
 
-[Scott Crowe](https://www.linkedin.com/in/scottdcrowe/) is the lead recruiter at Canva for almost five years. [Canva](https://canva.com) is liberating, creating amazing graphics making it accessible and easy for masses to create striking graphics. As a [unicorn](https://about.canva.com/news/canva-raises-40m-round-earn-unicorn-title/) with more than 10 million users spread across 190 countries, Canva is a force to be reckoned with. You can even create an impressive CV using Canva. Another cherry on the cake is, Canva is [voted](https://www.smartcompany.com.au/people-human-resources/best-places-to-work-australia/) one of the best places to work. 
+[Scott Crowe](https://www.linkedin.com/in/scottdcrowe/) has been the lead recruiter at Canva for almost five years. [Canva](https://canva.com) is liberating, creating amazing graphics making it accessible and easy for masses to create striking graphics. As a [unicorn](https://about.canva.com/news/canva-raises-40m-round-earn-unicorn-title/) with more than 10 million users spread across 190 countries, Canva is a force to be reckoned with. You can even create an impressive CV using Canva. Another cherry on the cake is, Canva is [voted](https://www.smartcompany.com.au/people-human-resources/best-places-to-work-australia/) one of the best places to work. 
 
 > With over [50 open tech roles](https://www.canva.com/careers/jobs/) in Sydney, Canva is surely growing well even in the pandemic.
 
-Scott expressed his views on the question is a concise fashion; let’s read what his opinions:
+Scott expressed his views on the questions in a concise fashion; let’s read what his opinions are:
 
 #### How many resumes/candidate profiles do you go through in a day usually?
 
@@ -129,26 +129,26 @@ My most important tip would be, **keep your head up and know that things will ge
 
 ---
 
-Scott was brief and to the point with his answers. Not following the “scattergun approach” might be the best takeaway from his replies. If want to create great resumes, please do checkout [canva resumes](https://www.canva.com/resumes/).
+Scott was brief and to the point with his answers. Not following the “scattergun approach” might be the best takeaway from his replies. If you want to create great resumes, please do check out [Canva resumes](https://www.canva.com/resumes/).
 
 
 ### Olivia Spata (ELMO) appraises technical ability and behavioral aspects
 
 <img class="center" loading="lazy" src="/images/tech-recruitment-aus-part02/03olivia-spata.jpg" title="Olivia Spata (ELMO) appraises technical ability and behavioral aspects" alt="Olivia Spata Technical HR Talent Consultant at ELMO">
 
-[Olivia Spata](https://www.linkedin.com/in/olivia-spata-76b2a1124/) has been working at [ELMO](https://elmosoftware.com.au/) as Technical HR Talent Consultant for more than three years now. ELMO is one of the fastest-growing HR and payroll SAAS in the region with over 1400 clients across APAC. 
+[Olivia Spata](https://www.linkedin.com/in/olivia-spata-76b2a1124/) has been working at [ELMO](https://elmosoftware.com.au/) as a Technical HR Talent Consultant for more than three years now. ELMO is one of the fastest-growing HR and payroll SaaS in the region with over 1400 clients across APAC. 
 
 > ELMO has more than [10 open tech roles](https://elmosoftware.com.au/jobs/) in Sydney and Melbourne. It also has offices in New Zealand.
 
-Olivia conveyed her opinions on the question in the following way; let’s read what she stated:
+Olivia conveyed her opinions on the questions in the following way; let’s read what she stated:
 
 #### How many resumes/candidate profiles do you go through in a day usually?
 
-Depending on the role, we get **20-30 applications a day**. It also depends on the time of year. January is a busy month; towards the end of the financial year and from October- December.
+Depending on the role, we get **20-30 applications a day**. It also depends on the time of year. January is a busy month; towards the end of the financial year and from October-December.
 
 #### What are the things you look for in a resume sent for a technical role?
 
-Some of the things I look in a resume are:
+Some of the things I look for in a resume are:
 
 
 * Experience working in an agile environment
@@ -159,9 +159,9 @@ Some of the things I look in a resume are:
 
 #### What are the top 3 things you evaluate in a candidate when conducting the first interview?
 
-* **Technical ability** - do they have the skills to do the job. Do they have the knowledge to do the job?
-* **Behavioural aspects** – are they able to work autonomously as well as part of a team; will they be able to work in a fast-paced working environment; can they handle the pressure.
-* **Cultural angle** – will they make a positive impact on the team; are they a team worker or an independent person. Do they share knowledge and skill sets with others?
+* **Technical ability** - do they have the skills to do the job? Do they have the knowledge to do the job?
+* **Behavioural aspects** – are they able to work autonomously as well as part of a team; will they be able to work in a fast-paced working environment; can they handle the pressure?
+* **Cultural angle** – will they make a positive impact on the team; are they a team worker or an independent person? Do they share knowledge and skill sets with others?
 
 #### What would be your most important tip to job seekers while we are going through this COVID-19 pandemic situation?
 
@@ -171,11 +171,11 @@ Don’t just apply for any job. **Make sure your resume speaks to what you “ac
 
 ---
 
-Olivia put her views very clearly in a crisp way. Something to take note of her response is, to be honest in your resume.
+Olivia put her views very clearly in a crisp way. Something to take note of in her response is to be honest in your resume.
 
 ## Conclusion
 
-I would like to **heartily thank all of the recruiters** who took time out of their busy schedules to answer the questions and help all the job seekers reading this. I genuinely hope you can get the “insider information” about tech recruitment, and you will work more to make your CV as sharp as a butcher’s knife. I wish you make that stellar first impression in your initial screening interviews/calls.
+I would like to **heartily thank all of the recruiters** who took time out of their busy schedules to answer the questions and help all the job seekers reading this. I genuinely hope you can get the “insider information” about tech recruitment, and you will work more to make your CV as sharp as a butcher’s knife. I hope you make that stellar first impression in your initial screening interviews/calls.
 
 > I wish you all the best for your job hunt in Australia and hope you crack that first tech role or move to a better job with these tips.
 

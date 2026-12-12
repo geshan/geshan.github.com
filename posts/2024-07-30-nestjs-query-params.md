@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "How to use query params in Nest.js a practical step-by-step guide"
+title: "How to use query params in Nest.js: a practical step-by-step guide"
 date: 2024-07-30T22:40:37.000+11:00
 comments: true
 tags:
@@ -9,7 +9,7 @@ tags:
 - Nest.js
 - Software Engineering
 cover: "/images/nestjs-query-params/01nestjs-query-params.jpg"
-pagetitle: "How to use query params in Nest.js a practical step-by-step guide"
+pagetitle: "How to use query params in Nest.js: a practical step-by-step guide"
 description: "Learn how to use query params in Nest.js in this easy-to-understand and follow practical tutorial"
 keywords: nestjs query params, nestjs query, nestjs query parameters
 ---
@@ -34,7 +34,7 @@ Query parameters are essential for building dynamic and flexible APIs. They allo
 
 [Nest.js](https://nestjs.com/) is a progressive Node.js framework that provides elegant and efficient ways to handle query parameters. It has first-class support for TypeScript and can be termed the backend version of Angular. It has many opinions and decisions made for you so that you can follow the set standards and focus on your features rather than technical decisions. It comes with features like modularity, dependency injection, type safety, and a rich ecosystem of tools.
 
-As per the [Stackoverflow survey 2024](https://survey.stackoverflow.co/2024/technology#most-popular-technologies-webframe) results, Nest.js is used by 5.8% of all respondents. Similarly, according to the [State of JS 2023](https://2023.stateofjs.com/en-US/other-tools/#backend_frameworks) survey results, Nest.js is used by 29% of the respondents, which is less than Express but more than Fastify (17%). This shows that Nest.js is a very popular backend framework for JavaScript(Node.js)/TypeScript.
+As per the [Stack Overflow survey 2024](https://survey.stackoverflow.co/2024/technology#most-popular-technologies-webframe) results, Nest.js is used by 5.8% of all respondents. Similarly, according to the [State of JS 2023](https://2023.stateofjs.com/en-US/other-tools/#backend_frameworks) survey results, Nest.js is used by 29% of the respondents, which is less than Express but more than Fastify (17%). This shows that Nest.js is a very popular backend framework for JavaScript (Node.js)/TypeScript.
 
 In this comprehensive guide, we'll delve into the details of working with query parameters in Nest.js, exploring different methods and best practices. By the end, you'll have a solid understanding of how to leverage query parameters to build robust and dynamic APIs.
 
@@ -171,6 +171,6 @@ Congrats! You have implemented a basic but useful Nest.js query params example t
 
 Query parameters are indispensable for building flexible and dynamic APIs. Nest.js provides an elegant and efficient way to handle query parameters, allowing you to access and utilize them seamlessly within your controllers.
 
-By leveraging the `@Query()` decorator, you can easily retrieve individual query parameters. Further, you can utilize these values to filter, sort, paginate data, and perform other operations to tailor the API response to the client's needs. By implementing best practices like data validation and error handling, you can ensure that your API is robust and resilient.
+By leveraging the `@Query()` decorator, you can easily retrieve individual query parameters. Further, you can utilize these values to filter, sort, and paginate data, and perform other operations to tailor the API response to the client's needs. By implementing best practices like data validation and error handling, you can ensure that your API is robust and resilient.
 
 As you venture further into the world of API development with Nest.js, master the art of query parameters and leverage their power to build truly remarkable APIs that delight your users and drive your applications forward. Keep Coding!

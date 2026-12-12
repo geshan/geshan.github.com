@@ -62,7 +62,7 @@ ALTER TABLE customer RENAME COLUMN phone TO contact_phone;
 
 This command will rename the `phone` column to `contact_phone`. But, if this is a large table with millions of rows, it would lock the table for the duration of the rename operation, potentially causing downtime for your application.
 
-As indicated earlier, this is a scenario where there are tens of rows in the `customer` table. Less than 10 people use the application at this stage. Essentially, the application is tested only internally, and downtime is expected and normal. 
+As indicated earlier, this is a scenario where there are tens of rows in the `customer` table. Fewer than 10 people use the application at this stage. Essentially, the application is tested only internally, and downtime is expected and normal. 
 
 In the next section, you will learn how to take steps that would cause zero to minimal downtime if the database table had thousands or even millions of rows. This is especially true if the application is used by thousands of people each day.
 
@@ -98,7 +98,7 @@ Next, you will need to update the writes from the application code.
 
 Modify your application code to use the new column name (`contact_phone`) instead of the old one (`phone`). This step might involve updating queries, data access layers, and any other components interacting with the database.
 
-In the case of writes, it will be best to write to both columns for a while to be safe and after a while only write to the new column `contact_phone`. In case of reads, the code can check if the `contact_phone` is available using that column, otherwise fall back to `phone`.
+In the case of writes, it will be best to write to both columns for a while to be safe and after a while only write to the new column `contact_phone`. In case of reads, the code can check if the `contact_phone` is available and use that column; otherwise, fall back to `phone`.
 
 After that, you can change the code to not read or write from the old `phone` column. Depending on the number of rows this could take hours to days. Then you can change the code to read and write only on the new column `contact_phone`.
 

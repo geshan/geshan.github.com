@@ -29,7 +29,7 @@ RabbitMQ is one of the most popular open-source message brokers in use today. Kn
 
 ## What is RabbitMQ?
 
-RabbitMQ is a message broker software that acts as a middleman for different parts of your application. It helps you send and receive messages between different parts of your application reliably and efficiently. RabbitMQ is open source and based on the Advanced Message Queuing Protocol (AMQP). The queue part is first-in, first-out (FIFO), where the order of the incoming messages is maintained. The official definition of [RabbitMQ](https://www.rabbitmq.com/) is:
+RabbitMQ is message broker software that acts as a middleman for different parts of your application. It helps you send and receive messages between different parts of your application reliably and efficiently. RabbitMQ is open source and based on the Advanced Message Queuing Protocol (AMQP). The queue part is first-in, first-out (FIFO), where the order of the incoming messages is maintained. The official definition of [RabbitMQ](https://www.rabbitmq.com/) is:
 
 > RabbitMQ is a reliable and mature messaging and streaming broker, which is easy to deploy on cloud environments, on-premises, and on your local machine. It is currently used by millions worldwide.
 
@@ -71,7 +71,7 @@ To run RabbitMQ with the management plugin, you can use the following command:
 docker run --hostname rabbitmq --name rabbit-mq -p 15672:15672 -p 5672:5672 rabbitmq:3-management
 ```
 
-This command will start a RabbitMQ container indetached mode (without `-d` in this case to run in the foreground) with the hostname `rabbitmq` and the name `rabbit-mq`. It will also map the container's ports `15672` and `5672` to the host's ports `15672` and `5672`, respectively. Port `15672` is used for the management plugin, and port `5672` is used for the AMQP protocol.
+This command will start a RabbitMQ container in non-detached mode (without `-d` in this case to run in the foreground) with the hostname `rabbitmq` and the name `rabbit-mq`. It will also map the container's ports `15672` and `5672` to the host's ports `15672` and `5672`, respectively. Port `15672` is used for the management plugin, and port `5672` is used for the AMQP protocol.
 When you run it, it will display an output like the following:
 
 <img class="center" loading="lazy" src="/images/rabbitmq-docker/03rabbitmq-docker-run.jpg" title="RabbitMQ running with the docker run command in non-detached mode" alt="RabbitMQ running with the docker run command in non-detached mode">

@@ -18,13 +18,13 @@ Software resilience is a must-have quality for any software that is scalable, pe
 
 The ability of software to heal from unexpected events is software resilience. This means a software engineer has to anticipate unexpected events and account for them. The solution for creating this fault tolerance can be in code or on the infrastructure layer.
 
-> Distributed systems will fail, a resilient software system will not try to avoid failure but expect it and respond gracefully. 
+> Distributed systems will fail; a resilient software system will not try to avoid failure but expect it and respond gracefully. 
 
-In this post, we will look into some aspects that you need to be careful to have software resilience.
+In this post, we will look into some aspects that you need to be careful about to have software resilience.
 
 <!-- more -->
 
-<img class="center" loading="lazy" src="/images/software-resilience/01software-resilience.jpg" title="Software resilience factors to consider" alt="Software resilience  factors to consider to heal from the unexpected">
+<img class="center" loading="lazy" src="/images/software-resilience/01software-resilience.jpg" title="Software resilience factors to consider" alt="Software resilience factors to consider to heal from the unexpected">
 
 ## Table of Contents
 
@@ -46,13 +46,13 @@ Software Engineering Institute [blog](https://insights.sei.cmu.edu/sei_blog/2019
 
 > Basically, a system is resilient if it continues to carry out its mission in the face of adversity (i.e., if it provides required capabilities despite excessive stresses that can cause disruptions). Being resilient is important because no matter how well a system is engineered, reality will sooner or later conspire to disrupt the system.
 
-If a software system is able to function even partially well when unexpected events occur that is software resilience. On an infrastructure level, there is the infamous [Chaos Monkey](https://netflix.github.io/chaosmonkey/) by NetFlix. Chaos Monkey goes into your production environment and randomly starts killing instances. This acts as a stress test for your software resilience. 
+If a software system is able to function even partially well when unexpected events occur that is software resilience. On an infrastructure level, there is the infamous [Chaos Monkey](https://netflix.github.io/chaosmonkey/) by Netflix. Chaos Monkey goes into your production environment and randomly starts killing instances. This acts as a stress test for your software resilience. 
 
 Software resilience is also affected by the blast radius. If the change is low risk in terms of the radius it can cover it is easier to go on with the change. If the blast radius is very big you might need to think of other things too.
 
 ## Resilient software factors
 
-There are multiple factors that are part of the software resilience equation. Below are some that I have had experience within my more than a decade long software engineering career. 
+There are multiple factors that are part of the software resilience equation. Below are some that I have had experience with in my more than a decade long software engineering career. 
 
 > The examples mentioned below will be related to E-commerce as I have worked in fashion E-commerce for almost 9 years now.
 
@@ -62,11 +62,11 @@ Let's get started.
 
 A gradual rollout or deployment is the ability to give access to a release in parts. It may be canary deployment or blue green deployment or just a feature flag or even a rolling deployment. You can read more about these [deployment techniques](https://opensource.com/article/17/5/colorful-deployments) in a colorful way.
 
-The point here is, even if this is a manual task it is very important for resilient software. Imagine this, you are changing the Payment gateway for an e-commerce website. If you do a big bang 100% of the transactions go from the former Payment gateway A to the New payment gateway B you will land in deep trouble.
+The point here is, even if this is a manual task it is very important for resilient software. Imagine this, you are changing the Payment gateway for an e-commerce website. If you do a big bang where 100% of the transactions go from the former payment gateway A to the new payment gateway B, you will land in deep trouble.
 
 > But, if you can try out like 1% of the customers for 1 week, smoothen out any bugs with the new gateway integration it helps a lot and the blast radius is just 1% of the transactions.
 
-Slowly week by week you can go from 1 to 5 then to 10 and finally to 100 with full confidence. The same logic goes on having a [health check](https://microservices.io/patterns/observability/health-check-api.html) when deploying. If the health check fails the deployment is automatically rolled back. Depending on the services, you can even do a gradual rollout meaning this particular version only get 2% of the traffic. [Gradual rollout](https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration) is supported by services like [Google Cloud run](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/) on the infrastructure layer not the code layer.
+Slowly week by week you can go from 1 to 5 then to 10 and finally to 100 with full confidence. The same logic goes on having a [health check](https://microservices.io/patterns/observability/health-check-api.html) when deploying. If the health check fails the deployment is automatically rolled back. Depending on the services, you can even do a gradual rollout meaning this particular version only gets 2% of the traffic. [Gradual rollout](https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration) is supported by services like [Google Cloud Run](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/) on the infrastructure layer not the code layer.
 
 Another important consideration for resilient software is a [deployment is not a release](/blog/2018/10/deployment-is-not-release/).
 
@@ -82,7 +82,7 @@ A very simple curl example is below:
 curl -i --retry 3 http://httpbin.org/status/500
 ```
 
-The curl here is always going to retry 3 times as it will get a 500 error back. The curl below will only run once as it will get at 200 back on the first try:
+The curl here is always going to retry 3 times as it will get a 500 error back. The curl below will only run once as it will get a 200 back on the first try:
 
 ``` bash
 curl -i --retry 3 http://httpbin.org/status/200
@@ -92,7 +92,7 @@ A retry is a simple but effective way to make the software more resilient.
 
 ### Timeouts for resilient software
 
-External systems can be slow and you don't have control over their response times. This can in turn makes the systems you develop slow. Once we were integrating with a "popular" courier service. Unfortunately, their response time to create a shipment was in seconds not milliseconds.
+External systems can be slow and you don't have control over their response times. This can in turn make the systems you develop slow. Once we were integrating with a "popular" courier service. Unfortunately, their response time to create a shipment was in seconds not milliseconds.
 
 > We tackled this with an optimum timeout and pushing the task async where possible. This really helps keep software resilience intact.
 
@@ -110,7 +110,7 @@ Another example in terms of pure code can be as simple as:
 const shippingFee = fees.shipping ? fees.shipping: 10.00;
 ```
 
-In the above code snippet, it looks for `fees.shipping` if that is not available it falls back to the value of 10.00. We could implement the same thing to an API call, if we don’t get the desired result from the API call it will gracefully degrade to using the default value.
+In the above code snippet, it looks for `fees.shipping`; if that is not available, it falls back to the value of 10.00. We could implement the same thing for an API call: if we don’t get the desired result from the API call it will gracefully degrade to using the default value.
 
 > Fallbacks seem very obvious but at times I have seen them being forgotten or omitted. 
 
@@ -118,11 +118,11 @@ This can cause problems for high traffic systems.
 
 ### Idempotent operations enable software resilience
 
-One [stack overflow](https://stackoverflow.com/a/1077421/112849) answer sums it up well:
+One [Stack Overflow](https://stackoverflow.com/a/1077421/112849) answer sums it up well:
 
 > In computing, an idempotent operation is one that has no additional effect if it is called more than once with the same input parameters.
 
-In real life, it is like that stop button on the bus. You press it once or 100 times after the stop sign is lit, it has the same result to indicate the bus driver to stop at the next bus stop. For instance, a GET operation in an API is Idempotent. This is important in designing resilient systems, let me explain with an example.
+In real life, it is like that stop button on the bus. You press it once or 100 times after the stop sign is lit, it has the same result to indicate the bus driver to stop at the next bus stop. For instance, a GET operation in an API is Idempotent. This is important in designing resilient systems. Let me explain with an example.
 
 You are designing an API to mark a message as read.
 
@@ -132,7 +132,7 @@ This is an easy to understand example of idempotency. When making your systems r
 
 ### Database transaction
 
-The simplest way to understand [database transactions](https://www.tutorialspoint.com/dbms/dbms_transaction.htm) is `all or nothing`. If you have 3 steps to complete a task and there is an issue in step 2 it will rollback the whole operation. 
+The simplest way to understand [database transactions](https://www.tutorialspoint.com/dbms/dbms_transaction.htm) is `all or nothing`. If you have 3 steps to complete a task and there is an issue in step 2 it will roll back the whole operation. 
 
 > A classic example is a money transfer between 2 bank accounts, either it goes through in full or nothing happens.
 
@@ -144,27 +144,27 @@ With good use of [isolation levels](https://www.geeksforgeeks.org/transaction-is
 1. Start a database transaction
 1. `SELECT  … FOR UPDATE` with isolation level read committed and longer timeout than usual for the session
 1. Sync the rows with the ERP
-1. Set the synced flag to 1 for selected rows  with an update query
+1. Set the synced flag to 1 for selected rows with an update query
 1. Commit the transaction
 1. If there is any problem, roll back the whole transaction
 
-So, in the above case if step 4 fails the transaction will be rolled back. While the rows are locked with a select for update another cron will not be able to read it as it is locked for UPDATE and is done with isolation level read committed.
+So, in the above case if step 4 fails the transaction will be rolled back. While the rows are locked with a select for update another cron will not be able to read them as they are locked for UPDATE and it is done with isolation level read committed.
 
-This helps in creating fault-tolerant and resilient software by stopping the same rows to be synced twice. If another cron even by mistake runs while the first one is running it will wait for those rows to be free to be read by the new SELECT … FOR UPDATE query.
+This helps in creating fault-tolerant and resilient software by stopping the same rows from being synced twice. If another cron even by mistake runs while the first one is running it will wait for those rows to be free to be read by the new SELECT … FOR UPDATE query.
 
 ### Rate limiting
 
-By now you have surely found out that for software to be more resilient it needs to use the resources optimally. This rate-limiting factor is saving our resources from misuse. For instance, [Twitter API](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/timelines/) rate limits call. Let's take an example of `/statuses/user_timeline` on the Twitter API, it says “900 requests/15-min window (user-auth)” and “100,000 requests/24-hour window (application level)”. So if as a consumer you do more than 900 calls to get statues by a user there will be a response with status code 429.
+By now you have surely found out that for software to be more resilient it needs to use the resources optimally. This rate-limiting factor is saving our resources from misuse. For instance, [Twitter API](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/timelines/) rate limits calls. Let's take an example of `/statuses/user_timeline` on the Twitter API, it says “900 requests/15-min window (user-auth)” and “100,000 requests/24-hour window (application level)”. So if as a consumer you do more than 900 calls to get statuses by a user there will be a response with status code 429.
 
 The same principles must be practiced when you develop APIs even if they are consumed by other internal services. Let’s assume if one of the other internal services has a misconfigured infinite loop your service will come down when it starts hitting your service frantically. 
 
-> If you have a good rate-limiting in place the other service will start seeing errors early and they can fix the problem quicker.
+> If you have good rate-limiting in place the other service will start seeing errors early and they can fix the problem quicker.
 
 On your end, your service doesn’t gobble up resources as well as keeps things sane by failing faster.
 
 ## Other things to consider
 
-For better software resilience there are many other things to consider. A database read-write segregation is a good practice. Where there is one master database for mainly writing and multiple read replicas. 
+For better software resilience there are many other things to consider. Database read-write segregation is a good practice, where there is one master database for mainly writing and multiple read replicas. 
 
 > In this case, the bulk of the operation which is read is load-balanced between the read replicas and the master node gets the write.
 
@@ -184,7 +184,7 @@ This keeps the software resilient and the costs optimal too.
 
 ## Conclusion
 
-Resilience and self-healing software is very important for high uptime. 
+Resilience and self-healing software are very important for high uptime. 
 
 > Even in case of adversity the software that can have a degraded but functional performance is a mark of resilient software.
 

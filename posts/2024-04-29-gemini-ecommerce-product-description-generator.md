@@ -33,15 +33,15 @@ Gen AI can be utilized to build useful things. In this post, you will build an e
 
 ## Process of writing product descriptions for e-commerce websites
 
-Before you get your hands dirty with Vertex AI and some code, let’s understand the process of writing product descriptions for any product shown on an e-commerce website. Models are scheduled to take photographs wearing the products, every product is photographed in a photo studio.
+Before you get your hands dirty with Vertex AI and some code, let’s understand the process of writing product descriptions for any product shown on an e-commerce website. Models are scheduled to take photographs wearing the products. Every product is photographed in a photo studio.
 
- Then a copywriter has a look at the retouched photographs possibly with the product by the side and writes a product description that you see on the website. It is a long process and if the website has hundreds of products going online each day it can be a labor-intensive, time-consuming, and error-prone process as it is mostly manual. It can be summed up visually as:
+Then a copywriter has a look at the retouched photographs possibly with the product by the side and writes a product description that you see on the website. It is a long process and if the website has hundreds of products going online each day it can be a labor-intensive, time-consuming, and error-prone process as it is mostly manual. It can be summed up visually as:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/30prod-desc-process.jpg" title="The general process of writing product descriptions" alt="The general process of writing product descriptions">
 
 Now, imagine you have a system where you can upload pictures and prompt the system to get the product description for that particular product. The generated product descriptions will not be perfect, but they will get you (or the copywriter) 80% of the way. That is what you are going to build in this tutorial.
 
-To do this you will use the Gemini Pro LLM over Vertex AI, you will also get the basic code that can be deployed as a service. You can find some more context in these [slides](https://docs.google.com/presentation/d/1WboHu9zHIQLoiW_RO20KXLQb6twLdGLBNy_e3iadk94/edit?usp=sharing). In the next section, you will learn about the prerequisites to build the e-commerce product description generator.
+To do this you will use the Gemini Pro LLM over Vertex AI, and you will also get the basic code that can be deployed as a service. You can find some more context in these [slides](https://docs.google.com/presentation/d/1WboHu9zHIQLoiW_RO20KXLQb6twLdGLBNy_e3iadk94/edit?usp=sharing). In the next section, you will learn about the prerequisites to build the e-commerce product description generator.
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ To begin, you will need to have the following prerequisites sorted:
 
 Also, be aware of the [Vertex AI and Gemini Pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing) as well.
 
-Next, you will create a GCP project to build your e-commerce product description generator. You might need 20-30 minutes to create the basic product description generator and have a proof-of-concept code for it as shown below.
+Next, you will create a GCP project to build your e-commerce product description generator. You might need 20-30 minutes to create the basic product description generator and have proof-of-concept code for it as shown below.
 
 ## Vertex AI on GCP
 
@@ -64,13 +64,13 @@ Below are the steps to create a new GCP project (if you have an existing one you
 
 2. Make sure you have selected the project created in Step 1 if you have multiple projects.
 
-3. Go to Vertex AI from your Google Cloud Console, the easiest way to do it would be to search for `vertex` on the search bar as seen below:
+3. Go to Vertex AI from your Google Cloud Console. The easiest way to do it would be to search for `vertex` on the search bar as seen below:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/01seach-vertex-on-gcp.jpg" title="Search vertex on GCP console" alt="Search vertex on GCP console">
 
 4. Click on `Vertex AI`
 
-5. On the Vertex AI page, then "Enable all recommended APIs" as seen below (it will take some time):
+5. On the Vertex AI page, click "Enable all recommended APIs" as seen below (it will take some time):
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/18enable-apis.jpg" title="Enable all related Vertex AI APIs" alt="Enable all related Vertex AI APIs">
 
@@ -96,15 +96,15 @@ price. Make sure that the copy is written in an engaging and friendly tone.
 
 9. Then upload the images you find in the repository or the images folder of the unzipped `images.zip` file. Navigate to the `womens-jeans-photos` folder after clicking the `Insert Media` option on the right side of the `Prompt` textbox. Once all the 8 images are uploaded, it will look something like the below:
 
-<img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/04prompt-ready.jpg" title="The prompt with the images upload" alt="The prompt with the images upload">
+<img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/04prompt-ready.jpg" title="The prompt with the images uploaded" alt="The prompt with the images uploaded">
 
-10. After that hit the `Submit` button to test out the prompt with the uploaded images, you should get a response similar to the following:
+10. After that hit the `Submit` button to test out the prompt with the uploaded images. You should get a response similar to the following:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/05prompt-response.jpg" title="The response to the prompt with product description" alt="The response to the prompt with product description">
 
 ## Name and save the prompt
 
-11. At this point, it would be a good idea to save your prompt (with images). To do this, click the `pen` icon beside `Untitled prompt` above the prompt text box, then type `e-commerce-product-desc-generator`, then click anywhere, it will look like the below while editing:
+11. At this point, it would be a good idea to save your prompt (with images). To do this, click the `pen` icon beside `Untitled prompt` above the prompt text box, then type `e-commerce-product-desc-generator`, then click anywhere. It will look like the below while editing:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/06name-prompt.jpg" title="Name the prompt" alt="Name the prompt">
 
@@ -134,15 +134,15 @@ All saved prompts will be accessible in your [My Prompts](https://console.cloud.
 
 * **Top P (Probability)**: This is like a probability wheel (probability). It influences the LLM to pick the next word based on its likelihood (probability), not just being the most likely.
 
-Below is a configuration you can try out, the right settings for this configuration depend on how you want the output to be shaped by Gemini:
+Below is a configuration you can try out. The right settings for this configuration depend on how you want the output to be shaped by Gemini:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/10gemini-configs.jpg" title="4 configs for the Gemini pro vision LLM" alt="4 configs for the Gemini pro vision LLM">
 
-16. It is also important to set up the `Safety Settings` correctly as per your use case, for now, we will set it at maximum safety (Responsible AI). As seen below, the safety settings (found on the right sidebar are self-explanatory)
+16. It is also important to set up the `Safety Settings` correctly as per your use case. For now, we will set it at maximum safety (Responsible AI). As seen below, the safety settings (found on the right sidebar) are self-explanatory:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/11safety-settings.jpg" title="Gemini safety settings" alt="Gemini safety settings">
 
-17. You can also tweak the prompt text to make it better, below is another version of the prompt:
+17. You can also tweak the prompt text to make it better. Below is another version of the prompt:
 
 ```
 As an expert e-commerce copywriter, analyze the uploaded images of women's
@@ -160,7 +160,7 @@ You can play around with the prompt and make it more flexible or more specific a
 
 ## Run Generated Python Code
 
-18. If you want to create an API for the e-commerce description generator or want to have more control over what the LLM is called, you can generate code and run it on a Google Cloud Platform service like Google Cloud Run. To generate code, click the `<> Get Code` link, which shows a slider on the right side as follows:
+18. If you want to create an API for the e-commerce description generator or want to have more control over how the LLM is called, you can generate code and run it on a Google Cloud Platform service like Google Cloud Run. To generate code, click the `<> Get Code` link, which shows a slider on the right side as follows:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/12get-code.jpg" title="Get code for your Gemini experiment" alt="Get code for your Gemini experiment">
 
@@ -170,7 +170,7 @@ For this workshop, you will use the Node.js code and try it out. For that, you w
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/19activate-cloud-shell.jpg" title="Activate Cloud Shell" alt="Activate Cloud Shell">
 
-20. In the Cloud shell window, click `Open Editor`:
+20. In the Cloud Shell window, click `Open Editor`:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/20open-editor.jpg" title="Open editor" alt="Open editor">
 
@@ -182,11 +182,11 @@ For this workshop, you will use the Node.js code and try it out. For that, you w
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/22run-commands-python.jpg" title="Commands executed" alt="Commands executed">
 
-23. After the vertex AI Python package is installed it will look like the below:
+23. After the Vertex AI Python package is installed it will look like the below:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/23pip3-install-ok.jpg" title="Install Vertex AI Python package" alt="Install Vertex AI Python package">
 
-24. After that you will load the folder in the project, go to `Hamburger Menu > File > Open Folder`:
+24. After that you will load the folder in the project. Go to `Hamburger Menu > File > Open Folder`:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/24load-project.jpg" title="Load project to Cloud shell editor" alt="Load project to Cloud shell editor">
 
@@ -194,11 +194,11 @@ For this workshop, you will use the Node.js code and try it out. For that, you w
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/25select-folder-python.jpg" title="Select the right folder" alt="Select the right folder">
 
-26. It will load the folder on the Cloud Shell editor, after that, to add a new file click the `file+` icon beside `GEMINI-WORKSHOP` and name it `gemini.py`
+26. It will load the folder on the Cloud Shell editor. After that, to add a new file, click the `file+` icon beside `GEMINI-WORKSHOP` and name it `gemini.py`.
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/26new-file-python.jpg" title="Create the gemini.py file" alt="Create the gemini.py file">
 
-27. For the contents of the gemini.py, click `<>GET CODE` on the Vertex AI Editor screen, while on the `Python` option copy the code into a file called `gemini.py`
+27. For the contents of gemini.py, click `<>GET CODE` on the Vertex AI Editor screen. While on the `Python` option, copy the code into a file called `gemini.py`.
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/13copy-python-code.jpg" title="Get Python code for e-commerce description generator" alt="Get Python code for e-commerce description generator">
 
@@ -222,7 +222,7 @@ Congrats! You are a Gemini and Vertex AI novice now :). You can close the Cloud 
 
 The generated code is more like a proof of concept. You can add an API layer and UI on top of it to make it more useful. You can deploy that API on Google Cloud Run as serverless containers.
 
-For instance below is a basic UI generated with [v0](https://v0.dev/r/iP3BVQiLBa5) with the prompt:
+For instance, below is a basic UI generated with [v0](https://v0.dev/r/iP3BVQiLBa5) with the prompt:
 
 ```
 An internal tool for e-commerce websites to generate product descriptions,
@@ -236,7 +236,7 @@ The UI is below:
 
 <img class="center" loading="lazy" src="/images/e-commerce-product-description-generator/15simple-ui.jpg" title="Example UI generated by V0 for the product description generator" alt="Example UI generated by V0 for the product description generator">
 
-31. It would be good idea to read more about LLMs in general and also about Gemini. You can also do courses or code labs about [Gemini on Cloud Skills boost](https://www.cloudskillsboost.google/catalog?keywords=gemini&page=1) platform.
+31. It would be a good idea to read more about LLMs in general and also about Gemini. You can also do courses or code labs about [Gemini on the Cloud Skills Boost](https://www.cloudskillsboost.google/catalog?keywords=gemini&page=1) platform.
 
 Congrats! You have successfully built and tested a general-purpose e-commerce product description generator. You can also create a text or URL [text summarizer](/blog/2024/02/gemini-vertex-ai-nodejs/) using Gemini over Vertex AI.
 

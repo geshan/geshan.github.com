@@ -53,7 +53,7 @@ Deno has built-in support for TypeScript, a typed superset of JavaScript. This m
 
 Deno is designed to be more modular than Node.js, with a focus on using ES modules. ES modules are a modern JavaScript module system that is more standardized and easier to use than the CommonJS module system used by Node.js. Apparently, you can create a [blog with 2 lines](https://deno.land/x/blog@0.7.0) of code.
 
-There are other reasons to use Deno too like it has a dependency inspector with `deno info` and built-in code formatter with `deno fmt`. In the next section, you will dive into using Deno with Docker.
+There are other reasons to use Deno too like it has a dependency inspector with `deno info` and a built-in code formatter with `deno fmt`. In the next section, you will dive into using Deno with Docker.
 
 ## Deno Docker Example
 
@@ -101,7 +101,7 @@ cd fresh-project
 deno task start
 ```
 
-This will start your app at `http://localhost:8000`, if you go to that URL on your browser you will see:
+This will start your app at `http://localhost:8000`. If you go to that URL on your browser, you will see:
 
 <img class="center" loading="lazy" src="/images/deno-docker/03deno-fresh-running.jpg" title="Deno fresh running with local deno command" alt="Deno fresh running with local deno command">
 
@@ -144,7 +144,7 @@ This Dockerfile is used to create a Docker container for a Deno application. Her
 
 4. `RUN deno cache main.ts`: Caches the dependencies of the [`main.ts`](https://github.com/geshan/deno-fresh-docker/blob/master/main.ts) file. Deno downloads and compiles dependencies ahead of time, and this command ensures that all dependencies are cached in the image, reducing the startup time of the container.
 
-5. `RUN deno task build`:  Runs the `build` task for Fresh that will create a _fresh folder which holds all the generated [assets](https://deno.com/blog/fresh-1.4).
+5. `RUN deno task build`: Runs the `build` task for Fresh that will create a _fresh folder which holds all the generated [assets](https://deno.com/blog/fresh-1.4).
 
 6. `USER deno`: Switches the user context to `deno`. This is for security reasons, so that the application does not run as the root user.
 
@@ -178,7 +178,7 @@ It will result in:
 
 If you hit `http://localhost:8000`, you will see the Fresh page with `Welcome to Fresh on Docker`.
 
-### Step 3: Docker Compose with Deno
+### Step 4: Docker Compose with Deno
 
 In this part, you will add a new `docker-compose.yaml` file in the root of the folder with the following contents:
 

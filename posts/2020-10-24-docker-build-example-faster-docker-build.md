@@ -8,13 +8,13 @@ tags:
 - Docker
 cover: "/images/docker-build-example/01faster-docker-build.jpg"
 pagetitle: How to go from slow to fast docker build with example
-description: In this post, we will see a docker build example of a node js API application
+description: In this post, we will see a docker build example of a Node.js API application
   starting from slow and ending up in a ~10x faster build (60 secs to 6 secs).
 keywords: docker build example, faster docker build, slow docker build, fast docker
   build, docker build
 
 ---
-In this post, we will see a docker build example of a node js API application starting from slow and ending up in a \~10x faster build. I have already talked about the [reasons to use docker for development environment](/blog/2018/10/why-use-docker-3-reasons-from-a-development-perspective/). I have also mentioned [how docker changed the way we software engineers work](https://geshan.com.np/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/) and [multi-stage docker build](/blog/2019/11/how-to-use-docker-multi-stage-build/) in past posts. For this one let’s focus on the docker build example with faster build in mind.
+In this post, we will see a docker build example of a Node.js API application starting from slow and ending up in a \~10x faster build. I have already talked about the [reasons to use docker for development environment](/blog/2018/10/why-use-docker-3-reasons-from-a-development-perspective/). I have also mentioned [how docker changed the way we software engineers work](https://geshan.com.np/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/) and [multi-stage docker build](/blog/2019/11/how-to-use-docker-multi-stage-build/) in past posts. For this one let’s focus on the docker build example with a faster build in mind.
 
 <!-- more -->
 
@@ -28,15 +28,15 @@ In this post, we will see a docker build example of a node js API application st
 
 ## Why faster docker build
 
-There are many reasons you would want your Docker containers to build faster, here are some pressing ones:
+There are many reasons you would want your Docker containers to build faster; here are some pressing ones:
 
-1. It will save the software engineer’s time while waiting for container images to build in the CI/CD pipeline. Imagine this if all your docker build took half the time it would result in a lot less waiting.
+1. It will save the software engineer’s time while waiting for container images to build in the CI/CD pipeline. Imagine this: if all your docker builds took half the time it would result in a lot less waiting.
 2. It will also save engineers time to build and run the software locally. In this era of [microservices](/blog/2018/10/moving-from-a-and-b-to-\~150-microservices/) if those images would build faster it would help a lot.
-3. The faster build also enables faster deployment and releases. If you wanted to rollback a buggy deployment if the build took 10 minutes that buggy code stays in prod for at least those 10 minutes while the reverted change is building.
+3. The faster build also enables faster deployment and releases. If you wanted to roll back a buggy deployment, if the build took 10 minutes, that buggy code stays in prod for at least those 10 minutes while the reverted change is building.
 
 ## Docker Build example: slow build
 
-Let’s look at the docker below, this innocent-looking docker file is taken from a [Node Js API](https://github.com/geshan/currency-api/commit/1bfa57939bb7647d9350a7445d223e4c0789f112). It has one major issue we will uncover as we proceed:
+Let’s look at the docker file below. This innocent-looking docker file is taken from a [Node.js API](https://github.com/geshan/currency-api/commit/1bfa57939bb7647d9350a7445d223e4c0789f112). It has one major issue we will uncover as we proceed:
 
 ``` bash
 FROM node:18-alpine
@@ -54,7 +54,7 @@ CMD ["node", "index.js"]
 
 ### Let's use the regular docker build
 
-When we try to build the above docker file with docker build using the following command
+When we try to build the above docker file with docker build using the following command:
 
 ``` bash
 time docker build -t node-14-first-bad-cache-no-buildkit .
@@ -102,7 +102,7 @@ EXPOSE 8080
 CMD ["node", "index.js"]
 ```
 
-You can have a look at the diff between these two docker files [here](https://github.com/geshan/currency-api/compare/docker-build...docker-build-better-cache?expand=1#diff-dd2c0eb6ea5cfc6c4bd4eac30934e2d5746747af48fef6da689e85b752f39557R1). The main change is that we copy the package.json and package-lock.json file first then run npm install. Only after that, the custom code is copied to `/src`. So if you don't add a new npm library the cache will hold up.
+You can have a look at the diff between these two docker files [here](https://github.com/geshan/currency-api/compare/docker-build...docker-build-better-cache?expand=1#diff-dd2c0eb6ea5cfc6c4bd4eac30934e2d5746747af48fef6da689e85b752f39557R1). The main change is that we copy the package.json and package-lock.json files first then run npm install. Only after that, the custom code is copied to `/src`. So if you don't add a new npm library the cache will hold up.
 
 > It took 34 seconds to build for the first time as below with the following command:
 
@@ -114,7 +114,7 @@ time DOCKER_BUILDKIT=1 docker build -t node-14-third-good-cache-with-buildkit .
 
 ### Is docker build fast after code change?
 
-For this docker build example, I added a line of [comment](https://github.com/geshan/currency-api/compare/docker-build...docker-build-better-cache?expand=1#diff-e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346R30) in the index.js file of the Node JS API application. Now let’s see how long it takes and if it caches the node_modules used in the `npm install` command.
+For this docker build example, I added a line of [comment](https://github.com/geshan/currency-api/compare/docker-build...docker-build-better-cache?expand=1#diff-e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346R30) in the index.js file of the Node.js API application. Now let’s see how long it takes and if it caches the node_modules used in the `npm install` command.
 
 ``` bash
 time DOCKER_BUILDKIT=1 docker build -t node-14-fourth-good-cache-file-change-with-buildkit .
@@ -124,12 +124,12 @@ time DOCKER_BUILDKIT=1 docker build -t node-14-fourth-good-cache-file-change-wit
 
 <img class="center" loading="lazy" src="/images/docker-build-example/05docker-build-good-cache-with-bk-code-change.jpg" title="Fourth docker build with buildkit and good caching after code change" alt="Docker build example output with buildkit and has good caching after code change">
 
-Even though the code changed but the NPM modules were cached making the build complete in mere 6 seconds. The same principles apply for exploiting docker build cache. It can be applied to PHP with composer.json and composer.lock file or any other language. Always think of the previous command run and how can it be cached better.
+Even though the code changed, the NPM modules were cached making the build complete in a mere 6 seconds. The same principles apply for exploiting docker build cache. It can be applied to PHP with composer.json and composer.lock files or any other language. Always think of the previous command run and how it can be cached better.
 
 All four images were around 233 MB, one took \~60 seconds and the last one took 6 seconds. That is like 10x faster.
 
 ## Conclusion
 
-> If you are building docker images don’t forget to use BUILDKIT, it is super efficient. On top of BUILDKIT always analyze how to exploit [docker build cache](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#leverage-build-cache) to your advantage of faster docker builds.
+> If you are building docker images don’t forget to use BUILDKIT, it is super efficient. On top of BUILDKIT always analyze how to exploit [docker build cache](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#leverage-build-cache) to your advantage for faster docker builds.
 
-I hope this small docker build example has helped you. Things like having smaller docker images like using alpine base Image can also help a bit in speeding up your docker build.
+I hope this small docker build example has helped you. Things like having smaller docker images like using an Alpine base image can also help a bit in speeding up your docker build.

@@ -12,12 +12,12 @@ cover: "/images/nodejs-mysql-tutorial/00nodejs-mysql-tutorial-full.jpg"
 pagetitle: 'Node.js MySQL tutorial: a step-by-step getting started guide with Express
   js REST API'
 description: Follow this step-by-step tutorial to learn Node.js and MySQL
-  together. You will build a REST API for quotes using Express Js in this guide.
+  together. You will build a REST API for quotes using Express.js in this guide.
 keywords: Nodejs mysql tutorial, Node.js mysql tutorial, nodejs mysql, nodejs express
   mysql, node.js express mysql example, nodejs mysql express tutorial
 
 ---
-Node.js and MySQL mix very well together. In this Node.js MySQL tutorial, we will look into how to get started with both of them step-by-step to build REST API for quotes using Express js.
+Node.js and MySQL mix very well together. In this Node.js MySQL tutorial, we will look into how to get started with both of them step-by-step to build a REST API for quotes using Express js.
 
 <!-- more -->
 
@@ -28,10 +28,10 @@ Node.js and MySQL mix very well together. In this Node.js MySQL tutorial, we wil
 1.  [Why Node.js MySQL tutorial](#why-node.js-mysql-tutorial)
 2.  [Prerequisites for Node.js MySQL tutorial](#prerequisites-for-node.js-mysql-tutorial)
 3.  [Node.js MySQL tutorial steps](#node.js-mysql-tutorial-steps)
-    1.  [Setup Express js for Node.js MySQL tutorial](#setup-express-js-for-node.js-mysql-tutorial)
+    1.  [Set up Express js for Node.js MySQL tutorial](#set-up-express-js-for-node.js-mysql-tutorial)
         1.  [Delete public folder](#delete-public-folder)
         2.  [Delete existing routes and create a new route for quotes](#delete-existing-routes-and-create-a-new-route-for-quotes)
-    2.  [Setup MySQL with quote table](#setup-mysql-with-quote-table)
+    2.  [Set up MySQL with quote table](#set-up-mysql-with-quote-table)
     3.  [Wire up Node.js with MySQL](#wire-up-node.js-with-mysql)
         1.  [Install mysql2 in the express app](#install-mysql2-in-the-express-app)
     4.  [Show the quotes - Get API](#show-the-quotes---get-api)
@@ -43,9 +43,9 @@ Node.js and MySQL mix very well together. In this Node.js MySQL tutorial, we wil
 
 ## Why Node.js MySQL tutorial
 
-Node.js has been popularly coupled with NoSQL databases, especially Mongo DB. If you move an older codebase to Node.js you will not have the option to choose a database. Most older systems or even new ones use a relational database management system like MySQL. This leads to a need for a step-by-step Node.js MySQL tutorial.
+Node.js has been popularly coupled with NoSQL databases, especially MongoDB. If you move an older codebase to Node.js you will not have the option to choose a database. Most older systems or even new ones use a relational database management system like MySQL. This leads to a need for a step-by-step Node.js MySQL tutorial.
 
-If you are starting a new project don't blindly use a NoSQL like Mongo DB. This hilarious but accurate [video](https://youtu.be/b2F-DItXtZs) from 2010 about MySQL vs Mongo still makes perfect sense. 
+If you are starting a new project don't blindly use a NoSQL like MongoDB. This hilarious but accurate [video](https://youtu.be/b2F-DItXtZs) from 2010 about MySQL vs Mongo still makes perfect sense. 
 
 > Use a NoSQL database if your project absolutely needs it else a relational database would suffice.
 
@@ -55,15 +55,15 @@ If you are starting a new project don't blindly use a NoSQL like Mongo DB. This 
 1. You are familiar with how Node.js works generally and also know about Node.js frameworks. We will use Express js for this guide.
 1. Some git knowledge would be really helpful
 1. You have access to a MySQL instance either running locally or remotely. I would suggest using [remote MySQL](https://remotemysql.com/) or [PlanetScale](https://planetscale.com/). You should know how RDBMS works.
-1. You can code with an IDE, I will be using VS code but you can use any editor or IDE for this Node.js MySQL tutorial.
+1. You can code with an IDE, I will be using VS Code but you can use any editor or IDE for this Node.js MySQL tutorial.
 
 ## Node.js MySQL tutorial steps
 
-We will be building a simple REST API with Express js that can give out quotes. Before diving deeper into the steps, I would really recommend you take a refresher on [REST](https://www.codecademy.com/articles/what-is-rest)(REpresentational State Transfer). It will be best to read REST verbs and run some cURL commands to POST APIs.
+We will be building a simple REST API with Express js that can give out quotes. Before diving deeper into the steps, I would really recommend you take a refresher on [REST](https://www.codecademy.com/articles/what-is-rest) (REpresentational State Transfer). It will be best to read REST verbs and run some cURL commands to POST APIs.
 
 Given you have Node.js running (either on the machine or with Docker), we can start with setting up Express first:
 
-### Setup Express js for Node.js MySQL tutorial
+### Set up Express js for Node.js MySQL tutorial
 
 To set up express, we will use the `express-generator`. You can generate an express js app without any view engine for this Node.js MySQL tutorial with the following command:
 
@@ -87,7 +87,7 @@ The generated basic express app can be seen in this [pull request](https://githu
 
 #### Delete public folder
 
-As we are building a REST API for quote in this Node.js tutorial with Express we will delete the public folder. We don’t need any CSS or js for the purpose of this tutorial as we will deal with JSON.
+As we are building a REST API for quotes in this Node.js tutorial with Express we will delete the public folder. We don’t need any CSS or JS for the purpose of this tutorial as we will deal with JSON.
 
 To delete the public folder run the following command:
 
@@ -173,7 +173,7 @@ You should see the below when you hit `http://localhost:3000/quotes` on your bro
 <img class="center" loading="lazy" src="/images/nodejs-mysql-tutorial/03quotes-static-output.jpg" title="Quotes API with static output" alt="Quotes API static output for Node.js MySQL tutorial using Express js">
 
 
-### Setup MySQL with quote table
+### Set up MySQL with quote table
 
 At this juncture, for this Node.js MySQL tutorial, we will create a Quotes API. The consumers can fetch quotes and add new ones too. To enable this we will use a single table called `quote`, its structure is given below:
 
@@ -219,16 +219,16 @@ The above query will add 15 quotes to the table, it should be a good starting po
 
 ### Wire up Node.js with MySQL
 
-At this stage, we will connect to MySQL from Node.js express application. To do this task, we will use [Mysql2](https://github.com/sidorares/node-mysql2) library. If you are asking why not the default [Mysql](https://github.com/mysqljs/mysql). It is because of 2 main reasons:
+At this stage, we will connect to MySQL from a Node.js Express application. To do this task, we will use the [mysql2](https://github.com/sidorares/node-mysql2) library. If you are asking why not the default [mysql](https://github.com/mysqljs/mysql)? It is because of 2 main reasons:
 
-* Mysql2 has a [wrapper for promises](https://github.com/sidorares/node-mysql2/tree/master?tab=readme-ov-file#using-promise-wrapper) out of the box
-* Mysql2 supports [prepared statements](https://github.com/sidorares/node-mysql2#using-prepared-statements) which are faster and safer
+* mysql2 has a [wrapper for promises](https://github.com/sidorares/node-mysql2/tree/master?tab=readme-ov-file#using-promise-wrapper) out of the box
+* mysql2 supports [prepared statements](https://github.com/sidorares/node-mysql2#using-prepared-statements) which are faster and safer
 
 If you want a head-to-head comparison of these two libraries please head to [npm compare](https://npmcompare.com/compare/mysql,mysql2).
 
 #### Install mysql2 in the express app
 
-To start querying the MySQL database with Nodejs, we will first install the `mysql2` library with npm:
+To start querying the MySQL database with Node.js, we will first install the `mysql2` library with npm:
 
 ``` bash
 npm install --save mysql2
@@ -255,7 +255,7 @@ When you hit `http://localhost:3000` after starting the express js app, you can 
 
 Let’s pull similar data from our database table `quote` and improvise more on it.
 
-To show multiple quotes we will change the static response with a dynamic one. For that, we will need to connect to the database. Let’s create a config file that has the database credentials like below called `config.js` at the root of the project (besides app.js):
+To show multiple quotes we will change the static response with a dynamic one. For that, we will need to connect to the database. Let’s create a config file that has the database credentials like below called `config.js` at the root of the project (beside app.js):
 
 ``` js
 const env = process.env;
@@ -277,9 +277,9 @@ const config = {
 module.exports = config;
 ```
 
-We have created a `config.js` file that has the credentials for the database taken from the environment variable. If the environment variables are not set we use the fallback values.
+We have created a `config.js` file that has the credentials for the database taken from the environment variables. If the environment variables are not set we use the fallback values.
 
-After that, create `db.js` file in `/services` folder which should look like the following:
+After that, create a `db.js` file in the `/services` folder which should look like the following:
 
 ``` js
 const mysql = require('mysql2/promise');
@@ -341,7 +341,7 @@ router.get('/', async function(req, res, next) {
 module.exports = router;
 ```
 
-I think this is the right time to install `nodemon`, I would recommend to install it globally like below:
+I think this is the right time to install `nodemon`, I would recommend installing it globally like below:
 
 ``` bash
 npm install -g nodemon #you might need sudo depending on your config
@@ -365,7 +365,7 @@ If you change any file the server will restart because of nodemon. In the next s
 
 #### Paginate the quotes for Node.js MySQL tutorial
 
-At this juncture, we will start to paginate the quotes 10 quotes per page. The has already been put in place in the `/config.js` file at line no. 14 as `listPerPage: env.LIST_PER_PAGE || 10,` we will use it now.
+At this juncture, we will start to paginate the quotes 10 quotes per page. This has already been put in place in the `/config.js` file at line no. 14 as `listPerPage: env.LIST_PER_PAGE || 10,` and we will use it now.
 
 We will add a `/helper.js` on the root that should look like below:
 
@@ -389,7 +389,7 @@ module.exports = {
 
 We will use this helper.js file to calculate the offset. The other function will return an empty array if the rows variable is empty, else it will return rows.
 
-Next, we will update the query to get quotes in `/services/quotes.js` service. The change quote service looks like below:
+Next, we will update the query to get quotes in `/services/quotes.js` service. The changed quote service looks like below:
 
 ``` js
 const db = require('./db');
@@ -416,7 +416,7 @@ module.exports = {
 }
 ```
 
-The main difference for the pagination feature compared to the older quotes service is the query has offset and limit passed to it. Notice that we are using a prepared statement which makes the query secure from SQL injection. You can read more about SQL injection prevention with prepared statements in this [stackoverflow answer](https://stackoverflow.com/a/8265319/112849).
+The main difference for the pagination feature compared to the older quotes service is the query has offset and limit passed to it. Notice that we are using a prepared statement which makes the query secure from SQL injection. You can read more about SQL injection prevention with prepared statements in this [Stack Overflow answer](https://stackoverflow.com/a/8265319/112849).
 
 The other file changed to get the pagination feature is `/routes/quotes.js`. The new quotes.js route looks like the below now:
 
@@ -444,7 +444,7 @@ If you run the app and hit the browser with `http://localhost:3000/quotes?page=2
 
 <img class="center" loading="lazy" src="/images/nodejs-mysql-tutorial/06pagination-output.jpg" title="Nodemon output for quotes API pagination" alt="Quotes API pagination output for Node.js MySQL tutorial using Express js">
 
-So what happened here, is the main change is in the way we construct the `SELECT` query. Depending on the page number we calculate an offset and pass a different query:
+So what happened here is that the main change is in the way we construct the `SELECT` query. Depending on the page number we calculate an offset and pass a different query:
 
 * For page 1, the query is `SELECT id, quote, author FROM quote LIMIT 0,10`
 * For page 2, the query becomes `SELECT id, quote, author FROM quote LIMIT 10,10`
@@ -457,7 +457,7 @@ As you have a basic GET API up and running you can add more features to it like:
 
 * Add a new route like `/quotes/{id}` to get a single quote by id
 * You can add quote filter/search capability like by the author for instance
-* You can also search by word using SQL Like `%computer%` can give all quotes that have the word computer in it
+* You can also search by word using SQL LIKE `%computer%`, which can give all quotes that have the word computer in them
 * To make matters exciting for practice, add a new column called `category` and update the API.
 
 I will leave it up to you what else you would want to build on top of the newly created GET quotes REST API endpoint. The next step is to create a POST API to create new quotes.
@@ -468,7 +468,7 @@ To create new quotes we will need a Post API. Before we get on with it, let’s 
 
 1. We will not use a sophisticated validation library like [Joi](https://github.com/sideway/joi) for this demo.
 1. We will keep the response codes as simple as possible
-1. We will not build PUT (update) and DELETE endpoints. As you can run the INSERT query UPDATE and DELETE will be similar with a difference of the quote ID/IDs being passed in the request body.
+1. We will not build PUT (update) and DELETE endpoints. As you can run the INSERT query, UPDATE and DELETE will be similar with a difference of the quote ID/IDs being passed in the request body.
 
 Let’s get cracking with the code for the POST quotes API. The first thing is we will add the POST quotes route to `/routes/quotes.js` file just above `module.exports = router` line:
 
@@ -486,7 +486,7 @@ router.post('/', async function(req, res, next) {
 module.exports = router;
 ```
 
-After that, we will add `validateCreate` and `create` functions in the `/services/quotes.js` service file and expose `create` in module.exports  like below:
+After that, we will add `validateCreate` and `create` functions in the `/services/quotes.js` service file and expose `create` in module.exports like below:
 
 ``` js
 function validateCreate(quote) {
@@ -559,7 +559,7 @@ app.use((err, req, res, next) => {
 module.exports = app;
 ```
 
-Make sure to put it just above the `module.exports = app` line so that they get executed after the routes. Now you can start your app and try the cURL commands below:
+Make sure to put it just above the `module.exports = app` line so that it gets executed after the routes. Now you can start your app and try the cURL commands below:
 
 ``` bash
 curl -i -X POST -H 'Accept: application/json' -H 'Content-type: application/json' http://localhost:3000/quotes --data '{"quote":"Controlling complexity is the essence of computer programming."}' ; #should give an error about missing author
@@ -571,7 +571,7 @@ Below is the output of both cURL commands:
 
 <img class="center" loading="lazy" src="/images/nodejs-mysql-tutorial/07curl-output.jpg" title="cURL output for quotes API pagination" alt="Quotes API cURL for POST output of Node.js MySQL tutorial using Express js">
 
-Depending on the configs and the database records you might get a `duplicate entry` error. Just change the quote to something different and try. The code changes for the POST quote API is in this [pull request](https://github.com/geshan/nodejs-mysql/pull/6/files).
+Depending on the configs and the database records you might get a `duplicate entry` error. Just change the quote to something different and try. The code changes for the POST quote API are in this [pull request](https://github.com/geshan/nodejs-mysql/pull/6/files).
 
 You can find lots of quotes to try [here](https://github.com/skolakoda/programming-quotes-api).
 
@@ -583,7 +583,7 @@ If you want to try a hosted DB you can check this [Node.js HarperDB](https://ama
 
 ## TLDR; I want to run it quickly
 
-As all the code is in a public [Github repository](https://github.com/geshan/nodejs-mysql), you can get started in no time by running the following commands:
+As all the code is in a public [GitHub repository](https://github.com/geshan/nodejs-mysql), you can get started in no time by running the following commands:
 
 1. Clone the repository: `git clone git@github.com:geshan/nodejs-mysql.git`
 1. Then run `cd nodejs-mysql`
@@ -594,7 +594,7 @@ As all the code is in a public [Github repository](https://github.com/geshan/nod
 
 <img class="center" loading="lazy" src="/images/nodejs-mysql-tutorial/04quotes-dynamic-output.jpg" title="Quotes API with dynamic output from DB" alt="Quotes API dynamic output for Node.js MySQL tutorial using Express js from DB table quote">
 
-You can look at the code and try to see how the whole thing is pieced together in this Node.js MySQL tutorial with Express Js for a quotes REST API. This API can act as a good base for a [Node.js microservice](/blog/2020/11/nodejs-microservices/).
+You can look at the code and try to see how the whole thing is pieced together in this Node.js MySQL tutorial with Express.js for a quotes REST API. This API can act as a good base for a [Node.js microservice](/blog/2020/11/nodejs-microservices/).
 
 You can dockerize the REST API app following this step-by-step [tutorial](/blog/2020/11/nodejs-with-docker/). After that app is dockerized you can host it easily on something like [Google Cloud Run](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/). If you want a quick start testing ground without Docker, I would recommend [Glitch](https://glitch.com/). You can try 3 [Node.js free hosting](/blog/2021/01/free-nodejs-hosting/) options too.
 
@@ -602,4 +602,4 @@ You can dockerize the REST API app following this step-by-step [tutorial](/blog/
 
 Creating a REST API with Node.js and MySQL is not that difficult. 
 
-> Some things are not taken care of in this Node.js MySQL tutorial with Express but this is an excellent good starting point.
+> Some things are not taken care of in this Node.js MySQL tutorial with Express but this is an excellent starting point.

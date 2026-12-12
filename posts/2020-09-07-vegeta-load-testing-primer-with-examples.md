@@ -14,7 +14,7 @@ keywords: vegeta load testing, vegeta load testing examples, vegeta load test, l
   testing
 
 ---
-Load testing is an important part of releasing a reliable API or application. Vegeta load testing will give you the confidence that the application will work well under a defined load. In this post, we will discuss how to use Vegeta for your load testing needs with some GET request examples. As it is just a go binary it is much easier to set up and use than you think, let's get started.
+Load testing is an important part of releasing a reliable API or application. Vegeta load testing will give you the confidence that the application will work well under a defined load. In this post, we will discuss how to use Vegeta for your load testing needs with some GET request examples. As it is just a Go binary it is much easier to set up and use than you think, let's get started.
 
 <!-- more -->
 
@@ -22,23 +22,23 @@ Load testing is an important part of releasing a reliable API or application. Ve
 
 ## What is Load testing?
 
-Load testing in plain terms means testing an application by simulating some concurrent requests to determine the behavior of the application in the real world like scenario. Basically, it tests how the application will respond when multiple simultaneous users try to use the application.
+Load testing in plain terms means testing an application by simulating some concurrent requests to determine the behavior of the application in a real-world-like scenario. Basically, it tests how the application will respond when multiple simultaneous users try to use the application.
 
 > There are many ways to load test applications/APIs and Vegeta is one of the easiest tools to perform load testing on your APIs or applications.
 
-I had once written about [fast and not so fast test](/blog/2016/03/there-are-only-two-types-of-automated-software-tests/), that would be a good post to read more about testing. This tutorial will guide you on how to install and use Vegeta for load testing.
+I had once written about [fast and not so fast tests](/blog/2016/03/there-are-only-two-types-of-automated-software-tests/), that would be a good post to read more about testing. This tutorial will guide you on how to install and use Vegeta for load testing.
 
 ## Prerequisites for this tutorial
 
 Before jumping on the main topic let’s look at some prerequisites:
 
 * You are good with using the command line (installing and executing CLI apps)
-* Your application/API is deployed on a server (staging/production) to test it. Local tests are fine too still they might not give an accurate picture of how the server will behave on load.
-* You have some experience with load testing (may be used [locust](https://www.geeksforgeeks.org/load-testing-using-locust/) or [Jmeter](https://www.guru99.com/jmeter-tutorials.html) in the past)
+* Your application/API is deployed on a server (staging/production) to test it. Local tests are fine too. Still, they might not give an accurate picture of how the server will behave under load.
+* You have some experience with load testing (maybe used [Locust](https://www.geeksforgeeks.org/load-testing-using-locust/) or [JMeter](https://www.guru99.com/jmeter-tutorials.html) in the past)
 
 ## Alternatives and why Vegeta
 
-Load testing can be done in multiple ways, there are many different SAAS for load testing too. Still, locally installed tools are a great way to load test your application or API. I have used [Locust](https://locust.io/) in the past. The setup and execution are not as easy and straightforward as [Vegeta](https://github.com/tsenart/vegeta).
+Load testing can be done in multiple ways, there are many different SaaS tools for load testing too. Still, locally installed tools are a great way to load test your application or API. I have used [Locust](https://locust.io/) in the past. The setup and execution are not as easy and straightforward as [Vegeta](https://github.com/tsenart/vegeta).
 
 Another option is to go with [JMeter](https://jmeter.apache.org/). Apache JMeter is a fully-featured load testing tool which also translates to knowing its concepts and having a steep learning curve.
 
@@ -46,11 +46,11 @@ Another option is to go with [JMeter](https://jmeter.apache.org/). Apache JMeter
 
 To start with, simply provide a URL and give it how many requests per second you want the URL to be hit with. Vegeta will hit the URL with the frequency provided and can give the HTTP response codes and response time in an easy to comprehend graph.
 
-> The best thing about Vegeta is there is no need to install python or Java to get started. Next, let’s install Vegeta to begin Vegeta load testing.
+> The best thing about Vegeta is there is no need to install Python or Java to get started. Next, let’s install Vegeta to begin Vegeta load testing.
 
 ## Install Vegeta
 
-Let us look at the official way Vegeta define itself:
+Let us look at the official way Vegeta defines itself:
 
 > Vegeta is a versatile HTTP load testing tool built out of a need to drill HTTP services with a constant request rate. It can be used both as a command-line utility and a library.
 
@@ -58,7 +58,7 @@ The easiest way to begin load testing with Vegeta is to download the right execu
 
 ### Install on Linux
 
-If you are on a 64-bit Linux you can make Vegeta work with the following set of commands:
+If you are on 64-bit Linux you can make Vegeta work with the following set of commands:
 
 ``` bash
 cd ~/downloads
@@ -68,7 +68,7 @@ chmod +x vegeta
 ./vegeta --version
 ```
 
-If you want to execute Vegeta from any path, you can add a symlink to your path executing a command like `ln -s ~/downloads/vegeta ~/bin/vegeta` , then it will work on a new CLI tab.
+If you want to execute Vegeta from any path, you can add a symlink to your path by executing a command like `ln -s ~/downloads/vegeta ~/bin/vegeta`, then it will work on a new CLI tab.
 
 ### Install on Mac
 
@@ -94,7 +94,7 @@ You should see a version number displayed.
 
 ## Your first Vegeta load testing command
 
-There are multiple ways to use the Vegeta load testing tool, one of the simplest ways to get the output on the command line for faster analysis. To your first Vegeta load testing command execute the following:
+There are multiple ways to use the Vegeta load testing tool, one of the simplest ways is to get the output on the command line for faster analysis. To run your first Vegeta load testing command, execute the following:
 
 ``` bash
 echo "GET http://httpbin.org/get" | vegeta attack -duration=5s -rate=5 | vegeta report --type=text
@@ -104,13 +104,13 @@ So what just happened here?
 
 1. We echoed the URL in this case httpbin.org/get and we passed it through Vegeta attack
 2. `vegeta attack` is the main command that ran the Vegeta load test with 5 requests per second for 5 seconds
-3. The last but equally important command executed was `vegeta report` get show the report of the attack as text.
+3. The last but equally important command executed was `vegeta report` to show the report of the attack as text.
 
 You can see a sample output below:
 
 <img class="center" loading="lazy" src="/images/vegeta-load-testing/02vegeta-load-testing-text-output.jpg" title="Vegeta load testing text output" alt="Text output of 5 RPS for 5 seconds">
 
-Vegeta load testing tool ran the attack of 25 requests spread over 5 seconds at 5 RPS. The minimum response time was 240 ms and the maximum was 510 ms with a 100% success rate. This means all the requests came back as a 200. Further, let's have a look at how we can see a more graphical output.
+The Vegeta load testing tool ran the attack of 25 requests spread over 5 seconds at 5 RPS. The minimum response time was 240 ms and the maximum was 510 ms with a 100% success rate. This means all the requests came back as a 200. Further, let's have a look at how we can see a more graphical output.
 
 ## Vegeta Load testing with graphical output
 
@@ -124,7 +124,7 @@ Let’s analyze how we used Vegeta for load testing httpbin.org here:
 
 1. We went to the user home with `cd` command
 2. Then we set up the URL for `vegeta attack` by echoing `GET http://httpbin.org/get`
-3. This step is when we “attack” (a.k.a load test) httpbin servers at 10 requests per second for 30 seconds duration (so in total 300 requests in 30 seconds) we also specified that we want the output at `results-vegeta-httbin-get.bin` file
+3. This step is when we “attack” (a.k.a load test) httpbin servers at 10 requests per second for 30 seconds duration (so in total 300 requests in 30 seconds). We also specified that we want the output in the `results-vegeta-httbin-get.bin` file
 4. Now this result is like a binary that can’t be read easily so the next thing is we read the contents of this binary file with `cat` and passed it to `vegeta plot` with a fancy title and filename to get the HTML file
 5. When we open the created HTML file we can see a graph like below in the HTML file:
 
@@ -170,7 +170,7 @@ As we have seen doing load testing on multiple URLs with Vegeta is a breeze. Veg
 
 This post was like scratching the surface with a primer on load testing with Vegeta. There are many advanced things that can be done with Vegeta load testing. Vegeta has been very useful on multiple occasions. I had once used Vegeta to load test Google Cloud Functions and Google [Cloud Run](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/ "Reasons to use Serverless containers with Google cloud run") with the same code to see the response time difference between those two for a [talk](/blog/2019/11/from-0-to-working-serverless-url-for-a-containerized-app-with-google-cloud-run-slides-and-video/). The graph comparing both the services made the difference crystal clear.
 
-In another instance, we tested a new public-facing [microservice](/blog/2018/10/moving-from-a-and-b-to-\~150-microservices/) that was replacing a part of an old monolith. It was very useful doing Vegeta load testing to know the response time difference for similar Request Per Second loads.
+In another instance, we tested a new public-facing [microservice](/blog/2018/10/moving-from-a-and-b-to-\~150-microservices/) that was replacing a part of an old monolith. It was very useful doing Vegeta load testing to know the response time difference for similar Requests Per Second loads.
 
 Load testing the application or API you want to go to production with is crucial.
 

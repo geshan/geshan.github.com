@@ -16,7 +16,7 @@ description: Learn how to use RabbitMQ with Node.js publisher and consumer, set 
 keywords: rabbitmq docker, rabbitmq node.js, rabbitmq node, rabbitmq nodejs
 
 ---
-Using RabbitMQ with Node.js to offload the things to process in the background is very useful. Adding Docker and docker-compose in that mix for local development makes setting up RabbitMQ and node.js a breeze. In this post, we will explore how to set up RabbitMQ and Node.js with docker and docker-compose using a dummy send email example, let's get rolling!
+Using RabbitMQ with Node.js to offload the things to process in the background is very useful. Adding Docker and docker-compose in that mix for local development makes setting up RabbitMQ and Node.js a breeze. In this post, we will explore how to set up RabbitMQ and Node.js with docker and docker-compose using a dummy send email example. Let's get rolling!
 
 <!-- more -->
 
@@ -38,11 +38,11 @@ Using RabbitMQ with Node.js to offload the things to process in the background i
 
 ## Why use async processing
 
-Before going deeper into using RabbitQM with Node.js using Docker and Docker compose, let’s discuss why we need async processing first. Imagine this, you run an e-commerce store. As the customer has placed an order, there is a need to send an order confirmation email or SMS.
+Before going deeper into using RabbitMQ with Node.js using Docker and Docker compose, let’s discuss why we need async processing first. Imagine this, you run an e-commerce store. As the customer has placed an order, there is a need to send an order confirmation email or SMS.
 
 > Let’s say if the email service provider has a downtime of 2 minutes should the checkout process be blocked? The answer is no.
 
-Similarly, if there are 10 orders in the same second, should the customer wait longer to see the order confirmation screen because the email service provider’s APIs are responding slow? Again a No.
+Similarly, if there are 10 orders in the same second, should the customer wait longer to see the order confirmation screen because the email service provider’s APIs are responding slowly? Again a No.
 
 These are typical examples where async processing or processing things in the background that don’t slow down and/or block the main operation is very useful. In the above example, the critical path is to be able to checkout, the e-commerce website can function without the email being sent but can’t earn if the order is not taken. All of these kinds of operations like sending an email, resizing a picture (which is resource-heavy too) can be set up as async tasks.
 
@@ -50,15 +50,15 @@ Pushing secondary tasks in the background also provides us with better [software
 
 > For async and/or later processing if tasks are pushed into a queue multiple workers can perform the task making it easy to scale horizontally. Along the same lines, if the task depends on a third party and if that service is down or slow it does not block the primary and critical operation. Which leads to more resilient software.
 
-You can also listen to a [talk](/blog/2014/08/basic-overview-of-message-queues-rabbit/) I did in 2014 about RabbitMQ for more explanation on this topic. This takes us to use queues with message brokers for such tasks that can be done in the background.
+You can also listen to a [talk](/blog/2014/08/basic-overview-of-message-queues-rabbit/) I did in 2014 about RabbitMQ for more explanation on this topic. This takes us to using queues with message brokers for such tasks that can be done in the background.
 
 ## RabbitMQ quick introduction
 
-[RabbitMQ](https://www.rabbitmq.com/) brands itself as the “most widely deployed and most popular open-source message broker”. It has other open-source and SAAS competitors like Amazon SQS and Google PubSub to name a couple.
+[RabbitMQ](https://www.rabbitmq.com/) brands itself as the “most widely deployed and most popular open-source message broker”. It has other open-source and SaaS competitors like Amazon SQS and Google PubSub to name a couple.
 
 > In plain English, RabbitMQ is a software written in Erlang based on Advanced Message Queuing Protocol (AMQP), that provides a way to manage messages using exchanges and routing keys to put them in the right queues to be consumed by consumers.
 
-Currently, it is under [VMWare](https://www.vmware.com/au/company/acquisitions/rabbitmq.html). To further understand how exchanges, routing keys, and queues work in RabbitMQ please watch the video below:
+Currently, it is under [VMware](https://www.vmware.com/au/company/acquisitions/rabbitmq.html). To further understand how exchanges, routing keys, and queues work in RabbitMQ please watch the video below:
 
 {% youtube "deG25y_r6OY" %}
 
@@ -71,7 +71,7 @@ Below are some prerequisites before we delve deeper into commands and code:
 1. Docker and docker-compose should be installed and running on your machine. I am using Docker version 20.10.2 and Docker-compose version 1.27.4 on a Mac.
 2. Node.js should be installed and running locally or on a docker container. The latest LTS like Node.js 16 is preferred.
 3. A general understanding of how Node.js and Docker work is expected.
-4. Knowledge using npm commands is very helpful to follow this tutorial better.
+4. Knowledge of using npm commands is very helpful to follow this tutorial better.
 5. Some basic knowledge of how message queues work will be helpful but not required.
 
 Time to jump into the commands and some Node.js code now.
@@ -105,9 +105,9 @@ networks:
     driver: bridge
 ```
 
-Let’s quickly see what the docker-compose file is doing. First, we specify a service called `rabbitmq` that uses an image from Dockerhub. The image is RabbitMQ 3.8 with management plugin alpine edition. Next, we name the container `rabbitmq`.
+Let’s quickly see what the docker-compose file is doing. First, we specify a service called `rabbitmq` that uses an image from Docker Hub. The image is RabbitMQ 3.8 with management plugin alpine edition. Next, we name the container `rabbitmq`.
 
-After that, we expose local port 5673 to container port 5672 and local port 15673 to container port 15672 respectively. RabbitMQ runs on port 5672 and the management console web UI runs on port number 15672 of the container, we are mapping it to different local ports just to keep it different.
+After that, we expose local port 5673 to container port 5672 and local port 15673 to container port 15672 respectively. RabbitMQ runs on port 5672 and the management console web UI runs on port number 15672 of the container; we are mapping them to different local ports just to keep them different.
 
 Consequently, we map volumes so that our [durable queues](https://www.rabbitmq.com/queues.html#durability) and logs are not lost on container restart. Subsequently, we created a bridge network called `rabbitmq_nodejs` that we are going to use later when we publish and consume the message with some Node.js code.
 
@@ -121,13 +121,13 @@ It will give us output similar to the below:
 
 <img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/02rabbitmq-docker.jpg" title="Run RabbitMQ with Docker and Docker compose" alt="Run RabbitMQ with Docker and Docker compose">
 
-Please be aware that we are using the default configuration used by the official [RabbitMQ docker image](https://hub.docker.com/_/rabbitmq). This means it will use `guest`:`guest` for username and password including other default settings. To check if our RabbitMQ is running fine, it is best to hit `http://localhost:15673` on the browser of our choice. We should see a long screen like below:
+Please be aware that we are using the default configuration used by the official [RabbitMQ docker image](https://hub.docker.com/_/rabbitmq). This means it will use `guest`:`guest` for username and password including other default settings. To check if our RabbitMQ is running fine, it is best to hit `http://localhost:15673` on the browser of our choice. We should see a login screen like below:
 
-<img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/03rabbitmq-mgmt-login.jpg" title="RabbitMQ managemment running locally - login with guest:guest" alt="RabbitMQ managemment running locally - login with guest:guest">
+<img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/03rabbitmq-mgmt-login.jpg" title="RabbitMQ management running locally - login with guest:guest" alt="RabbitMQ management running locally - login with guest:guest">
 
 If we provide the username `guest` with password `guest` and hit login, we will get into a screen like below which is the RabbitMQ management interface.
 
-<img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/04rabbitmq-mgmt-overview.jpg" title="RabbitMQ managemment overview running locally with docker and docker compose" alt="RabbitMQ managemment overview running locally with docker and docker compose">
+<img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/04rabbitmq-mgmt-overview.jpg" title="RabbitMQ management overview running locally with docker and docker compose" alt="RabbitMQ management overview running locally with docker and docker compose">
 
 As seen in the above video, this is the dashboard that gives us a way to configure RabbitMQ as well as see what's happening in the queues and the exchanges. We can click around and see there are some exchanges already set up out of the box but there are no queues.
 
@@ -150,7 +150,7 @@ npm init -y
 npm i --save amqplib
 ```
 
-At this point, there should be After that we will create a file called `publisher.js` with the following contents:
+After that, we will create a file called `publisher.js` with the following contents:
 
 ```js
 const amqplib = require('amqplib');
@@ -184,7 +184,7 @@ const amqpUrl = process.env.AMQP_URL || 'amqp://localhost:5673';
 })();
 ```
 
-Time to recap what the above code is doing. First, we get the `amqplib` library and define the `amqpUrl` which first tries to get it from the environment variable `AMQP_URL` if not found, it defaults to localhost port 5763. Next, we have an Immediately Invoked Function Expression (IIFE) which is async to support [await calls](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await). In this function, we get a connection to the RabbitMQ server and then create a channel for our communication.
+Time to recap what the above code is doing. First, we get the `amqplib` library and define the `amqpUrl` which first tries to get it from the environment variable `AMQP_URL`; if not found, it defaults to localhost port 5673. Next, we have an Immediately Invoked Function Expression (IIFE) which is async to support [await calls](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await). In this function, we get a connection to the RabbitMQ server and then create a channel for our communication.
 
 After that, we make sure that the exchange exists and the queue exists too. We also specify that the queue is durable, which means the queue will remain intact if the RabbitMQ server restarts. If they don’t exist they will be created. Subsequently, we bind the exchange and the queue with the routing key. As our example is about emails, we are creating an exchange for user sign-up and a queue for user sign-up emails.
 
@@ -194,7 +194,7 @@ The code for the publisher and related NPM files are available in this [pull req
 
 ## Consume messages with Node.js
 
-To consume the published message there can be multiple consumers. If there are multiple consumers, messages will be distributed with a round-robin algorithm. Below is the Node.js code for consuming RabbitMQ messages as consumer.js file:
+To consume the published message there can be multiple consumers. If there are multiple consumers, messages will be distributed with a round-robin algorithm. Below is the Node.js code for consuming RabbitMQ messages as a consumer.js file:
 
 ```js
 const amqplib = require('amqplib');
@@ -231,15 +231,15 @@ async function processMessage(msg) {
 })();
 ```
 
-Let’s look at the code for this `consumer.js` file is doing. First, we are requiring the `amqplib` and defining the amqpUrl to connect to the RabbitMQ server. Then we have another IIFE that is async as well. Consequently, we set up a connection and a channel. This time we specify a [prefetch](https://www.cloudamqp.com/blog/how-to-optimize-the-rabbitmq-prefetch-count.html) count of 10, which tells how many messages are being pulled in by the consumer at the same time. Subsequently, we specify the queue to which the consumer will listen to which is `user.sign_up_email` in this example.
+Let’s look at what the code for this `consumer.js` file is doing. First, we are requiring the `amqplib` and defining the amqpUrl to connect to the RabbitMQ server. Then we have another IIFE that is async as well. Consequently, we set up a connection and a channel. This time we specify a [prefetch](https://www.cloudamqp.com/blog/how-to-optimize-the-rabbitmq-prefetch-count.html) count of 10, which tells how many messages are being pulled in by the consumer at the same time. Subsequently, we specify the queue to which the consumer will listen, which is `user.sign_up_email` in this example.
 
-Next up, we have a listener that listens for any `SIGINT`. It is usually the `CTRL+C` behing hit on the keyboard or any other way the process is about to be killed. On `SIGINT` we do the housekeeping of closing the channel and connection before exiting the process.
+Next up, we have a listener that listens for any `SIGINT`. It is usually the `CTRL+C` being hit on the keyboard or any other way the process is about to be killed. On `SIGINT` we do the housekeeping of closing the channel and connection before exiting the process.
 
 After that, we make sure the queue exists and then start consuming the message when it arrives on the queue. Message processing is just a console.log for now. Reading the tutorial I wrote about [sending emails with Node.js and Sendgrid](https://blog.logrocket.com/how-to-send-emails-with-node-js-using-sendgrid/) would be helpful at this point. The other part we do is we `ack` the message which tells RabbitMQ that the message was successfully processed.
 
 Another option is to [nack](https://www.rabbitmq.com/nack.html) the message which informs RabbitMQ that the message was not processed successfully and depending on the configuration it can be re-queued or sent to a [dead letter queue](https://www.rabbitmq.com/dlx.html).
 
-The other code is self-explanatory. You can even try our [Node.js with docker](/blog/2020/11/nodejs-with-docker/) for an Express JS app. The consumer code is available in this [pull request](https://github.com/geshan/nodejs-rabbitmq-docker/pull/3/files). Consequently, we will run the Node.js code in a docker container.
+The other code is self-explanatory. You can even try out [Node.js with docker](/blog/2020/11/nodejs-with-docker/) for an Express JS app. The consumer code is available in this [pull request](https://github.com/geshan/nodejs-rabbitmq-docker/pull/3/files). Consequently, we will run the Node.js code in a docker container.
 
 ## Set up Docker and Docker compose for Node.js
 
@@ -267,13 +267,13 @@ COPY ./*.js ./
 CMD ["node", "consumer.js"]
 ```
 
-We are using the latest Node.js LTS 18 with the alpine version as it is smaller than the options at around [50 MB](https://hub.docker.com/layers/library/node/18-alpine/images/sha256-67373bd5d90ea600cb5f0fa58d7a5a4e6ebf50b6e05c50c1d1cc22df5134db43?context=explore). Next, we set the `WORKDIR` to `/src` and then copy the package.json and package-lock.json file to the “workdir” `/src`.
+We are using the latest Node.js LTS 18 with the alpine version as it is smaller than the options at around [50 MB](https://hub.docker.com/layers/library/node/18-alpine/images/sha256-67373bd5d90ea600cb5f0fa58d7a5a4e6ebf50b6e05c50c1d1cc22df5134db43?context=explore). Next, we set the `WORKDIR` to `/src` and then copy the package.json and package-lock.json files to the “workdir” `/src`.
 
 Consequently, we start defining the “production” stage where we set `NODE_ENV` to production and run `npm ci` to get all the npm dependencies as defined in the lock file. To make better use of the docker build-cache, only after running the npm ci we copy all the `.js` files to the work dir. Then we put the `CMD` as “node consumer.js” to run the consumer in production.
 
 After the production stage, we define the dev stage in the Dockerfile. Here it is different from the production one, we first install bash. After that, we pull in [wait-for-it](https://github.com/vishnubob/wait-for-it) bash script because we want to wait for the RabbitMQ server to be running before the consumer tries to connect to it. Subsequently, we make it executable with `chmod +x wait-for-it.sh`.
 
-Next, we set the `NODE_ENV` to be “development” for this stage. Then we run `npm install` to get all the npm dependencies, if there were any dev dependencies like jest for testing it would have been pulled in too. Towards the end, we copy all the `js` files to `/src` and run the consumer.
+Next, we set the `NODE_ENV` to be “development” for this stage. Then we run `npm install` to get all the npm dependencies; if there were any dev dependencies like Jest for testing, they would have been pulled in too. Towards the end, we copy all the `js` files to `/src` and run the consumer.
 
 After the docker file is put in place, we will make some changes to the docker-compose file to include this docker file. The new docker-compose.yml file should look like the below to incorporate the docker file that runs the consumer:
 
@@ -310,9 +310,9 @@ networks:
     driver: bridge
 ```
 
-The main change here is, we define a new service called `consumer` which builds the Dockerfile we defined above with target `dev`. To keep things simple, we copy all the files from the current folder to `/src` which is the work dir on the container with volumes. Next, we define this node.js container `depends_on` the `rabbitmq` container. This will only define the [sequence of start up](https://docs.docker.com/compose/startup-order/) of the container but not wait for the dependent container to be running; that is where wait-for-it comes into play. We wait for a maximum of 30 seconds for the RabbitMQ server to be up before the consumer starts.
+The main change here is, we define a new service called `consumer` which builds the Dockerfile we defined above with target `dev`. To keep things simple, we copy all the files from the current folder to `/src` which is the work dir on the container with volumes. Next, we define this Node.js container `depends_on` the `rabbitmq` container. This will only define the [sequence of start up](https://docs.docker.com/compose/startup-order/) of the container but not wait for the dependent container to be running; that is where wait-for-it comes into play. We wait for a maximum of 30 seconds for the RabbitMQ server to be up before the consumer starts.
 
-Subsequently, we sent some environment variables. The most important being `AMQP_URL` which tells the consumer which RabbitMQ server to connect to using the AMQP protocol. It maps to the right host and port as part of the [docker compose network](https://docs.docker.com/compose/networking/) with the correct credentials. In this guide, you can learn more about [docker compose environment variables](/blog/2023/08/docker-compose-environment-variables/) and its precedence.
+Subsequently, we set some environment variables. The most important being `AMQP_URL` which tells the consumer which RabbitMQ server to connect to using the AMQP protocol. It maps to the right host and port as part of the [docker compose network](https://docs.docker.com/compose/networking/) with the correct credentials. In this guide, you can learn more about [docker compose environment variables](/blog/2023/08/docker-compose-environment-variables/) and their precedence.
 
 The changes for the docker-compose file and Dockerfile are available in this [pull request](https://github.com/geshan/nodejs-rabbitmq-docker/pull/4/files). In the following section, we will test that all this setup and code works as intended.
 
@@ -332,9 +332,9 @@ A thing to notice here towards the end is that the consumer started after 23 sec
 
 <img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/06rabbitmq-nodejs-consumer-waiting.jpg" title="Node.js consumer waiting for RabbitMQ to start with Docker compose" alt="Node.js consumer waiting for RabbitMQ to start with Docker compose">
 
-If we login on to the RabbitMQ management console and see the Queues, we will see the `user.sign_up_email` queue and there will be a consumer waiting for messages as below:
+If we log in to the RabbitMQ management console and see the Queues, we will see the `user.sign_up_email` queue and there will be a consumer waiting for messages as below:
 
-<img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/07nodejs-consumer-on-rabbitmq-mgmt.jpg" title="Node.js consumer visible on RabbitMQ mangaement UI" alt="Node.js consumer visible on RabbitMQ mangaement UI">
+<img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/07nodejs-consumer-on-rabbitmq-mgmt.jpg" title="Node.js consumer visible on RabbitMQ management UI" alt="Node.js consumer visible on RabbitMQ management UI">
 
 To test publishing some messages we will run the following command:
 
@@ -342,22 +342,22 @@ To test publishing some messages we will run the following command:
 docker-compose exec consumer /bin/bash -c 'for ((i=1;i<=15;i++)); do node publisher.js; done'
 ```
 
-The above command will publish 15 messages to the queue with a bash loop. These messages will be processed by the consumer running in the same container. The consumer logs you can follow by running `docker-compose logs -f consumer` will look something like below when the messages are publishing:
+The above command will publish 15 messages to the queue with a bash loop. These messages will be processed by the consumer running in the same container. The consumer logs you can follow by running `docker-compose logs -f consumer` will look something like below when the messages are being published:
 
 <img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/08nodejs-consumer-processing-messages.jpg" title="Node.js consumer processing messages published by the publisher" alt="Node.js consumer processing messages published by the publisher">
 
-While the messages are procssed by the consumers, the RabbitMQ management console screen for that queue will look like the below:
+While the messages are processed by the consumers, the RabbitMQ management console screen for that queue will look like the below:
 
 <img class="center" loading="lazy" src="/images/rabbitmq-docker-nodejs/09rabbitmq-messages-consumed.gif" title="Node.js consumer processing messages visible in RabbitMQ management console" alt="Node.js consumer processing messages visible in RabbitMQ management console">
 
-There was a spike of 15 incoming messages and the green line in the graph shows that all of them were processed and sucessfully acked. Another thing visible on that screen is, there is only 1 consumer on the queue with a prefetch count of 10 as we set in the config.
+There was a spike of 15 incoming messages and the green line in the graph shows that all of them were processed and successfully acked. Another thing visible on that screen is, there is only 1 consumer on the queue with a prefetch count of 10 as we set in the config.
 
 We have successfully tested publishing and consuming messages on RabbitMQ with Node.js running on Docker and Docker Compose.
 
 ## Conclusion
 
-In this step-by-step tutorial, we saw how to set up RabbitMQ with Docker and Docker Compose first. Then we added a publisher and consumer code with Node.js. After that, we put the Node.js code in a Docker container and plugged it into the existing docker-compose that already had the RabbitMQ container defined.
+In this step-by-step tutorial, we saw how to set up RabbitMQ with Docker and Docker Compose first. Then we added publisher and consumer code with Node.js. After that, we put the Node.js code in a Docker container and plugged it into the existing docker-compose that already had the RabbitMQ container defined.
 
-> In a more real-life application, the messages may be produced by a different service potentially written in a different language like PHP or Python. The message can be consumed by another service written in Node.js or GoLang.
+> In a more real-life application, the messages may be produced by a different service potentially written in a different language like PHP or Python. The message can be consumed by another service written in Node.js or Golang.
 
 As long as the messages are passed on using a standard notation like JSON, they should be easily produced and processed by the respective consumer. You can also try out [PostgreSQL with Docker](/blog/2021/12/docker-postgres/) for a relational DBMS. I hope this guide was useful to scratch the surface of RabbitMQ with Docker and publishing and consuming RabbitMQ messages with Node.js. Happy async processing!

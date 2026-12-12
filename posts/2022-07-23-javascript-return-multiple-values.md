@@ -12,7 +12,7 @@ description: Learn how to return multiple values from a function in JavaScript u
 keywords: run world's top website for free, top website free
 
 ---
-Learn how to return multiple values from a function call in Javascript. Unlike [go lang](https://gobyexample.com/multiple-return-values), JavaScript does not have a native way to return multiple values from a single function. In this post, you will learn how to improvise on this and get around the issue if you have to get back multiple values from a JavaScript function call. Time to get going.
+Learn how to return multiple values from a function call in JavaScript. Unlike [go lang](https://gobyexample.com/multiple-return-values), JavaScript does not have a native way to return multiple values from a single function. In this post, you will learn how to improvise on this and get around the issue if you have to get back multiple values from a JavaScript function call. Time to get going.
 
 <!-- more -->
 
@@ -36,12 +36,12 @@ function getPersonalData() {
   const fullName = ‘John Doe'
 }
 ```
-Let’s say if you have the need to return multiple values from the `getPersonalData` function like both the full name and age of the person how will you get it done?
+Let’s say if you have the need to return multiple values from the `getPersonalData` function, like both the full name and age of the person, how will you get it done?
 
 
 ## Returning multiple values in Go lang
 
-In languages like Go lang, there is a possibility to return multiple values from a function, below is a code example with Go: 
+In languages like Go lang, there is a possibility to return multiple values from a function. Below is a code example with Go: 
 
 ```go
 package main
@@ -79,7 +79,7 @@ const person = getPersonalData();
 console.log(`${person[0]} is ${person[1]} years old.`);
 ```
 
-As seen above, multiple (two) values have been returned from the `getPersonalData` function wrapped in an array. A better and more expressive way of doing this with [desctrcturing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) in JavaScirpt which will look like:
+As seen above, multiple (two) values have been returned from the `getPersonalData` function wrapped in an array. A better and more expressive way of doing this is with [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) in JavaScript, which will look like:
 
 
 ```js
@@ -113,7 +113,7 @@ const person = getPersonalData();
 console.log(`${person.fullName} is ${person.age} years old.`);
 ```
 
-You can see above the full name and age of `John Doe` has been packaged as properties of an object. This enabled the code to return two values from the function. Following this approach, even returning more than two values from a function in JavaScript will be easy to attain.
+You can see above the full name and age of `John Doe` have been packaged as properties of an object. This enabled the code to return two values from the function. Following this approach, even returning more than two values from a function in JavaScript will be easy to attain.
 
 The same code using the power of destructuring to make it more eloquent and easier to understand is as follows:
 
@@ -129,13 +129,13 @@ const {fullName, age } = getPersonalDataObj();
 console.log(`${fullName} is ${age} years old.`);
 ```
 
-Same as above the `{fullName, age}` is used to destructure the object in this example. Here, the variable names match the property of the object which makes it easier to comprehend.
+Same as above, the `{fullName, age}` is used to destructure the object in this example. Here, the variable names match the properties of the object, which makes it easier to comprehend.
 
 You can view all the code examples in this [GitHub repository](https://github.com/geshan/javascript-return-mutiple-values). For your convenience, you can quickly fiddle around with the code examples on [JsFiddle](https://jsfiddle.net/geshan/3nojub9q/10/) too.
 
 ## Code on JsFiddle
 
-Below is the running code example of Js fiddle, be sure to view the console on your browser to see the output of the code examples when you switch to the result tab:
+Below is the running code example on JsFiddle. Be sure to view the console on your browser to see the output of the code examples when you switch to the result tab:
 
 <script async src="//jsfiddle.net/geshan/3nojub9q/10/embed/js,result/"></script>
 

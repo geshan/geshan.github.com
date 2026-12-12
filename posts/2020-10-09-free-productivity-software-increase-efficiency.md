@@ -8,7 +8,7 @@ tags:
 cover: "/images/free-productivity-software/01productivity.jpg"
 pagetitle: 5 free productivity software to increase your efficiency
 description: This list of 5+ free productivity software will help you attain more
-  output. If you want enhance your outcome, you must try the applications mentioned
+  output. If you want to enhance your outcome, you must try the applications mentioned
   in this post.
 keywords: free productivity software, free productivity apps, free productivity applications
 
@@ -41,23 +41,23 @@ Peter Drucker once [wrote](https://hbr.org/2010/10/what-cant-be-measured), “Wh
 
 Without any doubt, the same thing applies to your time. If you cannot measure where you spend your time you can never improve and manage it. Time is the most scarce resource. You could earn back money if you lost it but if time has passed it can’t be gained back. So start tracking your time.
 
-To track your time, I would suggest manual tracking with the Toggl track software. Toggl has recently diversified and rebranded the time tracking as [Toggl Track](https://toggl.com/track/).
+To track your time, I would suggest manual tracking with the Toggl Track software. Toggl has recently diversified and rebranded the time tracking as [Toggl Track](https://toggl.com/track/).
 
 <img class="center" loading="lazy" src="/images/free-productivity-software/02toggl-track.jpg" title="Track your time with Toggl Track" alt="Toggl Website">
 
-The idea is simple whenever you start working on something, you start the timer. You can name the task, pick a project, client, and add tags. When you finish stop the timer. This might sound mundane in the beginning. Over time you will get a gold mine of data on where your time was spent.
+The idea is simple: whenever you start working on something, you start the timer. You can name the task, pick a project, client, and add tags. When you finish stop the timer. This might sound mundane in the beginning. Over time you will get a gold mine of data on where your time was spent.
 
-I use a dedicated [desktop](https://toggl.com/track/toggl-desktop/) and a [mobile](https://toggl.com/track/mobile-time-tracking-app/) app. You can get started with the [chrome extension](https://chrome.google.com/webstore/detail/toggl-track-productivity/oejgccbfbmkkpaidnkphaiaecficdnfn) or the [web app](https://toggl.com/track/login/) if a dedicated app feels like an early commitment. You can easily log in with your Google Account and get started in seconds.
+I use a dedicated [desktop](https://toggl.com/track/toggl-desktop/) and a [mobile](https://toggl.com/track/mobile-time-tracking-app/) app. You can get started with the [Chrome extension](https://chrome.google.com/webstore/detail/toggl-track-productivity/oejgccbfbmkkpaidnkphaiaecficdnfn) or the [web app](https://toggl.com/track/login/) if a dedicated app feels like an early commitment. You can easily log in with your Google Account and get started in seconds.
 
-> Trust me, you will not regret tracking time. It can even be used for a basis to discuss achievement in your performance review.
+> Trust me, you will not regret tracking time. It can even be used as a basis to discuss achievement in your performance review.
 
 In case you do any freelancing work it can also double up as your hours’ tracker for billing purposes.
 
-If you want something to work automatically in the background to start with. You can give [Rescue Time](https://www.rescuetime.com/ref/631000) a try. It will report back to you how much time you spent on a particular application or website too. Stop wondering where your time flew off, get a log of each minute spent on any screen. Rescue time also has both desktop and mobile applications. You can log in with your Google account and the free plan should be a great start.
+If you want something to work automatically in the background to start with, you can give [RescueTime](https://www.rescuetime.com/ref/631000) a try. It will report back to you how much time you spent on a particular application or website too. Stop wondering where your time flew off, get a log of each minute spent on any screen. RescueTime also has both desktop and mobile applications. You can log in with your Google account and the free plan should be a great start.
 
 ### World Time Buddy
 
-Picture this, you need to schedule a meeting with a friend. You are in Sydney and your friend lives in Dubai. You start wondering should I do it at 8 AM or 5 PM Sydney time. Here is your answer: it is best to do it at 5 PM which is 10 AM in Dubai, how do I know this? Because [World Time Buddy](https://www.worldtimebuddy.com/) free productivity software gives us an easy-to-use interface to know this critical information.
+Picture this, you need to schedule a meeting with a friend. You are in Sydney and your friend lives in Dubai. You start wondering should I do it at 8 AM or 5 PM Sydney time. Here is your answer: it is best to do it at 5 PM which is 10 AM in Dubai. How do I know this? Because [World Time Buddy](https://www.worldtimebuddy.com/) free productivity software gives us an easy-to-use interface to know this critical information.
 
 <img class="center" loading="lazy" src="/images/free-productivity-software/03world-time-buddy.jpg" title="What time will it be in future in that city - world time buddy helps you with it" alt="World time buddy website">
 
@@ -81,11 +81,11 @@ Have you ever had to send a chain of emails with another person to find 30 mins 
 
 You can brand your meeting page with your own picture/logo. The free [plan](https://calendly.com/pages/pricing) is enough for one user with one calendar to have meetings with another person. As per your need, you might be interested in the paid plans too.
 
-With the new integration like the [Zoom](https://calendly.com/pages/integrations/zoom) one, Calendly makes it very easy to link up with other services. With the [Stripe](https://calendly.com/pages/integrations/stripe) and [Paypal](https://calendly.com/pages/integrations/paypal) integration creating paid meetings is a breeze too. This is a great feature, especially for [freelancers](https://calendly.com/pages/solutions/freelancers-and-consultants). Calendly can be a good fit for [teams](https://calendly.com/pages/teams) too.
+With the new integration like the [Zoom](https://calendly.com/pages/integrations/zoom) one, Calendly makes it very easy to link up with other services. With the [Stripe](https://calendly.com/pages/integrations/stripe) and [PayPal](https://calendly.com/pages/integrations/paypal) integration creating paid meetings is a breeze too. This is a great feature, especially for [freelancers](https://calendly.com/pages/solutions/freelancers-and-consultants). Calendly can be a good fit for [teams](https://calendly.com/pages/teams) too.
 
 ### Miro
 
-Imagine this, You are reading a long document and thinking over and over again this could have been represented a lot better visually.  Or maybe you wanted to collaborate in real-time on a planning document or run a workshop with a much better visual feel than Google docs. The answer is [Miro](https://miro.com).
+Imagine this: you are reading a long document and thinking over and over again this could have been represented a lot better visually. Or maybe you wanted to collaborate in real-time on a planning document or run a workshop with a much better visual feel than Google Docs. The answer is [Miro](https://miro.com).
 
 <img class="center" loading="lazy" src="/images/free-productivity-software/05miro.jpg" title="Work collaboratively for a distributed team in a visual form with Miro" alt="Miro website">
 
@@ -95,7 +95,7 @@ The [templates](https://miro.com/templates/) are the heart of Miro. I frequently
 
 > We have used it for planning, brainstorming, and even workshops with 10s of people using it at the same time.
 
-We have also utilized it from explaining an idea with a mind map to running our team retrospective.  It will take a bit of time to get used to Miro. Once you get used to it, it is a great tool to have in your toolbox.
+We have also utilized it from explaining an idea with a mind map to running our team retrospective. It will take a bit of time to get used to Miro. Once you get used to it, it is a great tool to have in your toolbox.
 
 If you just want to use the mind map diagrams I would suggest having a look at [Coggle](https://coggle.it/) too. It also has a free plan with 3 mind maps.
 
@@ -103,7 +103,7 @@ If you just want to use the mind map diagrams I would suggest having a look at [
 
 You want to upload that important PDF form on the website. You upload it but it gives you a size limit error. You can again go back to the scanner and scan the document in low resolution but there is an easier way. Just use [I Love PDF](https://www.ilovepdf.com/)’s compress PDF option and your 5 MB PDF is compressed to a 3 MB file.
 
-<img class="center" loading="lazy" src="/images/free-productivity-software/06ilovepdf.jpg" title="Compress, split, merge PDF files with ILovePDf" alt="I Love PDF website">
+<img class="center" loading="lazy" src="/images/free-productivity-software/06ilovepdf.jpg" title="Compress, split, merge PDF files with ILovePDF" alt="I Love PDF website">
 
 I Love PDF has also come up with fully offline [desktop applications](https://www.ilovepdf.com/desktop). You can [split PDF](https://www.ilovepdf.com/split_pdf), [merge PDF](https://www.ilovepdf.com/merge_pdf), or even [edit it](https://www.ilovepdf.com/edit-pdf). There are a host of other features related to PDF files including [signing](https://www.ilovepdf.com/sign-pdf) a PDF file too.
 
@@ -115,9 +115,9 @@ I think ILovePDF is one of the best free productivity software out there. If you
 
 There are some other free productivity software that I find very useful, below are three of those:
 
-* [Microsoft todo](https://todo.microsoft.com) - My favorite to-do list Wunderlist converted to Microsoft todo. To my surprise, I have started to like it.
+* [Microsoft To Do](https://todo.microsoft.com) - My favorite to-do list Wunderlist converted to Microsoft To Do. To my surprise, I have started to like it.
 * [Buffer](https://buffer.com) - Buffer Publish is one of the easiest ways to schedule your social media posts. On the free account, you can queue up to 10 posts for 1 user over 3 social accounts.
-* [Photopea](https://www.photopea.com/) - I have used photoshop in the distant past and can do some image resizing these days. This is where Photopea helps a lot.
+* [Photopea](https://www.photopea.com/) - I have used Photoshop in the distant past and can do some image resizing these days. This is where Photopea helps a lot.
 
 ## Conclusion
 

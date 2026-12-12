@@ -17,7 +17,7 @@ keywords: javascript array functions, javascript array methods, javascript map, 
   includes, javascript contains, javascript fill, javascript join
 
 ---
-In JavaScript, we generally use arrays to represent data or manipulate data, so using JavaScript array functions is very helpful. For instance, if we query a database we will most likely get the rows as an array of objects. Where each object represents a row in the database.
+In JavaScript, we generally use arrays to represent data or manipulate data, so using JavaScript array functions is very helpful. For instance, if we query a database we will most likely get the rows as an array of objects, where each object represents a row in the database.
 
 In this post, we will learn about 10 JavaScript array functions that are going to help you easily work with data in the JavaScript arrays. Let’s get started!
 
@@ -28,7 +28,7 @@ In this post, we will learn about 10 JavaScript array functions that are going t
 ## Table of contents
 
 * [Prerequisites](#prerequisites)
-* [Javascript array functions](#javascript-array-functions)
+* [JavaScript array functions](#javascript-array-functions)
   * [Map](#map)
   * [Filter](#filter)
   * [Some](#some)
@@ -37,7 +37,7 @@ In this post, we will learn about 10 JavaScript array functions that are going t
   * [Includes](#includes)
   * [Slice](#slice)
   * [Join](#join)
-  * [FIll](#fill)
+  * [Fill](#fill)
   * [Sort](#sort)
 * [JavaScript array functions examples](#javascript-array-functions-examples)
 * [Conclusion](#conclusion)
@@ -47,11 +47,11 @@ In this post, we will learn about 10 JavaScript array functions that are going t
 Before we jump into the code, below are some prerequisites to be mindful of:
 
 * You are familiar with the ES6 way of writing JavaScript with the shorthand [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) syntax and one-liners.
-*  You are generally familiar with how JavaScript [arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) work and how [callbacks](https://www.freecodecamp.org/news/javascript-callback-functions-what-are-callbacks-in-js-and-how-to-use-them/) work.
+* You are generally familiar with how JavaScript [arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) work and how [callbacks](https://www.freecodecamp.org/news/javascript-callback-functions-what-are-callbacks-in-js-and-how-to-use-them/) work.
 
 Time to get our hands dirty with some example code, scroll a bit more to begin.
 
-## Javascript array functions
+## JavaScript array functions
 
 An array is a high-level, list-like object in JavaScript that can have a sequence of primitive data types like string, int, or even objects. The array functions that we are going to elaborate on later in this post are built-in functions.
 
@@ -86,7 +86,7 @@ Reduce function is generally talked about with Map, I would curb the complexity 
 
 ### Filter
 
-The javascript filter function on arrays creates a new array filled up with the elements that pass the test in the provided function. From our example array, we will filter programming languages that release after 1999, we can do it in the following way:
+The JavaScript filter function on arrays creates a new array filled up with the elements that pass the test in the provided function. From our example array, we will filter programming languages that were released after 1999, we can do it in the following way:
 
 ``` js
 const zenZProgrammingLanguages = programmingLanguages.filter(
@@ -95,7 +95,7 @@ const zenZProgrammingLanguages = programmingLanguages.filter(
 console.log('Filter out the programming languages release on or after 2000: ', zenZProgrammingLanguages);
 ```
 
-The filter function in this case will filter out all programming languages released before 2000. This will result in an array that has 2 objects in the array for Typescript and C#. As the name suggests, the filter JavaScript array function can be used to filter any given array based on a condition.
+The filter function in this case will filter out all programming languages released before 2000. This will result in an array that has 2 objects in the array for TypeScript and C#. As the name suggests, the filter JavaScript array function can be used to filter any given array based on a condition.
 
 ### Some
 
@@ -121,7 +121,7 @@ const allAmongTop10InGitHut = programmingLanguages.every(
 console.log(`Are all programming languages in our list among top 10 on GitHut? The answer is: ${allAmongTop10InGitHut} using "every" function`);
 ```
 
-The const `allAmongTop10InGitHut` will be true as all the programming languages are below rank 10 on Githut in our list of 5 programming languages.
+The const `allAmongTop10InGitHut` will be true as all the programming languages are below rank 10 on GitHut in our list of 5 programming languages.
 
 ### Find
 
@@ -136,7 +136,7 @@ console.log(`The most popular programming language as per PYPL index is: ${mostP
 
 ---
 
-For the next set of 5 Javascript array functions, we will use a simple array that has the names of the days in a week.
+For the next set of 5 JavaScript array functions, we will use a simple array that has the names of the days in a week.
 
 ``` js
 const days = [
@@ -147,7 +147,7 @@ const days = [
 
 ### Includes
 
-Javascript array includes function is a search to find if an array contains a given value among its entries. It returns true if the array includes the given value else it returns false. Let’s see if we have “Sunday” in the days of the weeks, expected answer is true:
+JavaScript array includes function is a search to find if an array contains a given value among its entries. It returns true if the array includes the given value else it returns false. Let’s see if we have “Sunday” in the days of the week, expected answer is true:
 
 ``` js
 const isSundayADay = days.includes("Sunday");
@@ -169,7 +169,7 @@ As seen in the above example, the end is not taken in the slice and the original
 
 ### Join
 
-The join function is a very useful array function in JavaScript. It concatenates all the elements in the array as a string separated by commas by default. We can specify a separator string too. In case the array has only one item, it will be returned without the separator. Time to look at how our `days` array looks like as a string with a `~` separator:
+The join function is a very useful array function in JavaScript. It concatenates all the elements in the array as a string separated by commas by default. We can specify a separator string too. In case the array has only one item, it will be returned without the separator. Time to look at what our `days` array looks like as a string with a `~` separator:
 
 ``` js
 const funkyDays = days.join('~');
@@ -178,7 +178,7 @@ console.log(`Days are flowing in: ${funkyDays}`);
 
 If you have noticed we have used the `join` function in the above examples as well. It is pretty similar to the [implode](https://www.php.net/manual/en/function.implode.php) function in PHP. Similar to join there is a [split](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) function that converts a string into an array.
 
-### FIll
+### Fill
 
 The fill function available on JavaScript arrays changes all the elements in an array to a static value in the given range. If no range is provided it fills up the whole array with the given value. Let's have a look at how it works:
 
@@ -186,8 +186,8 @@ The fill function available on JavaScript arrays changes all the elements in an 
 const allSaturdays = days.fill(“Saturday”);
 ```
 
-It changes the main array as well, so after this operation, the `days` array will have 7 elements and all of them will be “Saturday:”. A practical use-case of fill I have seen is in the [node-mysql wrapper](https://github.com/namshi/node-mysql/), where it is used to [fill up](https://github.com/namshi/node-mysql/blob/master/index.js#L76
-) an array with `?` for [parameterized SQL query](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html). Another example can be if you need the same data to test performance with a big-sized array.
+It changes the main array as well, so after this operation, the `days` array will have 7 elements and all of them will be “Saturday”. A practical use-case of fill I have seen is in the [node-mysql wrapper](https://github.com/namshi/node-mysql/), where it is used to [fill up](https://github.com/namshi/node-mysql/blob/master/index.js#L76
+) an array with `?` for a [parameterized SQL query](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html). Another example can be if you need the same data to test performance with a big-sized array.
 
 
 ### Sort
@@ -200,11 +200,11 @@ sortedDays.sort();
 console.log(`Days cannot be sorted but JavaScript sorts them as: ${sortedDays.join()}`);
 ```
 
-I hope my days were so easily sorted, but they are not. Sort can also take a function to do the sorting. Here is a good [example](https://javascript.info/array-methods#sort-fn). The sort function can be nifty for quickly sorting elements in an array using the default function or by providing your own function to do the sorting logic.
+I wish my days were so easily sorted, but they are not. Sort can also take a function to do the sorting. Here is a good [example](https://javascript.info/array-methods#sort-fn). The sort function can be nifty for quickly sorting elements in an array using the default function or by providing your own function to do the sorting logic.
 
 ## JavaScript array functions examples
 
-All the above code examples can be found in this neat [gist](https://gist.github.com/geshan/ecac791ab5ee78e7e680613dd915e520#file-10-js-array-methods-js) for your reference. If you have node installed locally you can quickly run the code without downloading the file in your machine with the command below:
+All the above code examples can be found in this neat [gist](https://gist.github.com/geshan/ecac791ab5ee78e7e680613dd915e520#file-10-js-array-methods-js) for your reference. If you have node installed locally you can quickly run the code without downloading the file to your machine with the command below:
 
 ``` bash
 curl https://gist.githubusercontent.com/geshan/ecac791ab5ee78e7e680613dd915e520/raw/9f5628539d6e41c6adb225478fc81e4e49dc7026/10-js-array-methods.js | node
@@ -212,7 +212,7 @@ curl https://gist.githubusercontent.com/geshan/ecac791ab5ee78e7e680613dd915e520/
 
 There are other very useful JavaScript array functions like splice, shift, concat, values, etc. I would really recommend checking [browser compatibility](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#browser_compatibility) before using these functions on the browser. In the case of Node.js, you can check the compatibility on [Node.green](https://node.green/#ES2015-built-ins-typed-arrays).
 
-You can try the above examples on [JsFiddle](https://jsfiddle.net/geshan/6cx8em0a/), or do a quick check below (their console is in beta right now):
+You can try the above examples on [JSFiddle](https://jsfiddle.net/geshan/6cx8em0a/), or do a quick check below (their console is in beta right now):
 
 <script async src="//jsfiddle.net/geshan/6cx8em0a/1/embed/js,result/dark/"></script>
 

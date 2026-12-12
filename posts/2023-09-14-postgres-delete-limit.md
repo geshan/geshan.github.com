@@ -8,10 +8,10 @@ tags:
 - Postgres
 cover: "/images/postgres-delete-limit/01postgres-delete-limit.jpg"
 pagetitle: How to Use LIMIT in Postgres Delete in two roundabout ways
-description: "In this guide, you will learn how to use limit in Postgres DELETE statement with a sub query and a CTE with examples of each, click and learn them now!"
+description: "In this guide, you will learn how to use limit in a Postgres DELETE statement with a subquery and a CTE with examples of each. Click and learn them now!"
 keywords: postgres delete limit, postgres limit delete, postgresql delete limit
 ---
-Postgres is a very popular and feature-rich database. However, unlike other database management systems like MySQL, you cannot use the `LIMIT` keyword in Delete or Update statements. You can only use it in a select statement. In this blog post, you will learn about a couple of workarounds that can help delete rows on a Posgrest table with an arbitrary limit, let’s get going!
+Postgres is a very popular and feature-rich database. However, unlike other database management systems like MySQL, you cannot use the `LIMIT` keyword in Delete or Update statements. You can only use it in a select statement. In this blog post, you will learn about a couple of workarounds that can help delete rows on a Postgres table with an arbitrary limit. Let’s get going!
 
 <!-- more -->
 
@@ -67,7 +67,7 @@ INSERT INTO author(name) VALUES
  ('First, solve the problem. Then, write the code.', 3);
 ```
 
-Notice that if you delete the author all the related quotes will be deleted due to the ON DELETE CASCADE, which is discussed in the above-mentioned post. The create table will be pretty similar even in other flavors of databases like MySQL, which you are doing to know about next.
+Notice that if you delete the author all the related quotes will be deleted due to the ON DELETE CASCADE, which is discussed in the above-mentioned post. The create table will be pretty similar even in other flavors of databases like MySQL, which you are going to know about next.
 
 ## MySQL Delete allows LIMIT
 
@@ -87,7 +87,7 @@ So, how can you achieve similar functionality in Postgres? Let's explore two com
 
 ## Solution 1: Use DELETE with WHERE IN and SELECT
 
-One way to delete a limited number of rows in Postgres is by combining the DELETE statement with a WHERE condition that uses the IN clause along with a subquery. Here's how you can delete only 1 row for user id 2, similar to the above MySQL exmaple:
+One way to delete a limited number of rows in Postgres is by combining the DELETE statement with a WHERE condition that uses the IN clause along with a subquery. Here's how you can delete only 1 row for user id 2, similar to the above MySQL example:
 
 ```sql
 DELETE FROM quote WHERE id IN 

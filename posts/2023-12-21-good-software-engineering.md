@@ -8,7 +8,7 @@ tags:
 - Misc
 cover: "/images/good-software-engineering/01good-software-engineering.jpg"
 pagetitle: "Good software engineering is about finding a solution at the correct layer with boring technology"
-description: "Learn how to find a solution at the right layer of your stack and with boring techology."
+description: "Learn how to find a solution at the right layer of your stack and with boring technology."
 keywords: good software engineering, boring technology
 ---
 In the ever-evolving landscape of technology, the importance of good software engineering cannot be overstated. It's the core of efficient, scalable, and maintainable software solutions. While there are various methodologies and practices, a key aspect often overlooked is the art of finding the right solution at the correct layer and level of abstraction. On top of that, reliable software systems are best built with boring technology. You will learn more about these topics in this post, let’s get started!
@@ -29,7 +29,7 @@ In the ever-evolving landscape of technology, the importance of good software en
 * [Conclusion](#conclusion)
 
 
-Good software engineering is not just about writing code that works; it's about writing code that stands the test of time, is easily maintainable, and can adapt to the changing needs of the business. This involves making crucial decisions about where and how different components of your system should interact while it is stable, scaleable, and resilient.
+Good software engineering is not just about writing code that works; it's about writing code that stands the test of time, is easily maintainable, and can adapt to the changing needs of the business. This involves making crucial decisions about where and how different components of your system should interact while it is stable, scalable, and resilient.
 
 In addition to that, your choice of technology for each layer also plays a vital role in how reliable, easily recoverable, and [resilient software](/blog/2020/12/software-resilience/) you can deliver. Another important aspect of this discussion is [software scalability](/blog/2020/12/software-scalability/). In the next section, you will learn about selecting the right layer for your solution.
 
@@ -41,7 +41,7 @@ Depending on the context, you will need to find the right layer of the technolog
 
 One of the first decisions a software engineer faces is determining where to handle certain aspects of their application logic—whether in the database or the code. While databases are excellent for managing and querying data, they are not the place for complex business logic. Striking the right balance between keeping your database simple and handling logic in your codebase is essential.
 
-Recently I discussed with the team whether a piece of logic can go in as an SQL query or should be in the code. After a quick cost-benefit analysis, putting in the solution as a SQL select query might be a cleaner way to do it but as we know scaling a relational database is a lot more harder than scaling a dockerized application. Thereby, the Slack thread ended in agreeing to place the logic in the application code rather than running it on the database server. Still, you should know that [you can do it in SQL](/blog/2018/12/you-can-do-it-in-sql/), whether to run the logic on the DB server is a choice based on trade-offs as it depends.
+Recently I discussed with the team whether a piece of logic can go in as an SQL query or should be in the code. After a quick cost-benefit analysis, putting in the solution as a SQL select query might be a cleaner way to do it but as we know scaling a relational database is a lot harder than scaling a dockerized application. Thereby, the Slack thread ended in agreeing to place the logic in the application code rather than running it on the database server. Still, you should know that [you can do it in SQL](/blog/2018/12/you-can-do-it-in-sql/); whether to run the logic on the DB server is a choice based on trade-offs as it depends.
 
 ### Code Layers: Controller, Service, and Repository
 
@@ -49,11 +49,11 @@ Within the codebase, it's crucial to identify the appropriate layer for specific
 
 Choosing the right layer means understanding the responsibilities of each and keeping them focused on their core tasks. For instance, business logic should reside in the service layer, leaving the controller layer to manage input and output, and the repository layer to handle data operations.
 
-This also points a bit towards the [single responsibility principle](https://levelup.gitconnected.com/single-responsibility-principle-a-beginners-note-cb1eaba1fecd). Anyhow, even if you don’t write strictly object-oriented programming, in any web related work there will always be a route -> linked to a controller of some sort. Some business logic will need to be written somewhere, which is generally a service, and depending on your layers and levels some code will interact with the data layer. The data layer in most cases will be a relational database or a non-relational database. When you write your solution think precisely where how the parts will be spread and how it will affect a later change to the feature. 
+This also points a bit towards the [single responsibility principle](https://levelup.gitconnected.com/single-responsibility-principle-a-beginners-note-cb1eaba1fecd). Anyhow, even if you don’t write strictly object-oriented programming, in any web related work there will always be a route -> linked to a controller of some sort. Some business logic will need to be written somewhere, which is generally a service, and depending on your layers and levels some code will interact with the data layer. The data layer in most cases will be a relational database or a non-relational database. When you write your solution, think precisely about where and how the parts will be spread and how it will affect a later change to the feature. 
 
 ### Code or not code
 
-Sometimes the solution or bug fix is not in the code it might be in a configuration or a setting. I remember a bug we had many years back with persisting a session. We looked very hard into the code but it turned out to be a configuration on the Memcached server we were using to store the session data for sticky sessions.
+Sometimes the solution or bug fix is not in the code; it might be in a configuration or a setting. I remember a bug we had many years back with persisting a session. We looked very hard into the code but it turned out to be a configuration on the Memcached server we were using to store the session data for sticky sessions.
 
 Similarly, let's say there is a slow-performing application. You can run 100s of tests and a lot of performance testing to squeeze out the last drop of juice on your application-level code. But that difficult-to-make performant (read faster) issue could be easily solved by adding a couple of database indexes on the right columns or a group of columns which is also called a [composite index](https://planetscale.com/learn/courses/mysql-for-developers/indexes/composite-indexes). The moral of the story is to think a bit outside of the box and try to find a solution outside of the code too.
 
@@ -65,11 +65,11 @@ In the fast-paced world of technology, the allure of using the latest and most c
 
 While it might not be as exciting as the latest framework, boring technology is more likely to be well-documented, have a large community of users, and provide long-term support. This stability is crucial for the longevity of your software, as it reduces the risk of unexpected issues and makes it easier to find talent familiar with the tools you're using.
 
-Boring technology has very little unknown unknowns, which means if there is an issue it is usually not a completely new issue and can be solved relatively quickly. Again boring technology might mean different things to different teams.
+Boring technology has very few unknown unknowns, which means if there is an issue it is usually not a completely new issue and can be solved relatively quickly. Again boring technology might mean different things to different teams.
 
-> If a team has been doing Rust for the last 6 years (released in 2015, so possible) then Rust might be a boring technology for them versus a team that has been doing only Javascript (Node.js/Typescript) in the backend for the past 5 years.
+> If a team has been doing Rust for the last 6 years (released in 2015, so possible) then Rust might be a boring technology for them versus a team that has been doing only JavaScript (Node.js/TypeScript) in the backend for the past 5 years.
 
-The same can be said for a team using MySQL for 10 years vs a team using MongoDb for 10 years (Mongo released in 2009, so it is possible too).
+The same can be said for a team using MySQL for 10 years vs a team using MongoDB for 10 years (Mongo released in 2009, so it is possible too).
 
 Still, relying on battle-tested technologies that have been proven to work at a much higher scale and workload than what your company generally has is a much safer bet compared to the new language, framework, or database in the market. 
 
@@ -83,7 +83,7 @@ Good software engineering involves an iterative process of measurement, learning
 
 > For instance, even after doing all the tricks in the book if your MySQL or Postgres does not deliver fast enough performance then it is surely time to introduce a layer of caching with an in-memory database like Redis.
 
-In this case, redis will have a key-value pair or the data you need for that page in a denormalized form.
+In this case, Redis will have a key-value pair or the data you need for that page in a denormalized form.
 
 By measuring the performance of your application, you can identify bottlenecks, optimize code, and improve user experience. User feedback provides valuable insights into how your software is being used and what improvements can be made. Being open to learning from experiences, both positive and negative, allows you to adapt your approach, refine your processes, and continuously enhance your software.
 
@@ -91,7 +91,7 @@ In today’s age application performance monitoring (APM) software also helps yo
 
 > You can also know the resource consumption of the software you developed and delivered in almost real-time. This helps you roll back a wrong release or course-correct a change you made weeks or even months back in a more empirical way with real data on hand.
 
-Bottom line, invest in an APM software to know what happening in your software. If dog is a man's best friend, logs are a software engineer's best friend. Embrace [application level logging](/blog/2019/03/follow-these-logging-best-practices-to-get-the-most-out-of-application-level-logging-slides/) from today.
+Bottom line, invest in APM software to know what is happening in your software. If a dog is a man's best friend, logs are a software engineer's best friend. Embrace [application level logging](/blog/2019/03/follow-these-logging-best-practices-to-get-the-most-out-of-application-level-logging-slides/) from today.
 
 ## Conclusion
 

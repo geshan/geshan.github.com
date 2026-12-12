@@ -56,7 +56,7 @@ In the consequent section, we will brief about the example we are going to use t
 
 ## Example
 
-Before diving deeper into the examples, it would be best to know that Docker is beneficial when used in the [local development environment](/blog/2018/10/why-use-docker-3-reasons-from-a-development-perspective/). It would be safe to say that docker has changed how software engineers work in the [past decade years](/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/) after releasing in 2013.
+Before diving deeper into the examples, it would be best to know that Docker is beneficial when used in the [local development environment](/blog/2018/10/why-use-docker-3-reasons-from-a-development-perspective/). It would be safe to say that docker has changed how software engineers work in the [past decade](/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/) after releasing in 2013.
 
 All the commands run for the example used have been run on a Mac (M1 pro chip) with Docker version 20.10.13, build a224086. We will run the MySQL server locally as an example to know and understand the useful docker commands. In the next section, we will start with the commands and get our hands dirty.
 
@@ -96,7 +96,7 @@ mirantis/mysql                                                                 0
 …                    
 ```
 
-It is not super useful as it is listing all the MySQL images, to make our search more useful and target we will use the filter and limit parameters as follows:
+It is not super useful as it is listing all the MySQL images, to make our search more useful and targeted we will use the filter and limit parameters as follows:
 
 ```bash
 docker search --filter=is-official=true --limit=5 mysql
@@ -111,7 +111,7 @@ percona      Percona Server is a fork of the MySQL relati…   576       [OK]
 phpmyadmin   phpMyAdmin - A web interface for MySQL and M…   535       [OK]       
 ```
 
-Looks like the official MySQL image with 12.5K stars should suffice our need. What we did is more like googling for “docker mysql” in some sense. Anyways as for the next task, let’s pull it and go toward running run it.
+Looks like the official MySQL image with 12.5K stars should suffice our need. What we did is more like googling for “docker mysql” in some sense. Anyways as for the next task, let’s pull it and go toward running it.
 
 
 ### Docker pull
@@ -120,7 +120,7 @@ We could directly run the image with the `docker run` command but in this tutori
 
 A registry is a place that stores built docker images, DockerHub being the main one but as per the need you/your company can set up a private docker image registry too. AWS also has a [public container registry](https://gallery.ecr.aws/) we can use.
 
-To pull a docker image it would be best to know the specific version to pull, in our case we can visit the MySQL’s DockerHub [tags](https://hub.docker.com/_/mysql?tab=tags) page. For this example, I will pull MySQL 8.0-oracle:
+To pull a docker image it would be best to know the specific version to pull, in our case we can visit MySQL’s DockerHub [tags](https://hub.docker.com/_/mysql?tab=tags) page. For this example, I will pull MySQL 8.0-oracle:
 
 ```bash
 docker pull mysql:8.0-oracle
@@ -144,7 +144,7 @@ Status: Downloaded newer image for mysql:8.0-oracle
 docker.io/library/mysql:8.0-oracle
 ```
 
-If there is a push there is a [docker push](https://docs.docker.com/engine/reference/commandline/push/) command too but we will not learn about that in this post. Let’s see if it is pulled correctly with `docker images` next.
+If there is a pull there is a [docker push](https://docs.docker.com/engine/reference/commandline/push/) command too but we will not learn about that in this post. Let’s see if it is pulled correctly with `docker images` next.
 
 ### Docker images
 The docker command `docker images` lists images on the local system. It will list the images pulled in from repositories or built locally. As we have pulled in the `mysql8.0-oracle` image we can see it listed with:
@@ -165,7 +165,7 @@ One useful command to remove intermediate images or images that were not success
 ```bash
 docker rmi -f $(docker images -f "dangling=true" -q)
 ```
-This uses the `docker rmi` command used to remove images with docker images that are dangling, meaning they were not pulled or built successfully. The above command is similar to `docker image prune -a`. You can read more aout docker image prune on it's official [docs](https://docs.docker.com/engine/reference/commandline/image_prune/). It is simpler and platform agnostic.
+This uses the `docker rmi` command used to remove images with docker images that are dangling, meaning they were not pulled or built successfully. The above command is similar to `docker image prune -a`. You can read more about docker image prune on its official [docs](https://docs.docker.com/engine/reference/commandline/image_prune/). It is simpler and platform agnostic.
 
 Now, as we know the image is pulled and available locally we can run the MySQL image in the subsequent section.
 
@@ -173,7 +173,7 @@ Now, as we know the image is pulled and available locally we can run the MySQL i
 
 The `docker run` command is used to run an image as a new container. To say that it has some parameters will be an understatement as we can see lots of parameters with `docker run –help`. 
 
-> Docker run is one of the most important docker commands to learn. It has multiple arguments to do many things. It would be wise to understand the difference of image and container first.
+> Docker run is one of the most important docker commands to learn. It has multiple arguments to do many things. It would be wise to understand the difference between image and container first.
 
 If you are confused about Image and container, please read this post about [Image vs container](https://dockerlabs.collabnix.com/beginners/components/container-vs-image.html). In summary, an image is a snapshot of a container and when an image runs (becomes a running instance) it is a container. Containers can be directly run with just a `docker run` command without a docker pull. With the run command, Docker will pull the image and run it.
 
@@ -188,8 +188,8 @@ So, what are the parameters we used for the `docker run` command, let’s elabor
 * `--name` is passed to name the container as `mysql8`, if not passed docker will use a random name
 * `--rm` is used to remove the container when it is stopped
 * `-v /tmp/mysql-data:/var/lib/mysql` is added as volume to retain the data when the container restarts, it will vanish when the host [machine restarts](https://www.fosslinux.com/41739/linux-tmp-directory-everything-you-need-to-know.htm) as it is in `/tmp`. Volumes can be [managed](https://docs.docker.com/engine/reference/commandline/volume_create/) implicitly by Docker too.
-* `-e MYSQL_ROOT_PASSWORD=KTQJbtWYtM1u1UUj -e MYSQL_DATABASE=testing` as utilized to set the root user’s password and initializing a database named `testing`
-* `-p 3306:3306` maps host port 3306 to container port 3306, the port 3306 is MySQL’s default port. You can map to a different host port too like `3307:3306` will map local post 3307 to container port 3306
+* `-e MYSQL_ROOT_PASSWORD=KTQJbtWYtM1u1UUj -e MYSQL_DATABASE=testing` are utilized to set the root user’s password and initialize a database named `testing`
+* `-p 3306:3306` maps host port 3306 to container port 3306, the port 3306 is MySQL’s default port. You can map to a different host port too like `3307:3306` will map local port 3307 to container port 3306
 * ` -it mysql:8.0-oracle` - -it will show all logs as the tty is allocated and we are using the official MySQL image version 8.0 which will run the Oracle flavor.
 
 If we wanted to push the output to the background we can use the `-d` flag to keep the output detached and not show in the foreground. For more options please skim through the official [docker run docs](https://docs.docker.com/engine/reference/run/#docker-run-reference).
@@ -245,14 +245,14 @@ Now to check if the container is running or not we can use the `docker ps` comma
 
 ### Docker ps
 
-The docker ps command is used to list containers. It will list all running containers and with a `-a` flag it will list all containers,s not just the running one. If you try `docker ps` you should be able to see something like the below:
+The docker ps command is used to list containers. It will list all running containers and with a `-a` flag it will list all containers, not just the running ones. If you try `docker ps` you should be able to see something like the below:
 
 ```bash
 CONTAINER ID   IMAGE              COMMAND                  CREATED         STATUS         PORTS                               NAMES
 46a76c820507   mysql:8.0-oracle   "docker-entrypoint.s…"   2 minutes ago   Up 2 minutes   0.0.0.0:3306->3306/tcp, 33060/tcp   mysql8
 ```
 
-At this point, we have listed our running container and can verify that it is mapping to local post 3306 and has the name we gave it of `mysql8`. In the consequent section, we will go into the running container and execute some commands.
+At this point, we have listed our running container and can verify that it is mapping to local port 3306 and has the name we gave it of `mysql8`. In the consequent section, we will go into the running container and execute some commands.
 
 ### Docker exec
 
@@ -324,7 +324,7 @@ This command is very useful when our container is running in detached mode to vi
 
 ### Docker stop
 
-The `docker stop` command is used to stop one or more running containers. We will use this command to stop our `mysql8` container. We can pass the `-t` flag to wait for the container to stop for given number of seconds like:
+The `docker stop` command is used to stop one or more running containers. We will use this command to stop our `mysql8` container. We can pass the `-t` flag to wait for the container to stop for a given number of seconds like:
 
 ```bash
 docker stop -t 5 mysql8
@@ -345,7 +345,7 @@ This command will kill the container. You might be wondering what is the differe
 
 #### Difference between docker stop and kill
 
-The difference between docker stop and docker kill is that docker stop issues a SIGTERM so [waits](https://www.ibm.com/docs/en/aix/7.2?topic=management-process-termination) for the container to clean up before killing it. Whereas `docker kill` will issue a SIGKILL which will not be as polite and directly kill the container. To know other minute differences between the two, follow this [post](https://www.designcise.com/web/tutorial/whats-the-difference-between-docker-stop-and-docker-kill-commands).
+The difference between docker stop and docker kill is that docker stop issues a SIGTERM so it [waits](https://www.ibm.com/docs/en/aix/7.2?topic=management-process-termination) for the container to clean up before killing it. Whereas `docker kill` will issue a SIGKILL which will not be as polite and directly kill the container. To know other minute differences between the two, follow this [post](https://www.designcise.com/web/tutorial/whats-the-difference-between-docker-stop-and-docker-kill-commands).
 
 
 ### Docker cp
@@ -383,7 +383,7 @@ docker cp mysql8:/tmp/test.sql ./test2.sql
 
 If we do a `ls -al | grep test2` on that folder in the host we will see the file has been copied from the container to the host folder. The `docker cp` command can be useful to copy a file from or to the container on the fly without the need to rebuild the image again.
 
-In addition to the above 10+ command, there are many other useful docker commands. Some of these are listed in the next part.
+In addition to the above 10+ commands, there are many other useful docker commands. Some of these are listed in the next part.
 
 ## Other useful docker commands
 
@@ -393,6 +393,6 @@ You can learn about how to [build docker images faster](/blog/2020/10/docker-bui
 
 ## Conclusion
 
-We have seen the usage of 10 useful docker command that is needed to get an image, run it, go inside it, print some logs, and then stop/kill it. That is basically the main lifecycle of running Docker containers from images.
+We have seen the usage of 10 useful docker commands that are needed to get an image, run it, go inside it, print some logs, and then stop/kill it. That is basically the main lifecycle of running Docker containers from images.
 
 > I hope it has helped you learn more things about Docker!

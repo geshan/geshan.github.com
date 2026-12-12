@@ -13,7 +13,7 @@ description: Learn how to read file line by line in Node.js with sync and async 
 keywords: nodejs read file line by line, read file line by line nodejs, node.js read file line by line, read file line by line node.js
 
 ---
-There are multiple ways to read a file line by line with Node.js. In Node.js files can be read in sync way or in an async way. With the async path, it is possible to read large files without loading all the content of the file into memory. 
+There are multiple ways to read a file line by line with Node.js. In Node.js files can be read in a sync way or in an async way. With the async path, it is possible to read large files without loading all the content of the file into memory. 
 
 Reading the whole file at once will make the process memory intensive. With the ability to load and read a file line by line it enables us to stop the process at any step as per need. In this post, we will look into 3 ways to read a file line by line using Node.js with memory usage comparison.
 
@@ -47,7 +47,7 @@ I am running the code on a Mac with Node.js 14. In the following section we will
 
 ## The test file
 
-For all of the trail runs below we will use a 90 MB [SQL dump file](https://github.com/geshan/nodejs-readfile-line-by-line/blob/master/broadband.sql) which I have taken from this [BroadBandNow clone](https://github.com/mazzyy/BroadbandNow) repository. The same file is used for each method of reading file line by line in Node.js to keep the test consistent across methods. We will also look at the memory consumption and the time it took to read the 90 MB file that has 798148 lines of text. This should be a good test to look at how these ways perform for a relatively large file.
+For all of the trial runs below we will use a 90 MB [SQL dump file](https://github.com/geshan/nodejs-readfile-line-by-line/blob/master/broadband.sql) which I have taken from this [BroadBandNow clone](https://github.com/mazzyy/BroadbandNow) repository. The same file is used for each method of reading file line by line in Node.js to keep the test consistent across methods. We will also look at the memory consumption and the time it took to read the 90 MB file that has 798148 lines of text. This should be a good test to look at how these ways perform for a relatively large file.
 
 ## Read file sync
 
@@ -64,7 +64,7 @@ const used = process.memoryUsage().heapUsed / 1024 / 1024;
 console.log(`The script uses approximately ${Math.round(used * 100) / 100} MB`);
 ``` 
 
-As we are using the `fs` module which is a native one, there is no need to install any new NPM module. In the above code, we are reading the while file synchronously then looping through each line one by one and printing it to the console with a `console.log`. 
+As we are using the `fs` module which is a native one, there is no need to install any new NPM module. In the above code, we are reading the whole file synchronously then looping through each line one by one and printing it to the console with a `console.log`. 
 
 After the looping is done we print out the approximate memory usage. This code can be found in this [pull request](https://github.com/geshan/nodejs-readfile-line-by-line/pull/2) for your reference. If we run this script with a time prefix as below:
 
@@ -115,7 +115,7 @@ const readline = require('readline');
 })();
 ```
 
-Let’s understand what is going on in the above script. First we require 3 native node.js modules events, fs, and readline. After that, we define async function called `processLineByLine` which creates an interface for readline where the input is a readstram where we pass our 90 MB test file. As per the [create Interface options](https://nodejs.org/api/readline.html#readline_readline_createinterface_options) the crlfDelay set to infinity will consider `\r` followed by `\n` as a single newline.
+Let’s understand what is going on in the above script. First we require 3 native Node.js modules events, fs, and readline. After that, we define an async function called `processLineByLine` which creates an interface for readline where the input is a readstream where we pass our 90 MB test file. As per the [create Interface options](https://nodejs.org/api/readline.html#readline_readline_createinterface_options) the crlfDelay set to infinity will consider `\r` followed by `\n` as a single newline.
 
 As we are interacting with a readable stream, on each line read event it will call the `ri.on` function with the `line` event. At that point, we log the contents of the line read from the stream. Then we listen to the readline close event with `events.once` that [creates a promise](https://nodejs.org/api/events.html#events_events_once_emitter_name_options) that will resolve with an array of all the arguments emitted to the given event. It will be an empty array in this case.
 
@@ -131,13 +131,13 @@ It yields the following output:
 
 As seen above, the readline module with a readable stream took only 6.33 MB of memory to read a 90 MB file.
 
-> As it was streamed which is a lot lesser than 225 MB in the previous sync example.
+> As it was streamed which is a lot less than 225 MB in the previous sync example.
 
 It completed the process in 7.365 seconds. Next up we will look at the N-readlines NPM module to read a file line by line.
 
 ## N-readlines
 
-N-readline is a [NPM module](https://www.npmjs.com/package/n-readlines) that will read file line by line without buffering the whole file in memory. It does this without using streams by reading the file’s content in [chunks](https://github.com/nacholibre/node-readlines/blob/master/readlines.js#L84) using [Buffer](https://nodejs.org/api/buffer.html#buffer_new_buffer_array) and the native file system module. Even though it works in a synchronous way it does not load the whole file in memory.
+N-readline is an [NPM module](https://www.npmjs.com/package/n-readlines) that will read a file line by line without buffering the whole file in memory. It does this without using streams by reading the file’s content in [chunks](https://github.com/nacholibre/node-readlines/blob/master/readlines.js#L84) using [Buffer](https://nodejs.org/api/buffer.html#buffer_new_buffer_array) and the native file system module. Even though it works in a synchronous way it does not load the whole file in memory.
 
 Below is an example of how to use N-readline to read a file line by line after installing it with `npm i --save n-readlines`:
 
@@ -158,11 +158,11 @@ const used = process.memoryUsage().heapUsed / 1024 / 1024;
 console.log(`The script uses approximately ${Math.round(used * 100) / 100} MB`);
 ```
 
-In the above code, first, we require the `n-readlines` module and we instantiate it with our `broadband.sql` file which is 90 MBs. Other [options](https://github.com/nacholibre/node-readlines#new-readlinesfd-options) like `readChunk`  and `newLineCharacter` can be passed in as the second parameter in `new nReadlines` but we go with the default.
+In the above code, first, we require the `n-readlines` module and we instantiate it with our `broadband.sql` file which is 90 MBs. Other [options](https://github.com/nacholibre/node-readlines#new-readlinesfd-options) like `readChunk` and `newLineCharacter` can be passed in as the second parameter in `new nReadlines` but we go with the default.
 
-Consequently, we define two variables `line` and `lineNumber`. Line variable will hold the string for each line of the file and the `lineNumber` will hold the line number from 1 to the number of lines the file has.
+Consequently, we define two variables `line` and `lineNumber`. The line variable will hold the string for each line of the file and the `lineNumber` will hold the line number from 1 to the number of lines the file has.
 
-Subsequently, we loop through the lines while there are lines in the file with `broadbankLines.next()` call. As it returns a buffer if a line exists we console log it on the CLI after converting it to an ASCII string. Next, we increment the Line number inside the loop.
+Subsequently, we loop through the lines while there are lines in the file with a `broadbankLines.next()` call. As it returns a buffer if a line exists we console log it on the CLI after converting it to an ASCII string. Next, we increment the line number inside the loop.
 
 Finally, we print `end of file` and like the above examples also print out the approximate memory usage. This code is also available as a [pull request](https://github.com/geshan/nodejs-readfile-line-by-line/pull/5/files) for your reference. We can execute the above script with:
 
@@ -182,7 +182,7 @@ In the following section, we will see how the line reader NPM module can be used
 
 ## Line reader
 
-Line reader [NPM module](https://www.npmjs.com/package/line-reader) defines itself as “Asynchronous, buffered, line-by-line file/stream reader with support for user-defined line separators.” on its [GitHub](https://github.com/nickewing/line-reader) page. In the [usage](https://github.com/nickewing/line-reader#usage) section of the page, it also mentions that `eachLine` function reads each line of the given file. The `last` variable in the callback can be used to determine if the last line of the file has been reached.
+Line reader [NPM module](https://www.npmjs.com/package/line-reader) defines itself as “Asynchronous, buffered, line-by-line file/stream reader with support for user-defined line separators.” on its [GitHub](https://github.com/nickewing/line-reader) page. In the [usage](https://github.com/nickewing/line-reader#usage) section of the page, it also mentions that the `eachLine` function reads each line of the given file. The `last` variable in the callback can be used to determine if the last line of the file has been reached.
 
 Below is the working example of reading our relatively big 90 MB SQL file with line reader, we installed it with `npm i --save line-reader` and then created the following file:
 
@@ -215,21 +215,21 @@ It will end with an output that looks like the following:
 
 As seen above the script finished in 10.66 seconds.
 
-> Compared to 225 MB memory used in `fs.readFileSync`, reading a 90 MB file with line reader took only 5.18 MB of memory which is 45 times lesser.
+> Compared to 225 MB memory used in `fs.readFileSync`, reading a 90 MB file with line reader took only 5.18 MB of memory which is 45 times less.
 
 If you want to restart your Node.js script on each change try out [Nodemon](/blog/2021/02/nodemon/). Next up, we will see if there are other options but we surely have covered the top 3 most popular ones.
 
 ## Other options
 
-There are other options to read file line by line with Node.js. There is a very popular NPM module called [readline](https://www.npmjs.com/package/readline) but due to the name collision with the native Node.js module, it has been renamed to [Line By LIne](https://www.npmjs.com/package/linebyline) now. It works very similarly to the native readline module.
+There are other options to read a file line by line with Node.js. There is a very popular NPM module called [readline](https://www.npmjs.com/package/readline) but due to the name collision with the native Node.js module, it has been renamed to [Line By Line](https://www.npmjs.com/package/linebyline) now. It works very similarly to the native readline module.
 
-Other less popular but available options are, [file readline](https://www.npmjs.com/package/file-readline) and [readlines-ng](https://npmjs.com/package/readlines-ng). Both of them are NPM modules but they were downloaded around 3 times each last week.
+Other less popular but available options are [file readline](https://www.npmjs.com/package/file-readline) and [readlines-ng](https://npmjs.com/package/readlines-ng). Both of them are NPM modules but they were downloaded around 3 times each last week.
 
 For further processing of file contents, using these [JavaScript array functions](/blog/2021/03/javascript-array-functions/) would be very helpful. This takes us to a quick comparison of these available options.
 
 ## Quick comparison
 
-A quick comparison of these four NPM modules on [NPM Trends](https://www.npmtrends.com/file-readline-vs-line-reader-vs-n-readlines-vs-readlines-ng) revealed that N-readlines is the most download one with 56K downloads in the last week. The second one is line-reader with 46K downloads last week but keep in mind that line-reader was last updated 6 years ago. Below is a snapshot of downloads for the past 1 year:
+A quick comparison of these four NPM modules on [NPM Trends](https://www.npmtrends.com/file-readline-vs-line-reader-vs-n-readlines-vs-readlines-ng) revealed that N-readlines is the most downloaded one with 56K downloads in the last week. The second one is line-reader with 46K downloads last week but keep in mind that line-reader was last updated 6 years ago. Below is a snapshot of downloads for the past 1 year:
 
 <img class="center" loading="lazy" src="/images/nodejs-read-file-line-by-line/06npm-trends-compare.jpg" title="Comparing downloads and other aspects of 4 read file line by line NPM modules on NPM Trends" alt="Comparing downloads and other aspects of 4 read file line by line NPM modules on NPM Trends">
 
@@ -239,7 +239,7 @@ It will be better to choose the popular ones and the one most recently updated i
 
 Make an informed choice for better support if you need it. In case you want to read multiple files at once you can use [JavaScript Promise.all](/blog/2022/07/javascript-promise-all/) to get the job done. If the file is long you can even [wait 1 second](/blog/2022/08/javascript-wait-1-second/) to manage the resource in a better way.
 
-In terms of memory and CPU usage all methods except of the first `fs.readfilesync`, all other stream or callback based options consumed under 10 MB or memoery and finished before 10 seconds with 70-94% CPU usage. Read file sync consumed 225 MB of memory for a 90 MB file.
+In terms of memory and CPU usage, except for the first `fs.readfilesync`, all other stream or callback based options consumed under 10 MB of memory and finished before 10 seconds with 70-94% CPU usage. Read file sync consumed 225 MB of memory for a 90 MB file.
 
 ## Conclusion
 

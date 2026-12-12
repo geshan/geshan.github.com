@@ -11,11 +11,11 @@ pagetitle: How to use environment variables in Next.js (includes a working examp
 description: In this tutorial, you will learn how to set Next.js environment variables correctly with a fully functional example app.
 keywords: nextjs env variables, nextjs environment variables, nextjs env, nextjs environment
 ---
-Next.js is a React framework that makes building fast, user-friendly websites easy. It uses server-side rendering to pre-render pages on the server, which makes them load faster for users. Environment variables are a way to store sensitive information, such as passwords or API keys, outside of your code. This makes it more secure, it is one of the tenants of the [12-factor app](https://12factor.net/config). In this post, you will learn how to properly use environment variables on both the server and client side of Next.js. Let’s get started!
+Next.js is a React framework that makes building fast, user-friendly websites easy. It uses server-side rendering to pre-render pages on the server, which makes them load faster for users. Environment variables are a way to store sensitive information, such as passwords or API keys, outside of your code. This makes it more secure; it is one of the tenets of the [12-factor app](https://12factor.net/config). In this post, you will learn how to properly use environment variables on both the server and client side of Next.js. Let’s get started!
 
 <!-- more -->
 
-<img class="center" src="/images/nextjs-env-variables/01nextjs-env-variables.jpg" title="Learn how use Next.js environment variables the easy way" alt="Learn how use Next.js environment variables the easy way">
+<img class="center" src="/images/nextjs-env-variables/01nextjs-env-variables.jpg" title="Learn how to use Next.js environment variables the easy way" alt="Learn how to use Next.js environment variables the easy way">
 
 ## Table of contents
 - [Table of contents](#table-of-contents)
@@ -33,7 +33,7 @@ Next.js is a React framework that makes building fast, user-friendly websites ea
 Next.js is a fast, scalable, and easy-to-use React framework that can be used to build static, dynamic, and server-side rendered applications. It is popular for its static site generation, server-side rendering, routing, pre-rendering, and SEO features. Some of its competitors are Nuxt.js, Gatsby, and Remix.
 Next.js is the most popular React.js meta framework if you look at the search trends on Google for the last 5 years.
 
-<img class="center" loading="lazy" src="/images/nextjs-env-variables/02nextjs-popularity.jpg" title="Next.js is the most popular React meta framwork" alt="Next.js is the most popular React meta framwork">
+<img class="center" loading="lazy" src="/images/nextjs-env-variables/02nextjs-popularity.jpg" title="Next.js is the most popular React meta framework" alt="Next.js is the most popular React meta framework">
 
 Next, you will learn about environment variables and their use in web applications.
 
@@ -73,7 +73,7 @@ You can also use environment variables to set up different configurations for yo
 
 ### Next.js browser level environment variables
 
-At times you will need to expose some variables to be accessible on the frontend at the browser level. Of course, these variables cannot be secret (like a password) as they can be read by everyone as it is part of the frontend code.
+At times you will need to expose some variables to be accessible on the frontend at the browser level. Of course, these variables cannot be secret (like a password) as they can be read by everyone as they are part of the frontend code.
 
 Let’s say if you want to use Google Analytics 4 then you will need to expose the GA4 measurement ID to the browser.
 To expose a public environment variable in Next.js you have to prefix the environment variable with `NEXT_PUBLIC`, so for the GA4 measurement ID it can be exposed as follows:
@@ -94,19 +94,19 @@ The environment variables have a precedence order in Next.js which is as below:
 1. .env.$(NODE_ENV)
 1. .env
    
-For `NODE_ENV` the only allowed values are development, production, and test. In case of the precedence, if NODE_ENV is `development` and you define a variable say `DB_HOST` in both `.env.development.local` and `.env`, the value in .`env.development.local` will be used as per above priority order.
-You have learned about Next.js environment variables, now it is time to the knowledge into practice in the following section with an example app.
+For `NODE_ENV` the only allowed values are development, production, and test. In case of the precedence, if NODE_ENV is `development` and you define a variable say `DB_HOST` in both `.env.development.local` and `.env`, the value in `.env.development.local` will be used as per above priority order.
+You have learned about Next.js environment variables; now it is time to put the knowledge into practice in the following section with an example app.
 
 ## Example city weather app
 
-To put the things you have learned about Next.js environment variables you will clone and run an example app that can show the temperature of a given city. The application has two parts. The first part to call an API with an API key to get the weather for a city will use a server-only environment variable. 
+To put the things you have learned about Next.js environment variables into practice, you will clone and run an example app that can show the temperature of a given city. The application has two parts. The first part to call an API with an API key to get the weather for a city will use a server-only environment variable. 
 
 Then the second part is adding Google Analytics 4 script to the application which will use the public (frontend/browser) level environment variable.
 The running app looks like the below:
 
 <img class="center" loading="lazy" src="/images/nextjs-env-variables/03nextjs-app-running.jpg" title="Next.js city weather app running on Vercel" alt="Next.js city weather app running on Vercel">
 
-As you can see, it is a stock Next.js app [installed](https://nextjs.org/docs/getting-started/installation#automatic-installation) with `npx create-next-app@latest`. It does not use Typescript and Tailwind but it does use the new app router and EsLint. To come to the above stage, the following two Next.js environment variables have been used:
+As you can see, it is a stock Next.js app [installed](https://nextjs.org/docs/getting-started/installation#automatic-installation) with `npx create-next-app@latest`. It does not use TypeScript and Tailwind but it does use the new app router and ESLint. To come to the above stage, the following two Next.js environment variables have been used:
 
 ```bash
 API_NINJAS_API_KEY="API_NINJAS_API_KEY-value"
@@ -117,13 +117,13 @@ You can understand what is happening in the application by having a look at the 
 
 <img class="center" loading="lazy" src="/images/nextjs-env-variables/04nextjs-app-architecture.jpg" title="Next.js city weather app talking with API Ninjas API and Google Analytics" alt="Next.js city weather app talking with API Ninjas API and Google Analytics">
 
-When the user hits the URL with (or without the city), the Next.js app will send a request to [API Ninjas](https://api-ninjas.com/) with the API key provided (for free) by API Ninjas. This app calls the API Ninjas’ [weather API](https://api-ninjas.com/api/weather) sending the city name. If no city name is given it falls back to London.
+When the user hits the URL with (or without) the city, the Next.js app will send a request to [API Ninjas](https://api-ninjas.com/) with the API key provided (for free) by API Ninjas. This app calls the API Ninjas’ [weather API](https://api-ninjas.com/api/weather) sending the city name. If no city name is given it falls back to London.
 
-If you put the API Key from API Ninjas in public other people can use it and/or abuse it as well. That is why it is set as a server-level Next.js environment variable. For your app to work you will also need to register and get your own free API key from  API Ninjas.
+If you put the API Key from API Ninjas in public other people can use it and/or abuse it as well. That is why it is set as a server-level Next.js environment variable. For your app to work you will also need to register and get your own free API key from API Ninjas.
 
-Another system involved is Google Analytics. A GA4 tag is added to the weather app that will report the page views to Google Analytics. It used the measurement ID to identify the app. You can follow this [tutorial](https://hackernoon.com/setting-up-google-analytics-4-in-a-nextjs-project) to get a step-by-step process to add GA4 on a Next.js app.
+Another system involved is Google Analytics. A GA4 tag is added to the weather app that will report the page views to Google Analytics. It uses the measurement ID to identify the app. You can follow this [tutorial](https://hackernoon.com/setting-up-google-analytics-4-in-a-nextjs-project) to get a step-by-step process to add GA4 on a Next.js app.
 
-The goal of this guide is to explain the Next.js environment variables. As the GA4 script runs on the browser level the measurement id environment variable is set to `NEXT_PUBLIC` so that it can be used on the frontend/browser. This environment variable can be exposed to the public.
+The goal of this guide is to explain the Next.js environment variables. As the GA4 script runs on the browser level the measurement ID environment variable is set to `NEXT_PUBLIC` so that it can be used on the frontend/browser. This environment variable can be exposed to the public.
 
 The app is deployed on Vercel currently, you can also use [Next.js with Docker](/blog/2023/01/nextjs-docker/) to run the app locally. With Docker, you can easily run any Next.js application without the need to have a specified version of Node.js or NPM. These dependencies can be configured as code in the Dockerfile.
 
@@ -208,21 +208,21 @@ export default async function Home(req) {
 }
 ```
 
-The change to this `src/app/page.js` are as follows:
+The changes to this `src/app/page.js` are as follows:
 
 * The `Script` tag has been imported from `next/script` on line no 3
-* On the line 4, You have also assigned the Next.js environment variable `NEXT_PUBLIC_GA_MEASUREMENT_ID` to a constant called `GA_MEASUREMENT_ID`
-* From lines 6-17, the getWeatherData async function uses fetch to call the API Ninjas’ weather API passing the city that is passed in as a parameter to the function. It returns the data received from the API call after adding the city to it. This function runs on the server and it used the `API_NINJAS_API_KEY` Next.js environment variable to make the call to the API.
+* On line 4, you have also assigned the Next.js environment variable `NEXT_PUBLIC_GA_MEASUREMENT_ID` to a constant called `GA_MEASUREMENT_ID`
+* From lines 6-17, the getWeatherData async function uses fetch to call the API Ninjas’ weather API passing the city that is passed in as a parameter to the function. It returns the data received from the API call after adding the city to it. This function runs on the server and it uses the `API_NINJAS_API_KEY` Next.js environment variable to make the call to the API.
 * In the Home component, `city` is fetched from the URL query parameter if it exists else the city variable gets a fallback value of `London` on line 20.
 * On line 21, the `getWeatherData` function is called with the city constant set on line 20.
-* The name of the city and the current temperature in that city are rendered,  on lines 24-28
+* The name of the city and the current temperature in that city are rendered on lines 24-28
 * On lines 60-71, the GA4 tag is placed which uses the public Next.js environment variable twice. Once for the Google tag manager and again at line 69 for the GA config.
   
-With these changes now you have used both the server side and client (browser) side Next.js environment variable in a small but useful and working application. All the code is available in the public [GitHub repository](https://github.com/geshan/nextjs-weather-geo/tree/master).
+With these changes now you have used both the server side and client (browser) side Next.js environment variables in a small but useful and working application. All the code is available in the public [GitHub repository](https://github.com/geshan/nextjs-weather-geo/tree/master).
 
-You can easily deploy this app on Vercel by clicking the “Deploy” button on the readme or find it running on [Vercel](https://nextjs-weather-geo.vercel.app/?city=Sydney). You can clone/fork the repo and change the to fit your needs.
+You can easily deploy this app on Vercel by clicking the “Deploy” button on the readme or find it running on [Vercel](https://nextjs-weather-geo.vercel.app/?city=Sydney). You can clone/fork the repo and change the code to fit your needs.
 
-Hurray! You have learned how to use the Next.js environment variable with the help of an example working app that fetches the live weather for any given city and sends back analytics to GA 4.
+Hurray! You have learned how to use the Next.js environment variables with the help of an example working app that fetches the live weather for any given city and sends back analytics to GA 4.
 
 ## Conclusion
 

@@ -10,11 +10,11 @@ tags:
 - Web Development
 cover: "/images/typescript-record/01typescript-record.jpg"
 pagetitle: A beginner’s guide to using TypeScript Record Type with examples
-description: In this tutorial, learn how to use TypeScript Record Utitly Type with a couple of examples and how it converts to JavaScript.
+description: In this tutorial, learn how to use TypeScript Record Utility Type with a couple of examples and how it converts to JavaScript.
 keywords: typescript record, record typescript, typescript record type
 
 ---
-The TypeScript Record type is a utility type that can be used as a structured dictionary. You can construct a new Type with the allowed Keys and values types In this post, you will learn how to use the TypeScript record type to represent some data and how it translates to compiled JavaScript. Let’s get going!
+The TypeScript Record type is a utility type that can be used as a structured dictionary. You can construct a new Type with the allowed Keys and value types. In this post, you will learn how to use the TypeScript record type to represent some data and how it translates to compiled JavaScript. Let’s get going!
 
 <!-- more -->
 
@@ -22,18 +22,18 @@ The TypeScript Record type is a utility type that can be used as a structured di
 
 ## Table of contents
 
-* [What is the Record type in Typescript](#what-is-the-record-type-in-typescript)
+* [What is the Record type in TypeScript](#what-is-the-record-type-in-typescript)
 * [Example of Quotes](#example-of-quotes)
     * [TypeScript Record in JavaScript](#typescript-record-in-javascript)
 * [Conclusion](#conclusion)
 
-## What is the Record type in Typescript
+## What is the Record type in TypeScript
 
 TypeScript has some handy [utility types](https://www.typescriptlang.org/docs/handbook/utility-types.html) to facilitate common type transformations that are available globally. Among them, Record Type is also a utility type which is officially defined as:
 
 >  Constructs an object type whose property keys are Keys and whose property values are Type. This utility can be used to map the properties of a type to another type.
 
-It is not easy to understand and the cat example used in the official docs is also not very useful. In simple words, the Record type is a type available in TypeScript that can ensure consistency in implementing a dictionary (key-value pairs) with fixed values/type for Keys and a defined type for the values. Another feature the Record types provides is keys have to be unique. 
+It is not easy to understand and the cat example used in the official docs is also not very useful. In simple words, the Record type is a type available in TypeScript that can ensure consistency in implementing a dictionary (key-value pairs) with fixed values/type for Keys and a defined type for the values. Another feature the Record type provides is keys have to be unique. 
 
 Before you proceed with the example code, you should have Node.js running and some prior knowledge of Node.js, NPM, and TypeScript. Below is a quick example of the TypeScript Record Utility type:
 
@@ -48,9 +48,9 @@ const record:Record<number, string> = {
 console.log(`first in the record : ${record[1]}`);
 ```
 
-The file can be named `simple-record.ts` in your `src` folder. I am using Node.js 18 with a quick TypeScript set up as detailed in this post about [Node.js and TypeScript](https://blog.appsignal.com/2022/01/19/how-to-set-up-a-nodejs-project-with-typescript.html). The code is simple, you define a constant called `record` of type `Record`. This type can have any number as the key and the value must be a string. It is represented below with the data pairs of `1: ‘first’` and so on. Where a key is a number and the value is a string. As `record` is an object the value for the index `1` is printed with console.log.
+The file can be named `simple-record.ts` in your `src` folder. I am using Node.js 18 with a quick TypeScript set up as detailed in this post about [Node.js and TypeScript](https://blog.appsignal.com/2022/01/19/how-to-set-up-a-nodejs-project-with-typescript.html). The code is simple, you define a constant called `record` of type `Record`. This type can have any number as the key and the value must be a string. It is represented below with the data pairs of `1: ‘first’` and so on, where a key is a number and the value is a string. As `record` is an object the value for the index `1` is printed with console.log.
 
-A couple of important properties of a Record type is, it will not allow the same key more than once. So if you define the key `1` again the TypeScirpt compiler will throw a relevant error. Similarly, if you define a string for the key where the key is expected to be a number it will also show an error. 
+A couple of important properties of a Record type are: it will not allow the same key more than once. So if you define the key `1` again the TypeScript compiler will throw a relevant error. Similarly, if you define a string for the key where the key is expected to be a number it will also show an error. 
 
 You can run the above file with the command `npx ts-node src/simple-record.ts` given TypeScript is set up properly and it will show:
 
@@ -75,7 +75,7 @@ type id = 1 | 2 | 3 | 4 | 5;
 type QuotesList = Record<id, Quote>;
 ```
 
-Here you have defined a new type `Quote` that has the `quote` and `author` attributes, both are of type string. Next, you define a type id which can be a number between 1 to 5 using [Union Type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types). After that, you define a type called `QuotesList` that is a Record type that can have the Keys as the id type so between numbers 1 to 5. The Quotes list can have values associated with easy Key as the `Quote` type which forms a structured dictionary with set types and where the Key cannot be repeated.
+Here you have defined a new type `Quote` that has the `quote` and `author` attributes, both are of type string. Next, you define a type id which can be a number between 1 to 5 using [Union Type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types). After that, you define a type called `QuotesList` that is a Record type that can have the Keys as the id type so between numbers 1 to 5. The Quotes list can have values associated with each Key as the `Quote` type which forms a structured dictionary with set types and where the Key cannot be repeated.
 
 Below is some data represented in the above types:
 
@@ -136,7 +136,7 @@ quotes:  {
 
 You can view both code examples with TypeScript set up and running in this [GitHub repository](https://github.com/geshan/typescript-record). You can fork/clone the repository and explore the code examples on your own. If you use a method, you can try out the [TypeScript optional parameters](/blog/2022/06/typescript-optional-parameters/) to pass in parameters that are not compulsory.
 
-TypeScript always needs to be compiled to JavaScript to execute, in the next section you will find out what TypeScript Record gets complied to when converted to JavaScript/ES6. 
+TypeScript always needs to be compiled to JavaScript to execute, in the next section you will find out what TypeScript Record gets compiled to when converted to JavaScript/ES6. 
 
 ### TypeScript Record in JavaScript
 
@@ -179,10 +179,10 @@ if (3 in quotes) {
 }
 ```
 
-In JavaScript, unlike TypeScript, there are no custom types except Object. So the Record Type is converted to a regular JavaScript object as seen above. Thereby, the custom type is available while writing TypeScript it is not used when executing the code as JavaScript similar to many other TypeScript features.
+In JavaScript, unlike TypeScript, there are no custom types except Object. So the Record Type is converted to a regular JavaScript object as seen above. Thereby, the custom type is available while writing TypeScript, but it is not used when executing the code as JavaScript similar to many other TypeScript features.
 
 ## Conclusion
 
 In this post, you learned about what the TypeScript Record utility type is. Then you saw a small and simple example of using TypeScript Record. After that, you wrote a longer complex example using TypeScript Record utility types to represent some Quotes. 
 
-Finally, you looked at how the TypeScript Record type is compiled into a regular JavaScirpt object by the TypeScript compiler to produce executable JavaScript. I hope you learned more about TypeScirpt Record type and will use it when needed in your projects.
+Finally, you looked at how the TypeScript Record type is compiled into a regular JavaScript object by the TypeScript compiler to produce executable JavaScript. I hope you learned more about TypeScript Record type and will use it when needed in your projects.

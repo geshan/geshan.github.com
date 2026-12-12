@@ -34,7 +34,7 @@ Before getting your hands dirty with the code, below are some prerequisites you 
 
 * You should have a running Google Cloud Account; GCP gives $300 [free](https://cloud.google.com/free) for 90 days for new accounts. Be aware of the [Vertex AI pricing](https://cloud.google.com/vertex-ai/pricing) for Gemini APIs.
 * A basic understanding of Node.js and the NPM package manager is expected. You should have Node and NPM CLIs running on your local machine. The code has been tested with Node 20.x.
-* You have the `gcloud` [cli](https://cloud.google.com/sdk/gcloud) working on your machine.
+* You have the `gcloud` [CLI](https://cloud.google.com/sdk/gcloud) working on your machine.
 * Some Git knowledge will be helpful to have, but not required.
 
 Next, you will start using the Gemini Pro API over Vertex AI.
@@ -47,7 +47,7 @@ Given the prerequisites are mentioned, the first task for you is to test out the
 
 You can name the project `gemini-api` as seen above and click the “Create” button selecting the right billing account (and organization if you have any relevant one).
 
-It will take some time and the project will be created with a notification about it, you can select the project from the notification (under the bell icon) as seen below:
+It will take some time and the project will be created with a notification about it. You can select the project from the notification (under the bell icon) as seen below:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/03gcp-select-project.jpg" title="Select your newly created GCP project to use it for building the summarizer" alt="Select your newly created GCP project to use it for building the summarizer">
 
@@ -55,13 +55,13 @@ After that, search for `vertex ai` on the search bar and click the `Vertex AI` o
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/04vertex-ai-search.jpg" title="Search for vertex ai on the GCP console search bar" alt="Search for vertex ai on the GCP console search bar">
 
-On the Vertex AI page, at the left sidebar scroll a bit down and click the `Language` option `Vertex AI Studio`, you will be given the option to enable the Vertex AI APIs for the project as seen below:
+On the Vertex AI page, at the left sidebar scroll a bit down and click the `Language` option under `Vertex AI Studio`. You will be given the option to enable the Vertex AI APIs for the project as seen below:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/05enable-apis.jpg" title="Enable the Vertex AI APIs to use Gemini 1.0 Pro LLM" alt="Enable the Vertex AI APIs to use Gemini 1.0 Pro LLM">
 
-Click `Enable` on the above screen, it will show `Enabled` with a green tick then close it, and then in the second overlay click “Agree and Continue” as follows:
+Click `Enable` on the above screen. It will show `Enabled` with a green tick. Then close it, and in the second overlay click “Agree and Continue” as follows:
 
-<img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/06vertex-ai-studio-agree.jpg" title="Agree the Vertex AI terms and conditions to move head" alt="Agree the Vertex AI terms and conditions to move head">
+<img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/06vertex-ai-studio-agree.jpg" title="Agree to the Vertex AI terms and conditions to move ahead" alt="Agree to the Vertex AI terms and conditions to move ahead">
 
 After that, click `Text Prompt` in the Generate text card found below “Create New Prompt” as seen below:
 
@@ -112,7 +112,7 @@ In the next section, you will pull in the code provided to make the summarizer w
 
 ## Run the summarizer in the CLI with Node.js
 
-It is good that your proof of concept is running on Vertex AI, but your users cannot use it just like that. For that, you will need some code to eventually expose your summarizer as an API to your ultimate users. Vertex AI has some generated code available to make your POC into a working app. To get the code, click the `Get Code` link toward the top right of the vertex AI studio page:
+It is good that your proof of concept is running on Vertex AI, but your users cannot use it just like that. For that, you will need some code to eventually expose your summarizer as an API to your ultimate users. Vertex AI has some generated code available to make your POC into a working app. To get the code, click the `Get Code` link toward the top right of the Vertex AI Studio page:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/09vertex-ai-get-code.jpg" title="Vertex AI get code button" alt="Vertex AI get code button">
 
@@ -132,7 +132,7 @@ After that, you can run the following commands as seen on Vertex AI’s Get Code
 npm install @google-cloud/vertexai
 ```
 
-This command will install the Google Cloud’s Vertex AI NPM package on your local machine. That will look like the following when completed:
+This command will install Google Cloud’s Vertex AI NPM package on your local machine. That will look like the following when completed:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/12npm-install-gcp-vertex-ai.jpg" title="Installing the GCP Vertex AI npm package" alt="Installing the GCP Vertex AI npm package">
 
@@ -156,11 +156,11 @@ Once that is done, you can copy and paste the whole code that begins with:
 const {VertexAI} = require('@google-cloud/vertexai');
 ```
 
-To a file named `cli.js` in the folder you are in, it will look something like the below when done correctly:
+to a file named `cli.js` in the folder you are in. It will look something like the below when done correctly:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/15vscode-cli-js.jpg" title="File structure for cli.js in VS Code" alt="File structure for cli.js in VS Code">
 
-Now in your CLI, you can run `node --no-warnings cli.js`, it will show you an output similar to the following:
+Now in your CLI, you can run `node --no-warnings cli.js`. It will show you an output similar to the following:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/16cli-output-stream.jpg" title="Streamed output of the sample code copied from the Vertex AI Studio interface" alt="Streamed output of the sample code copied from the Vertex AI Studio interface">
 
@@ -182,7 +182,7 @@ async function generateContent() {
 
 Let’s analyze the things that changed. First, you introduced a const called `prompt` that has the prompt to summarize the text. This makes it easier to separate the prompt from the text to work on. Then you used it as part of the request.
 
-In place of the `generateContentStream` you have replaced it with `generateContent` to get the final result instead of a streaming approach. You can configure the request parameters as per the official [docs](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/gemini#gemini-pro). After the response is received, you pull out the text and print it on the screen with a `console.log`. It looks like the following when you again run `node --no-warnings cli.js`:
+You have replaced `generateContentStream` with `generateContent` to get the final result instead of a streaming approach. You can configure the request parameters as per the official [docs](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/gemini#gemini-pro). After the response is received, you pull out the text and print it on the screen with a `console.log`. It looks like the following when you again run `node --no-warnings cli.js`:
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/17cli-output-sync.jpg" title="Better one shot non-streamed output after changing the code to work in a sync manner" alt="Better one shot non-streamed output after changing the code to work in a sync manner">
 
@@ -192,8 +192,8 @@ You need the `--no-warnings` to avoid printing any warnings about the fetch obje
 
 Currently, the application is static and restricted. To change the input text and get a new summary, you need to edit the file and run the command again. Therefore, in the [next part](/blog/2024/02/gemini-vertex-ai-nodejs-api/) of this series, you will be able to input a URL to an API. Then the system will scrape the text from that URL and summarize it.
 
-It will involve some code refactoring and restructuring to make the code reusable, stay tuned for [part 2](/blog/2024/02/gemini-vertex-ai-nodejs-api/) where you will convert this code to a more flexible solution with an Express JS API. If you are eager to look at the API code, it is available as an open-source [GitHub repository](https://github.com/geshan/summarizer-gemini).
+It will involve some code refactoring and restructuring to make the code reusable. Stay tuned for [part 2](/blog/2024/02/gemini-vertex-ai-nodejs-api/) where you will convert this code to a more flexible solution with an Express.js API. If you are eager to look at the API code, it is available as an open-source [GitHub repository](https://github.com/geshan/summarizer-gemini).
 
 ## Conclusion
 
-In this post, you learned how to play around with the Vertex AI interface to create a Gemini Pro 1.0 powered summarizer. Then, you pulled in the code to your local on a `cli.js` file and changed the code to give a synchronous output instead of a streaming one. I hope it was a good start; more goodness to follow in the [next part](/blog/2024/02/gemini-vertex-ai-nodejs-api/). Keep exploring Gen AI and Gemini!
+In this post, you learned how to play around with the Vertex AI interface to create a Gemini Pro 1.0 powered summarizer. Then, you pulled in the code to your local machine in a `cli.js` file and changed the code to give a synchronous output instead of a streaming one. I hope it was a good start; more goodness to follow in the [next part](/blog/2024/02/gemini-vertex-ai-nodejs-api/). Keep exploring Gen AI and Gemini!

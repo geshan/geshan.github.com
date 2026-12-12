@@ -56,9 +56,9 @@ Elasticsearch has experienced a remarkable surge in popularity in recent years, 
 With this optimal blend of features, speed, performance and scalability Elasticsearch has risen in popularity in the past 5 years. It is the most popular software when it comes to searching large volumes of data with super fast responses leaving its competition like Solr and OpenSearch behind. This can be seen clearly in the [Google Trends chart](https://trends.google.com/trends/explore?date=2018-08-05%202023-01-06&q=Elasticsearch,opensearch,solr,algolia&hl=en) below for the past 5 years.
 
 
-<img class="center" loading="lazy" src="/images/elasticsearch-docker/02elasticsearch-popularity.jpg" title="Elasticsearh has been much more popular than other competitors like Solr in the past 5 years" alt="Elasticsearh has been much more popular than other competitors like Solr in the past 5 years">
+<img class="center" loading="lazy" src="/images/elasticsearch-docker/02elasticsearch-popularity.jpg" title="Elasticsearch has been much more popular than other competitors like Solr in the past 5 years" alt="Elasticsearch has been much more popular than other competitors like Solr in the past 5 years">
 
-It might be a surprise for you that [big names](https://www.elastic.co/customers/success-stories?usecase=enterprise-search&industry=All) like [Netflix](https://netflixtechblog.com/tagged/elasticsearch), [Ebay](https://www.elastic.co/videos/ebay-and-elasticsearch-this-is-not-small-data), [Booking.com](https://www.elastic.co/videos/how-booking-com-is-tackling-unparalleled-growth-complexity-and-scale-with-elastic), [Adobe](https://www.elastic.co/elasticon/tour/2018/santa-clara/elastic-at-adobe-making-search-smarter-with-machine-learning-at-scale),  and [GitHub](https://www.elastic.co/customers/github) as some of the companies that use Elasticsearch to meet their demanding search needs.
+It might be a surprise for you that [big names](https://www.elastic.co/customers/success-stories?usecase=enterprise-search&industry=All) like [Netflix](https://netflixtechblog.com/tagged/elasticsearch), [eBay](https://www.elastic.co/videos/ebay-and-elasticsearch-this-is-not-small-data), [Booking.com](https://www.elastic.co/videos/how-booking-com-is-tackling-unparalleled-growth-complexity-and-scale-with-elastic), [Adobe](https://www.elastic.co/elasticon/tour/2018/santa-clara/elastic-at-adobe-making-search-smarter-with-machine-learning-at-scale), and [GitHub](https://www.elastic.co/customers/github) are some of the companies that use Elasticsearch to meet their demanding search needs.
 
 It is also used by many E-commerce companies to enhance their search and especially make the faceted search better. You are going to learn a bit more about faceted search in E-commerce and Elasticsearch next.
 
@@ -78,7 +78,7 @@ Now that you understand the significance of Elasticsearch and facets in searchin
 
 ## Run Elasticsearch with Docker
 
-Docker provides a platform for packaging applications and their dependencies into lightweight, portable containers. This blog has other posts on docker like [Next.js and Docker](/blog/2023/01/nextjs-docker/), [MySQL and Docker](https://geshan.com.np/blog/2022/02/mysql-docker-compose/) to name a couple. This containerization approach allows you to isolate your Elasticsearch instance, making it easy to manage and deploy across different environments.
+Docker provides a platform for packaging applications and their dependencies into lightweight, portable containers. This blog has other posts on docker like [Next.js and Docker](/blog/2023/01/nextjs-docker/) and [MySQL and Docker](https://geshan.com.np/blog/2022/02/mysql-docker-compose/), to name a couple. This containerization approach allows you to isolate your Elasticsearch instance, making it easy to manage and deploy across different environments.
 
 To run Elasticsearch with Docker, follow these steps:
 
@@ -100,7 +100,7 @@ Once the image is downloaded, run the following command to start an Elasticsearc
 docker run --rm --name elasticsearch_container -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" elasticsearch:8.8.0
 ```
 
-This command starts a container named elasticsearch_container, maps Elasticsearch ports 9200 and 9300 to the host machine, and sets the discovery type to single-node. It also sets the security to false as you don’t want to use HTTPs white testing locally. These settings are suited only for local development and not for production deployment. Here port 9200 is used to hit the Elasticsearch REST API and 9300 is used to communicate between nodes. As this is a single node setup for local you can also opt to not expose the port 9300.
+This command starts a container named elasticsearch_container, maps Elasticsearch ports 9200 and 9300 to the host machine, and sets the discovery type to single-node. It also sets the security to false as you don’t want to use HTTPS while testing locally. These settings are suited only for local development and not for production deployment. Here port 9200 is used to hit the Elasticsearch REST API and 9300 is used to communicate between nodes. As this is a single node setup for local you can also opt to not expose the port 9300.
 
 Congratulations! You now have a running Elasticsearch instance using Docker. It will look like the following when the command executes after showing a lot of logs:
 
@@ -141,7 +141,7 @@ This command starts the Elasticsearch container defined in the Docker Compose fi
 
 <img class="center" loading="lazy" src="/images/elasticsearch-docker/05elasticsearch-docker-compose-up.jpg" title="Output of docker-compose up for Elasticsearch" alt="Output of docker-compose up for Elasticsearch">
 
-Now you have Elasticsearch running using Docker Compose, providing a more streamlined approach to managing your Elasticsearch environment. In the next section, you wil add a test product to your Elasticsearch running with docker-compose.
+Now you have Elasticsearch running using Docker Compose, providing a more streamlined approach to managing your Elasticsearch environment. In the next section, you will add a test product to your Elasticsearch running with docker-compose.
 
 ## Load product data on Elasticsearch
 

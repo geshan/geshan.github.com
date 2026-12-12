@@ -47,7 +47,7 @@ For the scope of this blog post, you will focus on the “Build” feature of Go
 
 ## Steps to build a resume reviewer with Google AI Studio
 
-To build a tech resume reviewer using the Google AI Studio’s Build feature, you will first need to go to the Google AI Studio app:
+To build a tech resume reviewer using Google AI Studio’s Build feature, you will first need to go to the Google AI Studio app:
 
 ### Go to Google AI Studio
 
@@ -107,7 +107,7 @@ Let’s quickly analyze the prompt:
 * The second part adds some more information about how to review the resume from both a technical and a non-technical point of view
 * The third part provides some technical guidelines, like scoring, providing suggestions, and using Australian English
 
-You can edit the prompt if you like, or just paste the prompt on Google AI Studio Build feature as seen below:
+You can edit the prompt if you like, or just paste the prompt on the Google AI Studio Build feature as seen below:
 
 <img class="center" src="/images/google-ai-studio-build/04prompt.jpg" loading="lazy" title="Prompt to generate the intelligent tech resume reviewer app on Google AI Studio build" alt="Prompt to generate the intelligent tech resume reviewer app on Google AI Studio build">
 
@@ -153,7 +153,7 @@ Put in the name as `resume-reviewer` and then click the `Create` button. It will
 
 <img class="center" src="/images/google-ai-studio-build/12gcp-project-created.jpg" loading="lazy" title="Google Cloud project resume-reviewer created" alt="Google Cloud project resume-reviewer created">
 
-Then head back to Google AI Studio, you can click the `Deploy App` button on the top right, which looks like a rocket 🚀:
+Then head back to Google AI Studio. You can click the `Deploy App` button on the top right, which looks like a rocket 🚀:
 
 <img class="center" src="/images/google-ai-studio-build/14gias-deploy.jpg" loading="lazy" title="Google AI Studio deploy app button" alt="Google AI Studio deploy app button">
 
@@ -195,7 +195,7 @@ I have recorded a video of generating the whole app and testing it in preview (n
 
 ## Resume reviewer Gemini Gem
 
-If you don’t want to build an app and still use the resume reviewer, I have created a Gemini Gem for [Resume reviewer](https://gemini.google.com/gem/1z6S8yx2kkFPUTBHzmkPnxqDky9ssXA6y?usp=sharing), just click the link and use it:
+If you don’t want to build an app but still want to use the resume reviewer, I have created a Gemini Gem for [Resume reviewer](https://gemini.google.com/gem/1z6S8yx2kkFPUTBHzmkPnxqDky9ssXA6y?usp=sharing). Just click the link and use it:
 
 <img class="center" src="/images/google-ai-studio-build/22resume-reviewer-gemini-gem.jpg" loading="lazy" title="Resume reviewer app running as a Gemini Gem" alt="Resume reviewer app running as a Gemini Gem">
 

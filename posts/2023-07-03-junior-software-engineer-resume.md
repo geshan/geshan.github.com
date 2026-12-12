@@ -13,7 +13,7 @@ pagetitle: How to craft your junior software engineer resume the right way
 description: In this guide, you will learn how to write an impressive junior software engineer resume that will get you calls and interviews.
 keywords: junior software engineer resume, entry-level software engineer resume, early career software engineer resume
 ---
-Writing a resume as a junior software engineer that strikes the right chord for both technical and non-technical readers is a crucial skill. In this guide, you will learn how you can craft a masterpiece junior software engineer that will get you more calls and possibly interviews, let’s get going!
+Writing a resume as a junior software engineer that strikes the right chord for both technical and non-technical readers is a crucial skill. In this guide, you will learn how you can craft a masterpiece junior software engineer resume that will get you more calls and possibly interviews. Let’s get going!
 
 <!-- more -->
 
@@ -27,7 +27,7 @@ Writing a resume as a junior software engineer that strikes the right chord for 
 * [6 seconds test](#6-seconds-test)
 * [Understand the hiring funnel](#understand-the-hiring-funnel)
 * [Main purpose of the resume](#main-purpose-of-the-resume)
-* [Taylor your resume to the right audience](#taylor-your-resume-to-the-right-audience)
+* [Tailor your resume to the right audience](#tailor-your-resume-to-the-right-audience)
 * [What recruiters look for](#what-recruiters-look-for)
 * [Guidelines for a great junior software engineer resume](#guidelines-for-a-great-junior-software-engineer-resume)
     * [XYZ formula](#xyz-formula)
@@ -42,11 +42,11 @@ Writing a resume as a junior software engineer that strikes the right chord for 
 
 ## Intro
 
-You have applied to 10s of jobs (maybe it is reaching 100 or more) but you have not got even 2 calls. That means a conversion (hit) rate of less than 2%. There are multiple reasons for this situation. You need to make your resume as sharp as a butcher’s knife, you cannot cut meat with a butter knife. 
+You have applied to 10s of jobs (maybe it is reaching 100 or more) but you have not got even 2 calls. That means a conversion (hit) rate of less than 2%. There are multiple reasons for this situation. You need to make your resume as sharp as a butcher’s knife; you cannot cut meat with a butter knife. 
 
 It is a topic that is near to my heart. I have previously written about [5 practical steps to land your first tech job](/blog/2018/09/7-practical-steps-to-land-your-first-tech-job/) and [helped 10+ people find their first tech job in Australia](/blog/2021/06/life-changing-side-project/) leveraging a side project. I had done a talk for an event on 24-Jun-2023 and below are the slides and the talk video from that event.
 
- ## Slides
+## Slides
 
 <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQzwKBTbZ30JUjf5ZD16iRrOaqbxj-0oCTHKknP27ra8rUT6Nwfbw_NhN9J_D2UD0WjbqvsVYKOuJw0/embed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 
@@ -88,7 +88,7 @@ When redesigning your resume, keep in mind that your primary goal is to make an 
 
 To get the call from the tech recruiter as a junior software engineer, your resume contents will not only need to be tailored for the job but also adjusted precisely for the audience. You will learn about that in the following segment.
 
-## Taylor your resume to the right audience
+## Tailor your resume to the right audience
 
 It's also essential to understand your resume's target audience. The first person, or potentially a machine, to review your resume will likely be a recruiter or talent acquisition professional. They will only spend a few seconds deciding if you're a candidate worth calling, so make sure your resume is tailored to capture their attention quickly.
 
@@ -102,13 +102,13 @@ After the initial review process, other professionals like senior engineering ma
 
 When crafting your resume, it's important to maintain a balance that addresses both the recruiter and technical professionals who may review it later.
 
-As you are now aware that the primary audience of the resume is a tech recruiter, let’s find out what they look for in a resume in the preceding section.
+As you are now aware that the primary audience of the resume is a tech recruiter, let’s find out what they look for in a resume in the following section.
 
 ## What recruiters look for
 
 I conducted some written interviews from 2019-2022 with some in-house tech recruiters in Sydney. From interviews conducted between 2019 and 2022, here's what recruiters look for in a resume:
 
-[Cloë](/blog/2019/01/things-tech-recruiters-look-for/#clo%C3%AB-stanbridge-(safety-culture)-looks-for-tech-and-soft-skills) emphasizes the importance of including side projects, particularly for junior engineers who may have limited industry experience. Showcasing side projects allow you to demonstrate your skills, share your code, and provide a working URL, which can help you stand out and prove your abilities beyond your primary job experience.
+[Cloë](/blog/2019/01/things-tech-recruiters-look-for/#clo%C3%AB-stanbridge-(safety-culture)-looks-for-tech-and-soft-skills) emphasizes the importance of including side projects, particularly for junior engineers who may have limited industry experience. Showcasing side projects allows you to demonstrate your skills, share your code, and provide a working URL, which can help you stand out and prove your abilities beyond your primary job experience.
 
 [Scott](/blog/2020/08/things-tech-recruiters-look-for-in-your-resume-first-interview-part-02/#scott-crowe-(canva)-looks-for-relevant-experience-and-technical-capability) from Canva highlights another important aspect recruiters look for in a resume: interest in the product and good business acumen. As a software engineer, it's essential to understand how the business makes money and be knowledgeable about the product or company you're applying to. This shows that you're not just a developer working in isolation but rather a team player who understands the bigger picture.
 
@@ -124,7 +124,7 @@ Creating a concise and impactful resume is an art. When writing each sentence, w
 
 Think of your resume as a collection of pixels, and use the available space wisely. While some whitespace is necessary for readability, too much can detract from the content. Even professionals with 15+ years of experience can craft a one-page resume that effectively highlights their accomplishments. Remember, it's about quality, not quantity.
 
-Prominent figures like Marissa Mayer of Yahoo, [Mark Zuckerberg](https://enhancv.com/resume-examples/famous/mark-zuckerberg/#famous-resume), and Andy Jassy’s (CEO of AWS) resumes can fit on just one page. If their resume can fit on a page, anyone with a few years of experience can certainly create a one-page resume as well.
+Prominent figures like Marissa Mayer of Yahoo, [Mark Zuckerberg](https://enhancv.com/resume-examples/famous/mark-zuckerberg/#famous-resume), and Andy Jassy’s (CEO of AWS) resumes can fit on just one page. If their resumes can fit on a page, anyone with a few years of experience can certainly create a one-page resume as well.
 
 > The key is to be ruthless in selecting content – ask yourself if each piece of information is relevant and necessary. If not remove it.
 
@@ -223,7 +223,7 @@ Stay connected to the tech community and explore community job boards and profes
 
 To boost your resume, consider participating in ambassador programs from big tech companies, 
 
-> such as [Google Developer Student Clubs](https://developers.google.com/community/gdsc), [GitHub Campus Experts](https://education.github.com/experts), [Stack Overflow Student Ambassdor](https://students.stackoverflow.co/) and [Microsoft student ambassador](https://studentambassadors.microsoft.com/) programs.
+> such as [Google Developer Student Clubs](https://developers.google.com/community/gdsc), [GitHub Campus Experts](https://education.github.com/experts), [Stack Overflow Student Ambassador](https://students.stackoverflow.co/) and [Microsoft student ambassador](https://studentambassadors.microsoft.com/) programs.
 
 These connections demonstrate your involvement in the tech community and add credibility to your resume.
 

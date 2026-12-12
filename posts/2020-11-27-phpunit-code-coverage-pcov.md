@@ -15,7 +15,7 @@ keywords: phpunit code coverage, phpunit coverage, phpunit test coverage, pcov, 
   up phpunit coverage
 
 ---
-PHPUnit is the de-facto testing library for PHP. With the use of pcov you can speed up PHPUnit code coverage by 2-5 times for PHP 7.0+ application. In this post, we will compare the results of an experiment I did on Laravel framework tests. The tests were run without coverage, then with Xdebug coverage, and finally with pcov all on Github actions. Pcov took half the time to run the PHPUnit tests with code coverage compared to Xdebug, let’s go to the numbers.
+PHPUnit is the de-facto testing library for PHP. With the use of pcov you can speed up PHPUnit code coverage by 2-5 times for PHP 7.0+ applications. In this post, we will compare the results of an experiment I did on Laravel framework tests. The tests were run without coverage, then with Xdebug coverage, and finally with pcov all on GitHub Actions. Pcov took half the time to run the PHPUnit tests with code coverage compared to Xdebug. Let’s go to the numbers.
 
 <!-- more -->
 
@@ -23,7 +23,7 @@ PHPUnit is the de-facto testing library for PHP. With the use of pcov you can sp
 
 ## Save time on CI builds
 
-What does saving say 12 seconds on each build mean on the long run? If you can save just 12 seconds on each build, it equates to 1 minute in just 5 builds.
+What does saving say 12 seconds on each build mean in the long run? If you can save just 12 seconds on each build, it equates to 1 minute in just 5 builds.
 
 > In just 100 builds you save 20 minutes and in 1000 builds that number becomes 3 hours and 20 mins.
 
@@ -37,13 +37,13 @@ Think of it as how much it will save in terms of waiting time for your colleague
 
 > You have access to the same output formats that are available to PHPUnit (formatted output, clover, JSON, HTML, etc.) with none of the overhead.
 
-He has also points out other issues with Xdebug like hitting the `max_nesting_limit` too, you should read his blog post too.
+He has also pointed out other issues with Xdebug like hitting the `max_nesting_limit` too. You should read his blog post too.
 
 ## Considerations for code coverage with pcov
 
 * [Pcov](https://github.com/krakjoe/pcov) is a self-contained PHP code coverage driver for PHP 7 and above
 * PHPUnit 8 and above supports PCOV out of the box, for PHPUnit 7 and lower you will need [pcov-clobber](https://github.com/krakjoe/pcov-clobber)
-* Pcov makes prefect sense in a Continuous Integration (CI) environment as you don't debug code on a CI :)
+* Pcov makes perfect sense in a Continuous Integration (CI) environment as you don't debug code on a CI :)
 
 > To show a real-life scenario we are going to see how long Laravel Framework’s 5700+ tests with 15500+ assertions are going to take in our quick experiment.
 
@@ -51,29 +51,29 @@ Let’s get cracking!
 
 ## Procedure for faster PHPUnit code coverage
 
-I picked up the Laravel framework not only because it is very popular but also because there were a lot of tests, more than 5700 of them. On top of it, for the Laravel 8.x branch the tests are running on [Github Actions](https://github.com/laravel/framework/actions).
+I picked up the Laravel framework not only because it is very popular but also because there were a lot of tests, more than 5700 of them. On top of it, for the Laravel 8.x branch the tests are running on [GitHub Actions](https://github.com/laravel/framework/actions).
 
-Tests for Laravel 8.x run on multiple versions of PHP like 7.3, 7.4,8 on lowest to stable variants. The same tests also run on windows.
+Tests for Laravel 8.x run on multiple versions of PHP like 7.3, 7.4, 8 on lowest to stable variants. The same tests also run on Windows.
 
-> Another reason to choose Laravel 8.x was it is using [PHPUnit  9.3](https://github.com/laravel/framework/blob/8.x/composer.json#L89) which does not need pcov-clobber to get the PHPUnit coverage.
+> Another reason to choose Laravel 8.x was it is using [PHPUnit 9.3](https://github.com/laravel/framework/blob/8.x/composer.json#L89) which does not need pcov-clobber to get the PHPUnit coverage.
 
-I had blogged about getting started with [Unit testing in Laravel](/blog/2015/07/getting-started-with-unit-testing-in-laravel/) in the past which should be a good unit testing refresher. [Data provider for PHPunit](/blog/2014/02/using-phpunit-data-provider-for-less/) is also a great way to write less test code but achieve more code coverage.
+I had blogged about getting started with [Unit testing in Laravel](/blog/2015/07/getting-started-with-unit-testing-in-laravel/) in the past which should be a good unit testing refresher. [Data provider for PHPUnit](/blog/2014/02/using-phpunit-data-provider-for-less/) is also a great way to write less test code but achieve more code coverage.
 
 Below are the steps I took to find out how fast Pcov was against Xdebug for PHPUnit code coverage.
 
 ### Fork Laravel/framework repo and run tests only for PHP 7.4
 
-To keep things simple, I forked the Laravel/framework Github [repo](https://github.com/geshan/framework). After that, I change the Github Actions tests workflow to run tests only on PHP 7.4 which the current stable version. You can see the changes I made in this [pull request](https://github.com/geshan/framework/pull/1/files).
+To keep things simple, I forked the Laravel/framework GitHub [repo](https://github.com/geshan/framework). After that, I changed the GitHub Actions tests workflow to run tests only on PHP 7.4 which is the current stable version. You can see the changes I made in this [pull request](https://github.com/geshan/framework/pull/1/files).
 
-> Opening the pull requests ran the tests without PHPUnit code coverage and it took `33 seconds` to run the tests consuming `257MB` of memory.
+> Opening the pull request ran the tests without PHPUnit code coverage and it took `33 seconds` to run the tests consuming `257MB` of memory.
 
 You can view the details of that test run in the screenshot below.
 
-<img class="center" loading="lazy" src="/images/phpunit-code-coverage-pcov/02phpunit-tests-without-coverage.jpg" title="Laravel Framwork PHPUnit tests without code coverage" alt="Laravel Framwork PHPUnit tests without code coverage took 33 seconds">
+<img class="center" loading="lazy" src="/images/phpunit-code-coverage-pcov/02phpunit-tests-without-coverage.jpg" title="Laravel Framework PHPUnit tests without code coverage" alt="Laravel Framework PHPUnit tests without code coverage took 33 seconds">
 
 ### Run PHPUnit code coverage with XDebug
 
-I merged the above pull request to run tests only for PHP 7.4. Then I made changes to run the PHPUnit tests with code coverage using Xdebug as the driver. The change is very easy as Gitub action was using `shivammathur/setup-php@v2` action. After a bit of Googling, I found that that action had [Code Coverage support](https://github.com/marketplace/actions/setup-php-action#signal_strength-coverage-support) and it was very easy to enable.
+I merged the above pull request to run tests only for PHP 7.4. Then I made changes to run the PHPUnit tests with code coverage using Xdebug as the driver. The change is very easy as GitHub Actions was using the `shivammathur/setup-php@v2` action. After a bit of Googling, I found that that action had [Code Coverage support](https://github.com/marketplace/actions/setup-php-action#signal_strength-coverage-support) and it was very easy to enable.
 
 I had to change the coverage from `none` to `xdebug` and add `--coverage-text` to the PHPUnit command making it:
 
@@ -81,35 +81,35 @@ I had to change the coverage from `none` to `xdebug` and add `--coverage-text` t
 vendor/bin/phpunit --verbose --coverage-text
 ```
 
-I made those changes in 2 places in the `tests.yml` file and that resulted in this [pull request](https://github.com/geshan/framework/pull/2/files). A new pull request = the tests running again in Github Actions CI.
+I made those changes in 2 places in the `tests.yml` file and that resulted in this [pull request](https://github.com/geshan/framework/pull/2/files). A new pull request = the tests running again in GitHub Actions CI.
 
-With Xdebug code coverage I did a couple more runs to see if the time taken to run the test vary by much. It was generally the same.
+With Xdebug code coverage I did a couple more runs to see if the time taken to run the tests varied by much. It was generally the same.
 
 > In one of the runs of code coverage with Xdebug, it took `2 mins 34 seconds` and consumed `395 MB` of memory.
 
-I am only checking the time for the `Execute tests` task. You can view the screeshot below:
+I am only checking the time for the `Execute tests` task. You can view the screenshot below:
 
-<img class="center" loading="lazy" src="/images/phpunit-code-coverage-pcov/03phpunit-tests-with-xdebug.jpg" title="Laravel Framwork PHPUnit tests with Xdebug code coverage" alt="Laravel Framwork PHPUnit tests with Xdebug code coverage took 2 mins 34 seconds">
+<img class="center" loading="lazy" src="/images/phpunit-code-coverage-pcov/03phpunit-tests-with-xdebug.jpg" title="Laravel Framework PHPUnit tests with Xdebug code coverage" alt="Laravel Framework PHPUnit tests with Xdebug code coverage took 2 mins 34 seconds">
 
 The code coverage was reported as below, with 75.65% of the lines covered and 68.90% of the methods covered by PHPUnit Code coverage using Xdebug.
 
 ### PHPUnit Code Coverage with Pcov is 2x faster
 
-Now with the time of `154 seconds` for Xdebug, I wanted to see how long it would take the new coverage driver `Pcov`. To find this out, I again followed a similar approach, went to the Laravel 8.x branch, and started editing the `.github/workflows/tests.yml` file. I change the coverage from `none` to `pcov` thankfully the PHP action supports [pcov](https://github.com/marketplace/actions/setup-php-action#pcov).
+Now with the time of `154 seconds` for Xdebug, I wanted to see how long it would take the new coverage driver `Pcov`. To find this out, I again followed a similar approach, went to the Laravel 8.x branch, and started editing the `.github/workflows/tests.yml` file. I changed the coverage from `none` to `pcov`. Thankfully, the PHP action supports [pcov](https://github.com/marketplace/actions/setup-php-action#pcov).
 
-The changes I made are in this [pull request](https://github.com/geshan/framework/pull/3/files). This triggered another build on Github Actions.
+The changes I made are in this [pull request](https://github.com/geshan/framework/pull/3/files). This triggered another build on GitHub Actions.
 
 > This time surprisingly it took just `1 minute 17 seconds` and consumed `393 MB` of memory.
 
 Again this is for the `Execute tests` task as seen below:
 
-<img class="center" loading="lazy" src="/images/phpunit-code-coverage-pcov/04phpunit-tests-with-pcov.jpg" title="Laravel Framwork PHPUnit tests with Pcov code coverage" alt="Laravel Framwork PHPUnit tests with Pcov code coverage took only 1 min 17 seconds">
+<img class="center" loading="lazy" src="/images/phpunit-code-coverage-pcov/04phpunit-tests-with-pcov.jpg" title="Laravel Framework PHPUnit tests with Pcov code coverage" alt="Laravel Framework PHPUnit tests with Pcov code coverage took only 1 min 17 seconds">
 
 Same as Xdebug the PHPUnit Code Coverage was reported as 75.65% of the lines and 68.90% of the methods covered by Pcov. You can see other test runs in the [Actions tab](https://github.com/geshan/framework/actions) of my Laravel Framework fork.
 
 ## Quick comparison of Code coverage
 
-Let’s take a quick look at how long the PHPUnit test took with and without code coverage:
+Let’s take a quick look at how long the PHPUnit tests took with and without code coverage:
 
 | PHPUnit Test Run (PHP 7.4 Linux) | Time Taken | Memory Consumed |
 | :---: | :---: | :---: |
@@ -117,18 +117,18 @@ Let’s take a quick look at how long the PHPUnit test took with and without cod
 | Coverage with XDebug | 2 minutes 34 seconds (154 seconds) | 395 MB |
 | Coverage with Pcov | 1 minute 17 seconds (77 seconds) | 393 MB |
 
-> It is very clear that Pcov took half the time as Xdebug and even consumed lesser memory. PHPUnit code coverage with Pcov took 77 seconds and with Xdebug took double of that at 154 seconds.
+> It is very clear that Pcov took half the time as Xdebug and even consumed less memory. PHPUnit code coverage with Pcov took 77 seconds and with Xdebug took double of that at 154 seconds.
 
-In my local run in a docker container, the results were pretty different.  For Xdebug these Laravel framework tests took 15 minutes 15 seconds (403 MB memory) and the with Pcov driver the same tests took 3 minutes 25 seconds (399 MB memory).
+In my local run in a docker container, the results were pretty different. For Xdebug these Laravel framework tests took 15 minutes 15 seconds (403 MB memory) and with the Pcov driver the same tests took 3 minutes 25 seconds (399 MB memory).
 
 > Pcov was 4.43 times faster on my local machine inside a [docker container](https://github.com/lorisleiva/laravel-docker/blob/master/7.4/Dockerfile).
 
-Not only me, [Swashata Ghosh](https://dev.to/swashata/setup-php-pcov-for-5-times-faster-phpunit-code-coverage-3d9c) has also reported a 5 times faster code coverage with Pcov in place of Xdebug. Speaking of pure numbers, I ran a check on a test where it took `17 seconds` with Xdebug and it took just `1 second` with pcov. It was 17 fold faster but that should not be a yard stick to compare X-dbeug and Pcov for code coverage.
+Not only me, [Swashata Ghosh](https://dev.to/swashata/setup-php-pcov-for-5-times-faster-phpunit-code-coverage-3d9c) has also reported a 5 times faster code coverage with Pcov in place of Xdebug. Speaking of pure numbers, I ran a check on a test where it took `17 seconds` with Xdebug and it took just `1 second` with pcov. It was 17 fold faster but that should not be a yardstick to compare Xdebug and Pcov for code coverage.
 
-I didnot try PHPDbg as an option because it was not available in the `PHP Github action`. If you want to quickly switch between Xdebug and Pcov please read this [guide](https://localheinz.com/blog/2020/05/16/quickly-switching-between-pcov-and-xdebug/).
+I did not try PHPDbg as an option because it was not available in the `PHP Github action`. If you want to quickly switch between Xdebug and Pcov please read this [guide](https://localheinz.com/blog/2020/05/16/quickly-switching-between-pcov-and-xdebug/).
 
 ## Conclusion
 
-PHPUnit code coverage is usually coupled with Xdebug. It has a problem the code converge reports are slow with XDebug. Pcov is purpose built for PHPunit code coverage not debugging and it makes gathering code coverage a lot faster.
+PHPUnit code coverage is usually coupled with Xdebug. It has a problem: the code coverage reports are slow with Xdebug. Pcov is purpose built for PHPUnit code coverage not debugging and it makes gathering code coverage a lot faster.
 
 > If you want to speed up your code coverage and save time on your CI builds use Pcov in place of Xdebug. You will surely like the time saved after the process is done. Happy faster testing and coverage reports!

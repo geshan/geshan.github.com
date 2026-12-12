@@ -15,7 +15,7 @@ description: Story of AU Tech Jobs that helped 6+ people land full-time tech job
 keywords: life changing startup
 
 ---
-Most often than not, the success of any project (or start-up) is measured in terms of current and potential profits. We often overlook human growth which is even more fulfilling. In this post, I am going to discuss how a side project/mini startup -- [AU Tech Jobs](https://autechjobs.com) helped at least 6 people, all immigrants, land full-time tech jobs from casual non-tech roles and how it has changed their lives in more positive ways during this looming pandemic.
+More often than not, the success of any project (or start-up) is measured in terms of current and potential profits. We often overlook human growth which is even more fulfilling. In this post, I am going to discuss how a side project/mini startup, [AU Tech Jobs](https://autechjobs.com), helped at least 6 people, all immigrants, land full-time tech jobs from casual non-tech roles and how it has changed their lives in more positive ways during this looming pandemic.
 
 <!-- more -->
 
@@ -38,7 +38,7 @@ Most often than not, the success of any project (or start-up) is measured in ter
 
 ## How AU Tech Jobs started
 
-Towards the end of [2019](https://twitter.com/geshan/status/1209020866035638272?lang=en), I become a [Google Developer Expert](https://developers.google.com/community/experts/directory/profile/profile-geshan-manandhar) (GDE) for Google Cloud Platform (GCP) which landed me $500 credit for GCP. I had a [side project](https://twitter.com/intent/follow?original_referer=https%3A%2F%2Fgeshan.com.np%2F&ref_src=twsrc%5Etfw&region=follow_link&screen_name=nepal_news_en&tw_p=followbutton) running since 2019 and a fraction of the credit was used for that side project. I had this idea to make a job aggregator, with a simple problem to solve.
+Towards the end of [2019](https://twitter.com/geshan/status/1209020866035638272?lang=en), I became a [Google Developer Expert](https://developers.google.com/community/experts/directory/profile/profile-geshan-manandhar) (GDE) for Google Cloud Platform (GCP) which landed me $500 credit for GCP. I had a [side project](https://twitter.com/intent/follow?original_referer=https%3A%2F%2Fgeshan.com.np%2F&ref_src=twsrc%5Etfw&region=follow_link&screen_name=nepal_news_en&tw_p=followbutton) running since 2019 and a fraction of the credit was used for that side project. I had this idea to make a job aggregator, with a simple problem to solve.
 
 > The job searcher doesn’t need to go to 50+ websites to look for jobs of their interest, it is aggregated at one place.
 
@@ -50,11 +50,11 @@ I had jotted down a gist on 2-Jan-2020 with a basic outline of how I wanted to g
 
 > I wanted to do some microservices and I had a bunch of scrapers running in my head already.
 
-I put a couple of them in code and the scraper microservice to pull the jobs from 5 companies. By the end of Apr, I had the scraper pull in jobs on a schedule from 5 companies using ScarpingHub (now [Zyte](https://www.zyte.com/)) for free.
+I put a couple of them in code and the scraper microservice to pull the jobs from 5 companies. By the end of Apr, I had the scraper pull in jobs on a schedule from 5 companies using ScrapingHub (now [Zyte](https://www.zyte.com/)) for free.
 
 ## Getting more hands in the game
 
-Sooner than later, I realized that building this by myself wasn’t going to be enough. If I wanted to help job seekers, I would need more support. As a result, my search for contributors began. But I thought to myself, What was the point? Why would anyone contribute/write code for free to support an idea some random guy has? This helped me materialize the value this project would bring to the team that contributed to it. So I reached out to freelancers/ job seekers from my network.
+Sooner than later, I realized that building this by myself wasn’t going to be enough. If I wanted to help job seekers, I would need more support. As a result, my search for contributors began. But I thought to myself, What was the point? Why would anyone contribute/write code for free to support an idea some random guy has? This helped me materialize the value this project would bring to the team that contributed to it. So I reached out to freelancers/job seekers from my network.
 
 > The value proposition was an opportunity to be a part of a tech startup, learn from one another and pave their way to a more lucrative full-time tech job. Another advantage was the network of people working on AU Tech Jobs.
 
@@ -70,7 +70,7 @@ This project fulfilled many purposes at once. For job seekers, it acted as an op
 
 ## Joiners and leavers
 
-Like any other idea, start-up, or side project, We also had some joiners and leavers. The leavers were the ones who would bag a full-time tech job during the pandemic. On top of it, they were already battling a visa situation, which made this success even more worthwhile.
+Like any other idea, start-up, or side project, we also had some joiners and leavers. The leavers were the ones who would bag a full-time tech job during the pandemic. On top of it, they were already battling a visa situation, which made this success even more worthwhile.
 
 > As it is pretty clear, here in Australia if you don’t have a permanent residency (PR) or Australian citizenship your chance of landing a job is automatically at least halved.
 
@@ -88,21 +88,21 @@ In just 3-4 months he really stood out and gave his level best to not only get t
 
 It was a happy and sad moment for the team when he moved on. Happy because this was a life-changing moment for him where he said goodbye to odd hours at his old job, needing to be onsite during a pandemic.
 
-We were sad because his new full-time job meant that he would have to leave our project too. Plus, h and BA were the dynamic duos taking the front end of AU Tech Jobs forward. Looking back I think we were happier than sad :).
+We were sad because his new full-time job meant that he would have to leave our project too. Plus, he and BA were the dynamic duo taking the front end of AU Tech Jobs forward. Looking back I think we were happier than sad :).
 
 ## Other success stories followed
 
-The goal for AU Tech Jobs was always clear, we were not sure if we could monetize it. However, we knew it was a valued learning opportunity. . One that the team members could use as a springboard to get that prized full-time tech job.
+The goal for AU Tech Jobs was always clear, we were not sure if we could monetize it. However, we knew it was a valued learning opportunity. One that the team members could use as a springboard to get that prized full-time tech job.
 
-That is what AK did and he did it pretty damn well. He had recently finished his bachelor’s here in Sydney and was working as casual staff at woolies. He is a full-stack workhorse, take my word for that. I see my younger self in him. He is skilled, talented, and driven.
+That is what AK did and he did it pretty damn well. He had recently finished his bachelor’s here in Sydney and was working as casual staff at Woolies. He is a full-stack workhorse, take my word for that. I see my younger self in him. He is skilled, talented, and driven.
 
 > Had AU Tech Jobs been well funded, he would be one of the first people we would hire full time.
 
-He sharpened up his CV and got an offer for a junior software engineer in December.e started working from mid-Jan this year.
+He sharpened up his CV and got an offer for a junior software engineer in December. He started working from mid-Jan this year.
 
 Another one is RG, he had been struggling to crack that coveted full-time tech job for a while. Working at a supermarket then and doing odd hours like 6 AM to 3 PM he really wanted to bring flexibility in his work hours.
 
-> With more than half a dozen job interviews under his belt and lots of meaningful contributions to AU Tech Job’s backend and frontend, I knew it was just a matter of time for him to break that glass ceiling.
+> With more than half a dozen job interviews under his belt and lots of meaningful contributions to AU Tech Jobs’ backend and frontend, I knew it was just a matter of time for him to break that glass ceiling.
 
 Not to my surprise, he got an offer in Jan-2021 and started working as a Jr. Frontend Software Engineer from mid-Feb this year.
 
@@ -116,13 +116,13 @@ They also get to work in something they truly like, not something they do just t
 
 ## Not all rosy stories
 
-Of course, not all people who contribute to AU Tech Jobs landed better full-time tech jobs. A couple of them did land 3-4 interviews but it did not convert to a job offer. However, each journey is individual and depends on individual capacity to learn and grow. Some of them did not pay much heed to the suggestions provided :). Still, I wish success and good luck to all of them.
+Of course, not all people who contributed to AU Tech Jobs landed better full-time tech jobs. A couple of them did land 3-4 interviews but it did not convert to a job offer. However, each journey is individual and depends on individual capacity to learn and grow. Some of them did not pay much heed to the suggestions provided :). Still, I wish success and good luck to all of them.
 
 The project has surely slowed down in the past months as most contributors have full-time tech jobs now. We have burnt some money at \~$1 a day, thanks to Google Cloud Platform's clear pricing and that money has also come from my Google Developer Expert credit. We have gained around a user a day for the past 340 ish days, not a great number but relatively good for the 0 marketing dollars spent.
 
 ## Timeline
 
-Below is a quick timeline of the people I have mentored to land full-time tech jobs in the past 3 years. These are mostly Nepalese tech students who pursued their bachelor’s or master's degree here in Australia. So as an estimate, they have spent around25% (6 out of 24 years) of their life in computer-related studies. They have the skills to get lucrative tech jobs but just needed an extra push adjusting to a new tech community. Some of them also had some years of full-time work experience back in Nepal, which would make them an asset for any tech company.
+Below is a quick timeline of the people I have mentored to land full-time tech jobs in the past 3 years. These are mostly Nepalese tech students who pursued their bachelor’s or master's degree here in Australia. So as an estimate, they have spent around 25% (6 out of 24 years) of their life in computer-related studies. They have the skills to get lucrative tech jobs but just needed an extra push adjusting to a new tech community. Some of them also had some years of full-time work experience back in Nepal, which would make them an asset for any tech company.
 
 I am looking forward to contributing through mentorships or tech job searches to whoever may need it. You can get in touch with me via email, find it in this blog somewhere :).
 
@@ -130,7 +130,7 @@ I am looking forward to contributing through mentorships or tech job searches to
 
 You can view the interactive [timeline](https://time.graphics/line/480450) too.
 
-When I am able to assist someone to land a full-time tech job, it gives me a greater sense of fulfillment than if I would have helped them with monetary resources. When I am able to assist someone to land a full-time tech job, it gives me a greater sense of fulfillment than if I would have helped them with monetary resources. I have referred them to lots of positions. I have filled out reference forms or taken calls for being a reference.
+When I am able to assist someone to land a full-time tech job, it gives me a greater sense of fulfillment than if I would have helped them with monetary resources. I have referred them to lots of positions. I have filled out reference forms or taken calls for being a reference.
 
 > If software engineers like us do this small step of helping someone junior with CV help, referral, being a reference, or mentoring a person to find a job it translates to a life-changing experience for them.
 

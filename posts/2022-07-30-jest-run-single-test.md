@@ -9,7 +9,7 @@ tags:
 - Software Engineering
 cover: "/images/jest-run-single-test/01jest-run-single-test.jpg"
 pagetitle: "Two useful ways to easily run a single test using Jest"
-description: Easily run a single test using Jest with .only or -t CLI paramter. They are also useful to run specific tests.
+description: Easily run a single test using Jest with .only or -t CLI parameter. They are also useful to run specific tests.
 keywords: jest run single test, jest run a single test, how to run single test in jest, how to run single test using jest
 
 ---
@@ -24,7 +24,7 @@ Jest has been the tool of choice for writing tests in JavaScript for years now. 
 
 * [Example tests](#example-tests)
 * [Using only on the test](#using-only-on-the-test)
-* [Using  -t when running tests](#using--t-when-running-tests)
+* [Using -t when running tests](#using--t-when-running-tests)
 * [Code Coverage for a single file and specific tests](#code-coverage-for-a-single-file-and-specific-tests)
 * [Conclusion](#conclusion)
 
@@ -32,7 +32,7 @@ Jest has been the tool of choice for writing tests in JavaScript for years now. 
 
 For this tutorial, the example will have tests for two modules `books.js` and `helper.js` in two respective test files. The script calls the Open library API’s Subjects endpoint and logs the titles of the books for a given subject. You can view the code in this [GitHub repository](https://github.com/geshan/jest-tohavebeencalledwith). The same example was also used for the [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/) blog post.
 
-This repo has 2 test files. First one is for the `books.js` module. And the second one is,  Jest tests for the `helper.js` that plucks the books’ titles from the given data found at `test/helper.spec.js`. The contents of this file is as follows:
+This repo has 2 test files. The first one is for the `books.js` module. And the second one is Jest tests for `helper.js` that plucks the books’ titles from the given data, found at `test/helper.spec.js`. The contents of this file are as follows:
 
  ```js
 const helper = require('../src/helper');
@@ -65,11 +65,11 @@ describe('Helper', () => {
 });
 ```
 
-The first task is to run a single test within a file, you will learn how to do it in the next part.
+The first task is to run a single test within a file. You will learn how to do it in the next part.
 
 ## Using only on the test
 
-If you are in the IDE and want to run only a single test be it a `describe` or `it`, it can be done by adding a `.only` after the `describe` or the `it`. The caveat here is that only will only apply in the context of that file. For instance, in the above example of  `test/helper.spec.js` a `.only` can be added to the last test titled `should return an empty array if no data is found` as:
+If you are in the IDE and want to run only a single test be it a `describe` or `it`, it can be done by adding a `.only` after the `describe` or the `it`. The caveat here is that .only will only apply in the context of that file. For instance, in the above example of `test/helper.spec.js` a `.only` can be added to the last test titled `should return an empty array if no data is found` as:
 
 ```js
 it.only('should return empty array if no data is found', () => {
@@ -104,7 +104,7 @@ Ran all test suites.
 
 The `--verbose` CLI parameter is used to show a verbose output with the test names. The `--` parameter after `npm test` passes the CLI params to the original jest command defined in the package.json `test` script.
 
-The other test in the same file `helper.spec.js`  titled `should return book titles for given data` has been skipped and the test that has the `.only` added has only run. Still, the two other tests from the `books.spec.js` have run. Hence it proves that adding the `.only` works on in the file’s scope not the context of the full test suite.
+The other test in the same file `helper.spec.js` titled `should return book titles for given data` has been skipped and the test that has the `.only` added has only run. Still, the two other tests from the `books.spec.js` have run. Hence it proves that adding the `.only` works only in the file’s scope, not the context of the full test suite.
 
 To make it run a single test with Jest having more specific control, the tests can be run for only that file with
 
@@ -112,7 +112,7 @@ To make it run a single test with Jest having more specific control, the tests c
 npm test -- test/helper.spec.js --verbose
 ```
 
-The above command is equivalent to `npm test -- --testPathPattern test/helper.spec.js --verbose` where the [testPathPattern](https://jestjs.io/docs/cli#--testpathpatternregex) parameter available in Jest CLI is used. It does a regexp pattern match of paths before running tests, so other tests are ignored and only the tests for `test/helper.spec.js` is executed which yields:
+The above command is equivalent to `npm test -- --testPathPattern test/helper.spec.js --verbose` where the [testPathPattern](https://jestjs.io/docs/cli#--testpathpatternregex) parameter available in Jest CLI is used. It does a regexp pattern match of paths before running tests, so other tests are ignored and only the tests for `test/helper.spec.js` are executed which yields:
 
 ```bash
 npm test -- test/helper.spec.js --verbose
@@ -134,7 +134,7 @@ Time:        0.153 s, estimated 1 s
 
 With the combination of [it.only](https://jestjs.io/docs/api#testonlyname-fn-timeout) and `--testPathPattern` you learned how to run a single test in Jest. Consequently an easier way will be unraveled to get the same output without changing the test file.
 
-## Using  -t when running tests
+## Using -t when running tests
 
 Another easier way to run a specific or single test with Jest without changing the code is by using the [testNamePattern](https://jestjs.io/docs/cli#--testnamepatternregex) CLI parameter. It has an alias of `-t` to run only tests with a name that matches the given regex pattern. 
 
@@ -219,7 +219,7 @@ Time:        0.237 s, estimated 1 s
 Ran all test suites.
 ```
 
-Generally, as you are writing a test for a specific module, class, or even a function the need is to know how much code coverage is this particular test adding. That is why the command below gives you a better understanding of the code coverage improvement achieved by the specific test you are writing:
+Generally, as you are writing a test for a specific module, class, or even a function the need is to know how much code coverage this particular test is adding. That is why the command below gives you a better understanding of the code coverage improvement achieved by the specific test you are writing:
 
 ```bash
 npm test --  --coverage --collectCoverageFrom src/helper.js ----testPathPattern helper.spec.js -t 'should return empty array if no data is found' --verbose
@@ -251,11 +251,11 @@ Snapshots:   0 total
 Time:        0.195 s, estimated 1 s
 Ran all test suites matching /helper.spec.js/i with tests matching "should return empty array if no data is found".
 ```
-So, the single test ran with the name `should return an empty array if no data is found` within `helper.spec.js` to get coverage from `src/helper.js` covers all lines of the helper.js module except line 6. Line no. 6 is covered by another test in the same file.
+So, the single test run with the name `should return an empty array if no data is found` within `helper.spec.js` to get coverage from `src/helper.js` covers all lines of the helper.js module except line 6. Line no. 6 is covered by another test in the same file.
 
 Here, you learned about the [--collectCoverageFrom](https://jestjs.io/docs/cli#--collectcoveragefromglob) CLI parameter of Jest which tells Jest to match the files from where coverage information should be collected relative to the root directory.
 
-If you think the commands are long, you can create a helper script on package.json like:
+If you think the commands are long, you can create a helper script in package.json like:
 
 ```js
 "test:pat": "npm test -- --runInBand --verbose --t"
@@ -269,10 +269,10 @@ npm run test:pat 'should return empty array if no data is found'
 
 It will run the tests that match the given pattern without the need to type all that long command. Similarly, you can slap in a `--watch` after the above command to make it run on each file save, which is very helpful while writing tests.
 
-If you want to add variety to your tests and verify the function have been called with the right parameters, read this tutorial about [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/). It will be very helpful to have more confidence in your Jest tests. 
+If you want to add variety to your tests and verify the function has been called with the right parameters, read this tutorial about [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/). It will be very helpful to have more confidence in your Jest tests. 
 
 ## Conclusion
 
-In this tutorial, you learned how to run single or specific tests with Jest by using either `.only` or `-t` CLI parameter. Both those options can be used too. After that, the `--testPathPattern` Jest CLI parameter was discussed to target tests written on a specific file. 
+In this tutorial, you learned how to run single or specific tests with Jest by using either the `.only` or `-t` CLI parameter. Both those options can be used too. After that, the `--testPathPattern` Jest CLI parameter was discussed to target tests written on a specific file. 
 
-Subsequently, the  `--coverage` and  `--collectCoverageFrom` Jest CLI parameters were used to not only run a single test with just but also report code coverage from a single file while running specific tests.
+Subsequently, the `--coverage` and `--collectCoverageFrom` Jest CLI parameters were used to not only run a single test with Jest, but also report code coverage from a single file while running specific tests.

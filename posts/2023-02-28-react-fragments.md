@@ -8,10 +8,10 @@ tags:
 - Web Development
 cover: "/images/react-fragments/01react-fragments-full.jpg"
 pagetitle: How to use React fragments, a step-by-step guide for beginners
-description: In this tutorial you will learn how to use React fragments editing a simple but useful app that fetches latest HackerNews stories. Read it!
+description: In this tutorial you will learn how to use React fragments by editing a simple but useful app that fetches the latest HackerNews stories. Read it!
 keywords: react fragment, react fragments, fragment react, react component return multiple HTML elements
 ---
-React is one of the most popular JavaScript libraries. React fragments solves the problem of returning multiple elements without the need of wrapping them in an extra Node (usually a div). 
+React is one of the most popular JavaScript libraries. React fragments solve the problem of returning multiple elements without the need of wrapping them in an extra Node (usually a div). 
 
 The fragments feature was introduced in v [16.2](https://github.com/facebook/react/blob/main/CHANGELOG.md#react-17) of [React](https://reactjs.org/blog/2017/11/28/react-v16.2.0-fragment-support.html). In this tutorial, you will learn how to use React fragments to add multiple elements to a React component, let’s get started!
 
@@ -36,7 +36,7 @@ On the other hand, fragments let you group a list of children without adding ext
 
 ## Example App - HackerNews
 
-For this guide, you will use an existing simple React application. It uses the unofficial HackerNews API provided by [Algolia](https://hn.algolia.com/api) to get the Hackernews front-page stories. The app is built on React 18.2 and below is the screenshot of the app in action:
+For this guide, you will use an existing simple React application. It uses the unofficial HackerNews API provided by [Algolia](https://hn.algolia.com/api) to get the HackerNews front-page stories. The app is built on React 18.2 and below is the screenshot of the app in action:
 
 <img class="center" loading="lazy" src="/images/react-fragments/02hackernews-stories.jpg" title="A simple react App to show the latest front-page stories from HackerNews" alt="A simple react App to show the latest front-page stories from HackerNews">
 
@@ -91,7 +91,7 @@ const HackerNewsStories = () => {
 export default HackerNewsStories;
 ```
 
-Let’s say due to the design need or to have lesser depth in the DOM tree you want to remove the div with the class `wrapper`. Do you think you can just remove that parent div?
+Let’s say due to the design need or to have less depth in the DOM tree you want to remove the div with the class `wrapper`. Do you think you can just remove that parent div?
 
 ### The problem when not using React fragments
 
@@ -121,7 +121,7 @@ Basically, it means you cannot return more than one HTML element from a React Co
 
 ## React fragments solve this problem
 
-To solve this problem of returning more than one HTML element from a React component without wrapping it with another HTML tag/element like a div, you can use React fragments. The same return after using React fragment to return multiple HTML elements will look like the below:
+To solve this problem of returning more than one HTML element from a React component without wrapping it with another HTML tag/element like a div, you can use React fragments. The same return after using a React fragment to return multiple HTML elements will look like the below:
 
 ```js
 return (
@@ -152,16 +152,16 @@ The above React component now returns 2 or 3 HTML elements, one H2, one of the t
 
 As seen above you can use the full React fragment syntax or the short syntax with just `<>` and `</>`. You will need to use the full syntax if you want to make use of [Keyed fragments](https://reactjs.org/docs/fragments.html#keyed-fragments), where every fragment has a unique key.
 
-To better understand the HTML structure, below is the comparison between before using React fragments with a `div` wrapper and after using React fragments is shown below:
+To better understand the HTML structure, below is the comparison between before using React fragments with a `div` wrapper and after using React fragments:
 
 <img class="center" loading="lazy" src="/images/react-fragments/04react-fragments-html.jpg" title="Making the HTML simpler by using React fragments" alt="Making the HTML simpler by using React fragments">
 
-It has multiple advantages, for instance, the depth of the HTML node tree will be lesser. In addition to that if you are creating a subcomponent structure like an HTML table you can get the exact HTML you are after. Also if you have a style sheet targeting elements by their depth, they will work without any change as the HTML will not have any extra layer of div or other HTML elements.
+It has multiple advantages, for instance, the depth of the HTML node tree will be less. In addition to that if you are creating a subcomponent structure like an HTML table you can get the exact HTML you are after. Also if you have a style sheet targeting elements by their depth, it will work without any change as the HTML will not have any extra layer of div or other HTML elements.
 
-The code change demonstrated in this blog post is available as a [pull request](https://github.com/geshan/hackernews-react/pull/7) for your reference. You can also see the app running with react fragments on [Netlify](https://deploy-preview-7--hackernews-react-fragment.netlify.app/). Start using React fragments now.
+The code change demonstrated in this blog post is available as a [pull request](https://github.com/geshan/hackernews-react/pull/7) for your reference. You can also see the app running with React fragments on [Netlify](https://deploy-preview-7--hackernews-react-fragment.netlify.app/). Start using React fragments now.
 
 ## Conclusion
 
-In this guide, you learned what React fragments are. Then you were introduced to a problem of trying to return multiple HTML elements from a regular React Component which got stuck due to an error. Then you employed React fragments to get over the problem and with an easy-to-use Syntax you were able to return multiple elements for a React Component. 
+In this guide, you learned what React fragments are. Then you were introduced to a problem of trying to return multiple HTML elements from a regular React Component which got stuck due to an error. Then you employed React fragments to get over the problem and with an easy-to-use syntax you were able to return multiple elements for a React Component. 
 
 I hope you learned something new after reading this, keep learning!

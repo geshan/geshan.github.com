@@ -32,7 +32,7 @@ PHPUnit has been blowing away its competition for more than [5 years](https://tr
   * [assertJsonStringEqualsJsonString](#assertjsonstringequalsjsonstring)
   * [assertMatchesRegularExpression or assertRegExp](#assertmatchesregularexpression-or-assertregexp)
   * [assertStringContainsString](#assertstringcontainsstring)
-  * [assetEqualsWithDelta](#assetequalswithdelta)
+  * [assertEqualsWithDelta](#assertequalswithdelta)
   * [assertArrayHasKey](#assertarrayhaskey)
 * [Conclusion](#conclusion)
 
@@ -40,9 +40,9 @@ PHPUnit has been blowing away its competition for more than [5 years](https://tr
 
 Currently, PHPUnit is at version [9.5](https://github.com/sebastianbergmann/phpunit/releases/tag/9.5.0). As per the latest [docs](https://phpunit.readthedocs.io/en/9.5/assertions.html) there are 60 assert methods you can use in your PHPUnit tests.
 
-> These PHPUnit assertions range from checking if [array has a key](https://phpunit.readthedocs.io/en/9.5/assertions.html#assertarrayhaskey) to the ever-popular [assert equals](https://phpunit.readthedocs.io/en/9.5/assertions.html#assertequals) to the not so widely used [XML string comparing](https://phpunit.readthedocs.io/en/9.5/assertions.html#assertxmlstringequalsxmlstring) PHPUnit assertion.
+> These PHPUnit assertions range from checking if an [array has a key](https://phpunit.readthedocs.io/en/9.5/assertions.html#assertarrayhaskey) to the ever-popular [assert equals](https://phpunit.readthedocs.io/en/9.5/assertions.html#assertequals) to the not so widely used [XML string comparing](https://phpunit.readthedocs.io/en/9.5/assertions.html#assertxmlstringequalsxmlstring) PHPUnit assertion.
 
-## Analyzing  PHPUnit Assertions usage in a small, medium, and large project
+## Analyzing PHPUnit Assertions usage in a small, medium, and large project
 
 To know which PHPUnit assertions are used most in the projects I have worked with in the past years I ran the following command:
 
@@ -70,27 +70,27 @@ After that, `assertSame` is used 51 times in this relatively small project. This
 
 The medium project built with Symfony which is a REST API has 221 tests and 472 PHPUnit assertions. The above command when run on its tests directory looks like below:
 
-<img class="center" loading="lazy" src="/images/phpunit-assertions/03phpunit-assertions-count-medium.jpg" title="PHPUnit assertions count on a small project" alt="PHPUnit assertions count on a medium project">
+<img class="center" loading="lazy" src="/images/phpunit-assertions/03phpunit-assertions-count-medium.jpg" title="PHPUnit assertions count on a medium project" alt="PHPUnit assertions count on a medium project">
 
-> We can clearly see that `assertSame` and `assertEquals` is used the most in this small project with 37 times each.
+> We can clearly see that `assertSame` and `assertEquals` are used the most in this medium project with 37 times each.
 
-The numbers of asserts don’t add up to 221 because there are a lot of [PHPunit data providers](/blog/2014/02/using-phpunit-data-provider-for-less/) used in these tests.
+The numbers of asserts don’t add up to 221 because there are a lot of [PHPUnit data providers](/blog/2014/02/using-phpunit-data-provider-for-less/) used in these tests.
 
 Still, `assertSame` and `assertEquals` make up almost 16% of the assertions used in this project. Recently we switched the code coverage driver to be [PCov](/blog/2020/11/phpunit-code-coverage-pcov/) instead of Xdebug. It made the test coverage much faster. If you are interested, I had also blogged about [unit testing in Laravel](/blog/2015/07/getting-started-with-unit-testing-in-laravel/) in the past.
 
 ### Big project for counting PHPUnit Assertions
 
-Next up is the big-sized project, it has both APIs and user interface. It has unit tests as well as some integration tests. This project has a whopping 5824 tests and 13975 PHPUnit assertions. When we run the above PHPUnit assertions counter command on this project’s tests folder it yields:
+Next up is the big-sized project. It has both APIs and a user interface. It has unit tests as well as some integration tests. This project has a whopping 5824 tests and 13975 PHPUnit assertions. When we run the above PHPUnit assertions counter command on this project’s tests folder it yields:
 
 <img class="center" loading="lazy" src="/images/phpunit-assertions/04phpunit-assertions-count-large.jpg" title="PHPUnit assertions count on a large project" alt="PHPUnit assertions count on a large project">
 
 > Even here, `assertEquals` is still the most used PHPUnit assertion with 3145 occurrences.
 
-That accounts for  22.5% of all asserts in the test suite. Next in line is `assertTrue` which is used 942 times, making it get 6.74% of the pie. Let’s have a look at some more PHPUnit assertions that are very helpful but not that obvious.
+That accounts for 22.5% of all asserts in the test suite. Next in line is `assertTrue` which is used 942 times, making it get 6.74% of the pie. Let’s have a look at some more PHPUnit assertions that are very helpful but not that obvious.
 
 ## Anatomy of PHPUnit assertions
 
-Assertions in PHPUnit follow a pattern, for instance, `assertEquals` takes 3 arguments. The first one is `expected`, the second one is `actual`, and the third one which is optional but important is `message`. 
+Assertions in PHPUnit follow a pattern. For instance, `assertEquals` takes 3 arguments. The first one is `expected`, the second one is `actual`, and the third one which is optional but important is `message`. 
 
 > The message is printed when the test fails.
 
@@ -115,7 +115,7 @@ Failed asserting that two strings are equal.
 +'0'
 ```
 
-Notice the `check if 1 is 1`, these types of messages will be helpful when you debug which tests did not pass and how to fix them.
+Notice the `check if 1 is 1`. These types of messages will be helpful when you debug which tests did not pass and how to fix them.
 
 ## Some PHPUnit assertions you must start using today
 
@@ -137,7 +137,7 @@ The next one is about Regex matching.
 
 ### assertMatchesRegularExpression or assertRegExp
 
-As the name sounds the assert will match for the regular expression. I have found it helpful to test error messages that begin with something or have a defined pattern. It was called `assertRegExp` in PHPUnit [8.5](https://phpunit.readthedocs.io/en/8.5/assertions.html#assertregexp). Below is an example which checks for string `Exception 40\d` so 40 and any digit, the test below will as the test string is `Exception 501`:
+As the name sounds the assert will match for the regular expression. I have found it helpful to test error messages that begin with something or have a defined pattern. It was called `assertRegExp` in PHPUnit [8.5](https://phpunit.readthedocs.io/en/8.5/assertions.html#assertregexp). Below is an example which checks for string `Exception 40\d` so 40 and any digit. The test below will fail as the test string is `Exception 501`:
 
 ``` php
 $this->assertRegExp(
@@ -161,9 +161,9 @@ $this->assertStringContainsString(
 );
 ```
 
-Consequently, we have the ever-popular assert Equals PHPUnit assertion with a twist.
+Consequently, we have the ever-popular assertEquals PHPUnit assertion with a twist.
 
-### assetEqualsWithDelta
+### assertEqualsWithDelta
 
 Another useful PHPUnit assertion is `assertEqualsWithDelta`. When you have a test where some variance is expected this assertion is super useful. Below is an example:
 
@@ -175,7 +175,7 @@ Subsequently, we have a PHPUnit assertion that is related to PHP arrays.
 
 ### assertArrayHasKey
 
-The `assertArrayHasKey` assertion in PHPUnit is also very helpful. If you are using arrays are return types then you can use this assertion to check if the returned array has a certain key before checking the value. Below is an example of this practical PHPUnit assertion:
+The `assertArrayHasKey` assertion in PHPUnit is also very helpful. If you are using arrays as return types then you can use this assertion to check if the returned array has a certain key before checking the value. Below is an example of this practical PHPUnit assertion:
 
 ``` php
 public function testAssertArrayHasKey()

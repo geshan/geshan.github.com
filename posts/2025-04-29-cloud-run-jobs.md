@@ -30,9 +30,9 @@ With Cloud Run, just bring your code! Google handles the complex server stuff an
 
 Unlike Google Cloud Run services, which are executed when a web server receives a web request (such as a GET or POST), [Cloud Run Jobs](https://cloud.google.com/run/docs/create-jobs) are specifically designed for tasks that need to run, perform some work, and then terminate once that work is complete. They don't listen for incoming requests like services do.
 
-Cloud Run Jobs are task-oriented, executing a specific piece of work, such as scraping a website, converting a PDF invoice to database records, taking a screenshot,  fine-tuning an LLM, or resizing images. They do not require a web server and can be triggered one-off, at a specific time (such as 2:00 AM each morning) or as a [part](https://cloud.google.com/workflows/docs/tutorials/execute-cloud-run-jobs) of a [GCP Workflow](https://cloud.google.com/workflows?hl=en). These jobs run to completion and can run up to 10,000 tasks in parallel. Tasks have an index number and a count of runs; tasks can also be configured to retry.
+Cloud Run Jobs are task-oriented, executing a specific piece of work, such as scraping a website, converting a PDF invoice to database records, taking a screenshot, fine-tuning an LLM, or resizing images. They do not require a web server and can be triggered one-off, at a specific time (such as 2:00 AM each morning) or as a [part](https://cloud.google.com/workflows/docs/tutorials/execute-cloud-run-jobs) of a [GCP Workflow](https://cloud.google.com/workflows?hl=en). These jobs run to completion and can run up to 10,000 tasks in parallel. Tasks have an index number and a count of runs; tasks can also be configured to retry.
 
-In essence, if you have a containerized task that needs to run periodically, on demand, or part of a workflow and complete its work without serving requests, and then shut down, Cloud Run Jobs are a suitable serverless option on Google Cloud. 
+In essence, if you have a containerized task that needs to run periodically, on demand, or as part of a workflow and complete its work without serving requests, and then shut down, Cloud Run Jobs are a suitable serverless option on Google Cloud. 
 
 ## How Cloud Run Jobs handles parallel tasks
 
@@ -123,9 +123,9 @@ The main things you need to understand here are:
 * The script executes with the `main` call on line 115, which has a catch attached to it. It would have been easier with a [JavaScript try catch](/blog/2024/06/javascript-try-catch/) block, but this is the official example. So, let’s just roll with it.
 * Before the `main` function on line 68, four environment variables are taken out of the `process.env` with object destructuring. Those are `CLOUD_RUN_TASK_INDEX` and `CLOUD_RUN_TASK_ATTEMPT`, which are used to determine the task's position within the job and the retry attempt (if the job has failed). 
 * The other two are `SLEEP_MS` and `FAIL_RATE`, which are used to sleep for a given number of milliseconds and specify the failure rate as a percentage, respectively. For example, `0.1` represents 10% and `1.0` represents 100%, which will never work.
-* The main task (in the job, which is the `main` function), which logs the task number and the attempts first.
-* Then it waits for the specified milliseconds and then randomizing the failure according to the failure rate.
-* Lastly, it logs the index of the computed tasks.
+* The main task (in the job, which is the `main` function) logs the task number and the attempts first.
+* Then it waits for the specified milliseconds and then randomizes the failure according to the failure rate.
+* Lastly, it logs the index of the completed task.
 * Below that, there is a `sleep` function to just block the process and wait for the specified number of milliseconds.
 
 Next, you will see how to add it as a Cloud Run job using the Google Cloud Shell.
@@ -144,7 +144,7 @@ Ensure that you copy the `Project ID`, as you will need it later, and then click
 
 Ensure that the recently created project is selected; alternatively, you can click `Select Project` from the notification message.
 
-After that, click on the `Cloud Shell` icon beside the bell icon on the top right (or press g and s, on your keyboard). The Cloud Shell will appear at the bottom of the screen and ask for permission. Click `Authorize`:
+After that, click on the `Cloud Shell` icon beside the bell icon on the top right (or press g and s on your keyboard). The Cloud Shell will appear at the bottom of the screen and ask for permission. Click `Authorize`:
 
 <img class="center" src="/images/cloud-run-jobs/04authorize-cloud-shell.jpg" loading="lazy" title="Open Cloud shell and authorize it in GCP Console" alt="Open Cloud shell and authorize it in GCP Console">
 
@@ -157,7 +157,7 @@ The command will create a directory called projects, go into that folder and clo
 
 <img class="center" src="/images/cloud-run-jobs/05clone-project.jpg" loading="lazy" title="Create projects directory and clone project into it, then go into cloud-run-jobs directory" alt="Create projects directory and clone project into it, then go into cloud-run-jobs directory">
 
-After that, set the project ID variable to the variable you copied while creating the project (or copy it from your Google Cloud CLI), it should look like `cloud-run-jobs-<some-numbers-here>`, which in my case was `cloud-run-jobs-458310`. The command is below:
+After that, set the project ID variable to the variable you copied while creating the project (or copy it from your Google Cloud CLI). It should look like `cloud-run-jobs-<some-numbers-here>`, which in my case was `cloud-run-jobs-458310`. The command is below:
 
 
 ```bash
@@ -182,7 +182,7 @@ For the region you are using `us-central1`, and the project ID is the same as yo
 
 <img class="center" src="/images/cloud-run-jobs/06deploy-cloud-run-jobs.jpg" loading="lazy" title="Deploy cloud run jobs with PROJECT ID as a variable using gcloud command" alt="Deploy cloud run jobs with PROJECT ID as a variable using gcloud command">
 
-It will ask you to enable APIs, hit `Y` to enable all related APIs, as seen below:
+It will ask you to enable APIs. Hit `Y` to enable all related APIs, as seen below:
 
 <img class="center" src="/images/cloud-run-jobs/07enable-apis.jpg" loading="lazy" title="Agree to enable APIs while deploying cloud run jobs using gcloud command" alt="Agree to enable APIs while deploying cloud run jobs using gcloud command">
 
@@ -190,7 +190,7 @@ If you encounter an error, it may be because the APIs require some time to becom
 
 <img class="center" src="/images/cloud-run-jobs/08deploy-success.jpg" loading="lazy" title="Deploying cloud run jobs using gcloud command - Build phase" alt="Deploying cloud run jobs using gcloud command - Build phase">
 
-It will take some minutes for the code to be copied to a bucket and then built with build packs on Google Cloud Build. If you want to follow the build process, you can open the visible URL on a new browser tab, it will look something like this:
+It will take some minutes for the code to be copied to a bucket and then built with build packs on Google Cloud Build. If you want to follow the build process, you can open the visible URL on a new browser tab. It will look something like this:
 
 <img class="center" src="/images/cloud-run-jobs/09gcb-logs.jpg" loading="lazy" title="Deploying cloud run jobs using gcloud command - Google Cloud Build logs" alt="Deploying cloud run jobs using gcloud command - Google Cloud Build logs">
 
@@ -212,7 +212,7 @@ But this job has never run. To run the job on demand, execute `gcloud run jobs e
 
 You will see the job run. If you click `Running` and wait for the task to execute, you will see that all five tasks in the job have run successfully:
 
-<img class="center" src="/images/cloud-run-jobs/14cloud-run-jobs-running.jpg" loading="lazy" title="Cloud Run Jobs running after being triggered from Cloud Shell" alt="Cloud Run Jobs pending running after being triggered from Cloud Shell">
+<img class="center" src="/images/cloud-run-jobs/14cloud-run-jobs-running.jpg" loading="lazy" title="Cloud Run Jobs running after being triggered from Cloud Shell" alt="Cloud Run Jobs running after being triggered from Cloud Shell">
 
 You can also view logs of each task if you want:
 
@@ -233,7 +233,7 @@ gcloud scheduler jobs create http quickstart-schedule \
   --oauth-service-account-email 944865726665-compute@developer.gserviceaccount.com
 ```
 
-You can find the project number on the project dashboard page, you will need to modify the command to your project ID and number. It looks like the below when run:
+You can find the project number on the project dashboard page. You will need to modify the command to your project ID and number. It looks like the below when run:
 
 <img class="center" src="/images/cloud-run-jobs/16cloud-scheduler-command.jpg" loading="lazy" title="Cloud scheduler command to create new schedule" alt="Cloud scheduler command to create new schedule">
 
@@ -241,7 +241,7 @@ If you go to your [Cloud Scheduler](https://console.cloud.google.com/cloudschedu
 
 <img class="center" src="/images/cloud-run-jobs/17cloud-scheduler-page.jpg" loading="lazy" title="Cloud scheduler page showing newly created schedule" alt="Cloud scheduler page showing newly created schedule">
 
-You can do a `Force Run` selecting the option from the `...` on the right side of the schedule. I tried it and it worked for me. I waited for a few minutes so that it would be triggered again on time.
+You can do a `Force Run` by selecting the option from the `...` on the right side of the schedule. I tried it and it worked for me. I waited for a few minutes so that it would be triggered again on time.
 
 <img class="center" src="/images/cloud-run-jobs/18cloud-run-job-on-schedule.jpg" loading="lazy" title="Cloud run job triggered successfully by the scheduler" alt="Cloud run job triggered successfully by the scheduler">
 
@@ -249,4 +249,4 @@ That's it; it is best to delete the schedule and the job if you're testing it ou
 
 ## Conclusion
 
-In this post, you learned about Google Cloud Run Jobs and their usage. You also learned how to create and run Cloud Run jobs on a schedule with Google Cloud Scheduler with a simple Node.js Example. I hope you can utilize Cloud Run Jobs to execute tasks efficiently. Keep learning!
+In this post, you learned about Google Cloud Run Jobs and their usage. You also learned how to create and run Cloud Run jobs on a schedule with Google Cloud Scheduler with a simple Node.js example. I hope you can utilize Cloud Run Jobs to execute tasks efficiently. Keep learning!

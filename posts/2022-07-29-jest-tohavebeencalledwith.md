@@ -33,13 +33,13 @@ Jest is the [most used](https://2021.stateofjs.com/en-US/libraries/testing/) Jav
 
 Before going into the code, below are some great to-have essentials:
 
-1. You should have prior experience with unit testing in JavaScript (on the browser or server with Node.js), the example will be in Node.js.
+1. You should have prior experience with unit testing in JavaScript (on the browser or server with Node.js). The example will be in Node.js.
 1. Any prior experience with Jest will be helpful.
 1. Knowledge of [CommonJS modules](https://nodejs.org/api/modules.html#modules-commonjs-modules) will be beneficial. It is a bit different than the [ES modules](https://blog.logrocket.com/commonjs-vs-es-modules-node-js/) standard.
-1. A general understanding of HTTP and response codes like 200, 500, etc is expected.
-1. Knowing how async and promises work in JavaScirpt will be helpful.
+1. A general understanding of HTTP and response codes like 200, 500, etc. is expected.
+1. Knowing how async and promises work in JavaScript will be helpful.
 
-As the requisites are stated, in the next section the example of pulling in book tiles by the subject to use Jest toHaveBeenCalledWith is introduced.
+As the requisites are stated, in the next section the example of pulling in book titles by the subject to use Jest toHaveBeenCalledWith is introduced.
 
 ## Get books by subject example
 
@@ -75,9 +75,9 @@ module.exports = {
 };
 ```
 
-First, Axios and a local helper file are imported. Axios is used to make calls to the `openlibrary.org` API. Next, you define the `getBooksBySubject` function which takes `subject` as the parameter. In that function, the Open library API’s [Subjects endpoint](https://openlibrary.org/dev/docs/api/subjects) is called with the passed in the subject. For simplicity, no validations are done on the subject parameter coming in. If there is any error it is logged and empty data is returned, else the data from the API call is sent back to the caller.
+First, Axios and a local helper file are imported. Axios is used to make calls to the `openlibrary.org` API. Next, you define the `getBooksBySubject` function which takes `subject` as the parameter. In that function, the Open library API’s [Subjects endpoint](https://openlibrary.org/dev/docs/api/subjects) is called with the passed-in subject. For simplicity, no validations are done on the subject parameter coming in. If there is any error it is logged and empty data is returned, else the data from the API call is sent back to the caller.
 
-The caller, in this case, is the `getTitlesBySubject` function which also takes in the `subject` parameter. It calls the `getBooksBySubject` method and passed the result into the `pluckTitles` method on the helper that was required at the top of the file.
+The caller, in this case, is the `getTitlesBySubject` function which also takes in the `subject` parameter. It calls the `getBooksBySubject` method and passes the result into the `pluckTitles` method on the helper that was required at the top of the file.
 
 Only the `getTitlesBySubject` function is exposed out from this module with `module.exports`. This is similar to making the `getTitlesBySubject` function public whereas the `getBooksBySubject` method can be regarded as a private method.
 
@@ -97,7 +97,7 @@ module.exports = {
 }
 ```
 
-The helper is simple, it has only one function `pluckTitles`. It could have been put in the `books.js` module but it has been moved to a helper file to make it easy to use Jest hasBeenCalledWith. The `pluckTitles` function checks if the data is available, if the data is not available it returns an empty array. In case the data is available, it loops through each “work” which is a representation of a book, and returns all the titles as an array with an [array map](/blog/2021/03/javascript-array-functions/#map).
+The helper is simple; it has only one function, `pluckTitles`. It could have been put in the `books.js` module, but it has been moved to a helper file to make it easy to use Jest toHaveBeenCalledWith. The `pluckTitles` function checks if the data is available; if the data is not available, it returns an empty array. In case the data is available, it loops through each “work” which is a representation of a book, and returns all the titles as an array with an [array map](/blog/2021/03/javascript-array-functions/#map).
 
 The entry point to this script is at the root in a file named `index.js`, which looks like the below:
 
@@ -114,15 +114,15 @@ The entry point `index.js` uses an [IIFE](https://developer.mozilla.org/en-US/do
 
 <img class="center" loading="lazy" src="/images/jest-tohavebeencalledwith/02book-titles.jpg" title="Script to fetch book titles from open library API" alt="Script to fetch book titles from open library API">
 
-As seen above, the script ran and it pulled the book's titles from the open library API for JavaScript. In the next section, you will learn how to write tests for the above script using Jest with a focus on toHaveBeenCalledWith.
+As seen above, the script ran and it pulled the books' titles from the open library API for JavaScript. In the next section, you will learn how to write tests for the above script using Jest with a focus on toHaveBeenCalledWith.
 
 ## Jest tests for the script
 
-Now, you will unit write tests to verify that the app works as expected. In the tests, the HTTP calls to the open library API will be intercepted and a canned response will be used with Jest SpyOn.
+Now, you will write unit tests to verify that the app works as expected. In the tests, the HTTP calls to the open library API will be intercepted and a canned response will be used with Jest SpyOn.
 
-You will learn to add two tests, the first one for the happy path where the API responds without any error. The response can be empty too, for instance, if you search for a subject like `nonexistent` the API will respond correctly but the date (works array) will be empty as there will be no books for that subject.
+You will learn to add two tests, the first one for the happy path where the API responds without any error. The response can be empty too, for instance, if you search for a subject like `nonexistent` the API will respond correctly but the data (works array) will be empty as there will be no books for that subject.
 
-The second test will be for the case where the API responds with an error.  For instance, their Cover API doc mentions “only 100 requests/IP are allowed for every 5 minutes.”, if the caller exceeds the limits API will respond with a `403 forbidden` status. So there will be a test to handle those kinds of scenarios.
+The second test will be for the case where the API responds with an error. For instance, their Cover API doc mentions “only 100 requests/IP are allowed for every 5 minutes.” If the caller exceeds the limits, the API will respond with a `403 forbidden` status. So there will be a test to handle those kinds of scenarios.
 
 The first test for the happy path is below:
 
@@ -197,28 +197,28 @@ It is a relatively big test, still, some extra `expects` have been added to show
 
 Next, two `describes` list the module name and the function. Then the test starts with the `it` function that states `should return book titles for the given subject` which is our happy path. Notice that in the callback there is an async function as await will be used to call the `getTitlesBySubject` function.
 
-After that, the `javascriptBooksData` const has a mock response for the get books by subjects API for the subject `javascript`. Similarly, the empty works array is used for the `asdfj` subject call. The `jest.SpyOn` with `mockResolvedValueOnce` will make sure that for the tests the API calls are interjected and a mock response is sent. These calls will never reach the real Open Library API. The `mockResolvedValueOnce` is used twice as there are two tests in this test, it will be regarded as a bad practice but for the sake of this guide, it will be used.
+After that, the `javascriptBooksData` const has a mock response for the get books by subjects API for the subject `javascript`. Similarly, the empty works array is used for the `asdfj` subject call. The `jest.SpyOn` with `mockResolvedValueOnce` will make sure that for the tests the API calls are intercepted and a mock response is sent. These calls will never reach the real Open Library API. The `mockResolvedValueOnce` is used twice as there are two tests in this test; it will be regarded as a bad practice, but for the sake of this guide, it will be used.
 
 Similarly, the `pluckTitles` function is also spied on to respond with canned values. Consequently the `titles` constant is set by calling the unit under test `books.getTitlesBySubject` with `javascript`. After that, the `expects` are added to see if the responses are as expected. If the `class` keyword was used to write the script, [Jest beforeEach](/blog/2022/06/jest-beforeeach/) would be useful to test it.
 
-The focus of this tutorial is on `toHaveBeenCalledWith`. Next, the usage of toHaveBeenCalledWith for primary data types is covered.
+The focus of this tutorial is on `toHaveBeenCalledWith`. Next, the usage of toHaveBeenCalledWith for primitive data types is covered.
 
 
 ### Jest toHaveBeenCalledWith primitive types
 
-To have been called within Jest checks that the function/mock has been called with some defined parameters. It can be used with [primitive data types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#javascript_types) like string, integer, etc. For instance:
+To have been called with in Jest checks that the function/mock has been called with some defined parameters. It can be used with [primitive data types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#javascript_types) like string, integer, etc. For instance:
 
 ```js
 expect(getSpy).toHaveBeenCalledWith('https://openlibrary.org/subjects/javascript.json');
 expect(getSpy).toHaveBeenCalledWith(expect.stringContaining('openlibrary.org'));
 ```
-Here the get method on Axios is expected to have been called with a string of `https://openlibrary.org/subjects/javascript.json`. Another way to do it can be to only check part of the string like `expect.stringContaining('openlibrary.org');`  expects the parameter to contain `openlibrary.org`. It would have also passed if `ht/openlibrary.org?a=b` was used. You can make the [stringContainig](https://jestjs.io/docs/expect#expectstringcontainingstring) checks as strict or lenient as you want.
+Here the get method on Axios is expected to have been called with a string of `https://openlibrary.org/subjects/javascript.json`. Another way to do it can be to only check part of the string like `expect.stringContaining('openlibrary.org');`, which expects the parameter to contain `openlibrary.org`. It would have also passed if `ht/openlibrary.org?a=b` was used. You can make the [stringContaining](https://jestjs.io/docs/expect#expectstringcontainingstring) checks as strict or lenient as you want.
 
 If the function has been called more than once then the `toHaveBeenNthCalledWith` and `toHaveBeenLastCalledWith` can be used. If the function has been called 3 times and you want to validate the parameters for the second call it will be `toHaveBeenNthCalledWith(2, '<your-param-here>')` as seen above in the test with the nonexisting subject `'asdfj'`. Next, you will learn how to test a partial array and object using Jest toHaveBeenCalledWith.
 
 ### Jest toHaveBeenCalledWith partial array and object
 
-When writing a unit test, you will not just test basic types like string, integer, or boolean. There will be cases where you have to validate arrays and objects (or even custom types/objects). If there is a large object with 20 attributes and for the context of the test only 2 have to be examined then  [expect.objectContaining](https://jestjs.io/docs/expect#expectobjectcontainingobject) is the right tool for the partial matching task. Similarly, if an array has 10 items and the test checks only one of them, it can be achieved by [expect.arrayContaining](https://jestjs.io/docs/expect#expectarraycontainingarray). 
+When writing a unit test, you will not just test basic types like string, integer, or boolean. There will be cases where you have to validate arrays and objects (or even custom types/objects). If there is a large object with 20 attributes and for the context of the test only 2 have to be examined, then [expect.objectContaining](https://jestjs.io/docs/expect#expectobjectcontainingobject) is the right tool for the partial matching task. Similarly, if an array has 10 items and the test checks only one of them, it can be achieved by [expect.arrayContaining](https://jestjs.io/docs/expect#expectarraycontainingarray). 
 
 You can see a relatively complex use of both of them in the above test, as:
 
@@ -232,9 +232,9 @@ expect(pluckTitlesSpy).toHaveBeenCalledWith(expect.objectContaining({
 );
 ```
 
-So here, the parameter is expected to be an object that has at least a `name` and `works` attribute. In the mock it has other properties as well like `key`, `work_count` etc, these properties are conveniently ignored as they are not needed for the unit test of the system/unit under test.
+So here, the parameter is expected to be an object that has at least a `name` and `works` attribute. In the mock it has other properties as well like `key`, `work_count`, etc. These properties are conveniently ignored as they are not needed for the unit test of the system/unit under test.
 
-In terms of `expect.arrayContaining`, for the `works` property of the parameter, it is expected to be an array. An array that can have many elements but one of them will be an object that has a title of `JavaScript: The Good Parts`. Even here the other item in the array with the title `JavaScript: The Definitive Guide` has been deliberately ignored. Also, the `key` element in the book is also ignored with a partial match as it is not used in the code being tested with `objectContaining`. Another way to do it is by using [toMatchObject](https://jestjs.io/docs/expect#tomatchobjectobject) expect call.
+In terms of `expect.arrayContaining`, for the `works` property of the parameter, it is expected to be an array. An array that can have many elements but one of them will be an object that has a title of `JavaScript: The Good Parts`. Even here the other item in the array with the title `JavaScript: The Definitive Guide` has been deliberately ignored. Also, the `key` element in the book is also ignored with a partial match as it is not used in the code being tested with `objectContaining`. Another way to do it is by using the [toMatchObject](https://jestjs.io/docs/expect#tomatchobjectobject) expect call.
 
 ### Jest toHaveBeenCalledWith multiple parameters
 
@@ -273,12 +273,12 @@ If you run the test with `npm test` after cloning the [repository](https://githu
 
 <img class="center" loading="lazy" src="/images/jest-tohavebeencalledwith/03jest-tohavebeencalledwith-run.jpg" title="Jest test run including to have been called with expects" alt="Jest test run including to have been called with expects">
 
-You can see that both the tests have run and passed successfully. The tests can be seen as [Github Actions](https://github.com/geshan/jest-tohavebeencalledwith/actions) too.
+You can see that both the tests have run and passed successfully. The tests can be seen on [GitHub Actions](https://github.com/geshan/jest-tohavebeencalledwith/actions) too.
 
 Great! You have learned how to use Jest toHaveBeenCalledWith covering multiple use cases.
 
 ## Conclusion
 
-In this tutorial about Jest toHaveBeenCalledWith you learned how to do the partial matching for object properties and array elements. You can also learn about [running a single jest test](/blog/2022/07/jest-run-single-test/) easily to target your specific test. 
+In this tutorial about Jest toHaveBeenCalledWith you learned how to do the partial matching for object properties and array elements. You can also learn about [running a single Jest test](/blog/2022/07/jest-run-single-test/) easily to target your specific test. 
 
 First, a happy path was covered with tests. Then you wrote a test to verify how the code behaves in an edge case situation. Carry on testing!

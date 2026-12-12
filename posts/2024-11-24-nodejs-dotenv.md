@@ -28,7 +28,7 @@ In this comprehensive guide, we'll delve into the world of environment variables
   - [Installing dotenv](#installing-dotenv)
   - [Creating a .env file](#creating-a-.env-file)
   - [Loading environment variables](#loading-environment-variables)
-- [Get environment variables natively in Node 20+](#get-environment-variables-natively-node-20%2B)
+- [Get environment variables natively in Node 20+](#get-environment-variables-natively-in-node-20%2B)
   - [Using --env-file in Node CLI](#using---env-file-in-node-cli)
 - [Dotenv is still popular](#dotenv-is-still-popular)
 - [Conclusion](#conclusion)
@@ -39,7 +39,7 @@ Imagine you're building a Node.js application that needs to connect to a databas
 
 That's where environment variables come to the rescue. You can store sensitive information like API keys, database credentials, and other configuration settings as environment variables, keeping them separate from your codebase. This enhances security and makes it easier to deploy your application to different environments with different configurations.
 
-A .env file is a simple text file that stores your environment variables in a key-value format. It's a widely adopted convention in the Node.js ecosystem for managing environment variables, and there's a popular NPM package called `dotenv` that makes it easy to load these variables into your application. It also helps you achieve the [config](https://12factor.net/config) part of the 12-factor app. The 12-factor app’s config factor states, it “requires strict separation of config from code. Config varies substantially across deploys, code does not.”
+A .env file is a simple text file that stores your environment variables in a key-value format. It's a widely adopted convention in the Node.js ecosystem for managing environment variables, and there's a popular NPM package called `dotenv` that makes it easy to load these variables into your application. It also helps you achieve the [config](https://12factor.net/config) part of the 12-factor app. The 12-factor app’s config factor states that it “requires strict separation of config from code. Config varies substantially across deploys, code does not.”
 
 ## Prerequisites
 
@@ -98,7 +98,7 @@ If you want to use a different filename than `.env` and you want to import only 
 dotenv.config({ path: './.env.example' });
 ```
 
-Another useful way of using `dotenv` without any import or require is to pass it in the node command. For instance for a file named `index-no-imports.js` which as the below contents with the same `.env` file:
+Another useful way of using `dotenv` without any import or require is to pass it in the node command. For instance, for a file named `index-no-imports.js` which has the below contents with the same `.env` file:
 
 ```js
 const dbName = process.env.DATABASE_NAME;
@@ -106,7 +106,7 @@ const dbUser = process.env.DATABASE_USER;
 console.log(`Database name is ${dbName} and database user is ${dbUser}`);
 ```
 
-You can acces the environment variable by executing:
+You can access the environment variable by executing:
 
 ```bash
 node --require dotenv/config index-no-imports.js
@@ -116,7 +116,7 @@ Dotenv has a small ecosystem around it; you can learn more by reading its [READM
 
 In the next section, you will learn about the native way of accessing environment variables in Node.js 20+.
 
-## Get environment variables natively Node 20+
+## Get environment variables natively in Node 20+
 
 From Node.js 20+, there is a native way to access environment variables without the
 need to install an NPM package like `dotenv`. From Node 20.6.0, one of the most notable changes is the built-in support for `.env` files.
@@ -149,7 +149,7 @@ Given that Node.js 20+ has provided a native way to access environment variables
 
 You can see a comparison of dotenv, node-env-file, and dot-env as per [npm trends](https://npmtrends.com/dot-env-vs-dotenv-vs-node-env-file) below:
 
-<img class="center" src="/images/nodejs-dotenv/04npm-dotenv-popular.jpg" loading="lazy" title="NPM dotevn package is still very popular with more than 45 million downloads each week" alt="NPM dotevn package is still very popular with more than 45 million downloads each week">
+<img class="center" src="/images/nodejs-dotenv/04npm-dotenv-popular.jpg" loading="lazy" title="NPM dotenv package is still very popular with more than 45 million downloads each week" alt="NPM dotenv package is still very popular with more than 45 million downloads each week">
 
 As you can see, dotenv is the clear winner, with exponentially more weekly downloads than its competitor, node-env-file. Even though dot-env is a similar library, the downloads are minimal. `dot-env` has not been updated in the past 11 years, though, whereas `dotenv` is a very active project on [GitHub](https://github.com/motdotla/dotenv/commits/master/).
 

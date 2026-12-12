@@ -38,7 +38,7 @@ In the past 5 years, people have searched for React a lot on Google [compared to
 
 <img class="center" loading="lazy" src="/images/react-search-bar/02react-popularity.jpg" title="React.js is very popular" alt="React.js is very popular">
 
-At the time of writing, React has 197K starts on Github with 40.8K forks. As of Oct 2022, it is downloaded more than 17.75 million times each week on NPM as per [NPM trends](https://npmtrends.com/@angular/core-vs-react-vs-svelte-vs-vue). This is more than double of weekly downloads for Vue, Angular, and Svelte’s NPM combined.
+At the time of writing, React has 197K stars on GitHub with 40.8K forks. As of Oct 2022, it is downloaded more than 17.75 million times each week on NPM as per [NPM trends](https://npmtrends.com/@angular/core-vs-react-vs-svelte-vs-vue). This is more than double the weekly downloads for Vue, Angular, and Svelte’s NPM combined.
 
 In the long-running war of frontend frameworks, React looks like it has won the race. Will it still be the leader in the next 5 years, only time will tell.
 
@@ -59,23 +59,23 @@ For this step-by-step tutorial, you will add a simple React search bar to an exi
 
 It calls the front page API to get the 20 latest news stories to be specific. The app is [using Fetch](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L11) and not any other library like Axios to call the API. It shows a loading message while the data is being fetched and there is some [basic](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L17) error [handling](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L33) built in too.
 
-You can view the full code of the app on [GitHub](https://github.com/geshan/react-search-bar) and see it in action on [Netlify](https://reactjs-search-bar.netlify.app/). It does not have the search functionally at this point and this is where you will add the React search bar to the app. The search bar will help users find stories by title or even author name. To understand how you are going to come to the solution, in the next section you will learn how the components are structured.
+You can view the full code of the app on [GitHub](https://github.com/geshan/react-search-bar) and see it in action on [Netlify](https://reactjs-search-bar.netlify.app/). It does not have the search functionality at this point and this is where you will add the React search bar to the app. The search bar will help users find stories by title or even author name. To understand how you are going to come to the solution, in the next section you will learn how the components are structured.
 
 ### Structure of components
 
 Initially, the app was built as a [single component](https://github.com/geshan/hackernews-react/blob/master/src/HackerNewsStories.js) called `HackerNewsStories`. The same component would [call the API](https://github.com/geshan/hackernews-react/blob/master/src/HackerNewsStories.js#L11) and then later [render the stories](https://github.com/geshan/hackernews-react/blob/master/src/HackerNewsStories.js#L31-L39). This would still do the job but when you need to add the search functionality it would make the component bloated, and convoluted.
 
-In the example [GitHub repository](https://github.com/geshan/react-search-bar/) used for this tutorial, this has been broken down into two components. The first component is named `HackerNewsStoriesWithSearch` being far sighed and future-oriented. The second component is called `HackerNewsStories`. 
+In the example [GitHub repository](https://github.com/geshan/react-search-bar/) used for this tutorial, this has been broken down into two components. The first component is named `HackerNewsStoriesWithSearch` being far-sighted and future-oriented. The second component is called `HackerNewsStories`. 
 
-The first component [calls](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L11) the HackerNews API and does the [error handling](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L33) part. Where and the second component, only renders the passed [stories](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L34) after [looping](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStories.js#L6) through them. It renders the stories in an [H3](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStories.js#L9) with a link to the story on the title, the author, and the points. Visually it can be depicted like the below:
+The first component [calls](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L11) the HackerNews API and does the [error handling](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L33) part. Whereas the second component only renders the passed [stories](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStoriesWithSerach.js#L34) after [looping](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStories.js#L6) through them. It renders the stories in an [H3](https://github.com/geshan/react-search-bar/blob/master/src/HackerNewsStories.js#L9) with a link to the story on the title, the author, and the points. Visually it can be depicted like the below:
 
-<img class="center" loading="lazy" src="/images/react-search-bar/03reactjs-search-bar.jpg" title="React App components strcutre before adding the search bar" alt="React App components strcutre before adding the search bar">
+<img class="center" loading="lazy" src="/images/react-search-bar/03reactjs-search-bar.jpg" title="React App components structure before adding the search bar" alt="React App components structure before adding the search bar">
 
 Now, your goal is to add search functionality to this simple app. To add this React search bar you will introduce a new search component that will have a search text box. On typing, it will start filtering the news stories while you type. You will do this by passing the keyword and the function to handle the keyword into this new component. When the component is integrated into the above application it will look as follows:
 
-<img class="center" loading="lazy" src="/images/react-search-bar/04reactjs-search-bar-added.jpg" title="App components strcutre after adding the react search bar" alt="App components strcutre after adding the react search bar">
+<img class="center" loading="lazy" src="/images/react-search-bar/04reactjs-search-bar-added.jpg" title="App components structure after adding the react search bar" alt="App components structure after adding the react search bar">
 
-The `HackerNewsStoriesWithSerach` component will house both the `SearchBar` and the `HackerNewsStories` components. It will also be responsible to communicate with the API and manage errors if any. So this component will be the main driver. The `SearchBar` and `HackerNewsStories` will play their part to make the application work with the new functionality. Given the overall component, the structure is clear, now it is time to dive into the code.
+The `HackerNewsStoriesWithSerach` component will house both the `SearchBar` and the `HackerNewsStories` components. It will also be responsible to communicate with the API and manage errors if any. So this component will be the main driver. The `SearchBar` and `HackerNewsStories` will play their part to make the application work with the new functionality. Given the overall component structure is clear, now it is time to dive into the code.
 
 
 ##  Add React search bar component
@@ -98,7 +98,7 @@ const SearchBar = ({ keyword, onChange }) => {
 export default SearchBar;
 ```
 
-This is a simple component that takes in two props (or parameters). The first one is the `keyword` it will be set as the value of the input text box. The second one is the `onChange` function which will be called each time something is typed in the search box. 
+This is a simple component that takes in two props (or parameters). The first one is the `keyword`. It will be set as the value of the input text box. The second one is the `onChange` function which will be called each time something is typed in the search box. 
 
 Some basic style is defined for the React search bar and it is added to the returned `input` element. Lastly, the `SearchBar` component is exported from this file. In the next section, you will see how this component is glued up with the existing components.
 
@@ -193,9 +193,9 @@ const HackerNewsStoriesWithSearch = () => {
 export default HackerNewsStoriesWithSearch;
 ```
 
-There are some changes made in the above `HackerNewsStoriesWithSearch` component and they are highlighed in the above code example. Firstly you imported the `SearchBar` component on line 3. Then, you have added `const [allStories, setAllStories] = useState([]);` on line 7. This all-stories variable will hold the initial list of fetched stories that will be used to filter stories by a given keyword. 
+There are some changes made in the above `HackerNewsStoriesWithSearch` component and they are highlighted in the above code example. Firstly you imported the `SearchBar` component on line 3. Then, you have added `const [allStories, setAllStories] = useState([]);` on line 7. This all-stories variable will hold the initial list of fetched stories that will be used to filter stories by a given keyword. 
 
-It uses React’s [useEffect  hook](https://reactjs.org/docs/hooks-effect.html) to pull the data. You can even do [Javascript Memoization](/blog/2021/02/javascript-memoization/) to not call the API on each page reload or cache the response for some minutes on the local storage.
+It uses React’s [useEffect hook](https://reactjs.org/docs/hooks-effect.html) to pull the data. You can even do [JavaScript Memoization](/blog/2021/02/javascript-memoization/) to not call the API on each page reload or cache the response for some minutes on the local storage.
 
 Next, the `updateKeyword` function is defined which filters out stories based on the keyword existing in the story’s title and author. It filters stories from all stories so that each search is done on the full set of stories, not a filtered subset. Then it sets the filtered stories as stories that will be rendered by the `HackerNewsStories` component. It also updates the keyword that will be passed in and displayed on the input box by the `SearchBar` component.
 
@@ -203,7 +203,7 @@ After that, the `SearchBar` component is added on line 52. Here you pass in the 
 
 One thing to notice here is, because there are multiple elements returned by this component it is wrapped into a [React fragment](/blog/2023/02/react-fragments/) with its [short syntax](https://reactjs.org/docs/fragments.html#short-syntax). Without this wrapping, it will throw an `Objects are not valid as a React child (found: [object Promise]). If you meant to render a collection of children, use an array instead.` error. After this integration, the search functionality will work.
 
-For you to get the full context of this application, below HackerNews Stories component that loops through the passed-in stories and renders the title, author, and point in an H3 element:
+For you to get the full context of this application, below is the HackerNews Stories component that loops through the passed-in stories and renders the title, author, and points in an H3 element:
 
 
 ```js
@@ -246,13 +246,13 @@ To test the React HackerNews front page stories app with the search functionalit
 
 <img class="center" loading="lazy" src="/images/react-search-bar/05react-search-bar-working.gif" title="React search bar working as intended to filter by title and author name" alt="React search bar working as intended to filter by title and author name">
 
-Or you can try out the search feature on [Netilfy branch preview](https://deploy-preview-5--reactjs-search-bar.netlify.app/) too. All the code done for this guide is available for your reference in this [pull request](https://github.com/geshan/react-search-bar/pull/5). First, you search for `st` which filters posts where `st` is found in the title or the author’s name. Then you search for `jp` and find one story where the author’s name has `jp` in it. So the functionality is working fine. If you want you can show the messages better with [React Toastify](/blog/2023/05/react-toastify/).
+Or you can try out the search feature on [Netlify branch preview](https://deploy-preview-5--reactjs-search-bar.netlify.app/) too. All the code done for this guide is available for your reference in this [pull request](https://github.com/geshan/react-search-bar/pull/5). First, you search for `st` which filters posts where `st` is found in the title or the author’s name. Then you search for `jp` and find one story where the author’s name has `jp` in it. So the functionality is working fine. If you want you can show the messages better with [React Toastify](/blog/2023/05/react-toastify/).
 
 Congrats! You have added search to a relatively dynamic app that changes with time.
 
 ## Conclusion
 
-In this guide, you were introduced to a simple yet useful React app that fetches the front page stories from HackerNews. Then the component structure was discussed with the need of a refactor to introduce the new React search bar feature. Then you added the React search bar component that took in the keyword and the function to work on change. After that, you wired up this new component with the two existing components and tested that the search functionality works as expected.
+In this guide, you were introduced to a simple yet useful React app that fetches the front page stories from HackerNews. Then the component structure was discussed with the need for a refactor to introduce the new React search bar feature. Then you added the React search bar component that took in the keyword and the function to work on change. After that, you wired up this new component with the two existing components and tested that the search functionality works as expected.
 
 > This kind of a simple clientside filter would work for a small amount of data (<100 records) but for a larger dataset, it will always be better to do it in the backend with something purpose-built for search.
 

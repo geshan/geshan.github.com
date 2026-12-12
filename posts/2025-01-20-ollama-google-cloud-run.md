@@ -25,7 +25,7 @@ Ollama is a great way to run many open Large Language Models (LLMs). You can run
 * [Why Google Cloud Run](#why-google-cloud-run)
 * [Create a GCS bucket](#create-a-gcs-bucket)
 * [Deploy Ollama on Google Cloud Run](#deploy-ollama-on-google-cloud-run)
-    * [Wire up GSC bucket as a Cloud Run Volume](#wire-up-gsc-bucket-as-a-cloud-run-volume)
+    * [Wire up GCS bucket as a Cloud Run Volume](#wire-up-gcs-bucket-as-a-cloud-run-volume)
 * [Testing Gemma 2 with Ollama on Google Cloud Console](#testing-gemma-2-with-ollama-on-google-cloud-console)
 * [Conclusion](#conclusion)
 
@@ -34,7 +34,7 @@ Ollama is a great way to run many open Large Language Models (LLMs). You can run
 Good question; I have written multiple [blog posts](https://geshan.com.np/blog/categories/google-cloud-run/) about Google Cloud Run and also given a couple of [talks](/blog/2019/11/from-0-to-working-serverless-url-for-a-containerized-app-with-google-cloud-run-slides-and-video/) in the past years. Some great [reasons](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/) to use Google Cloud Run to host open LLMs with [serverless containers](/blog/2023/04/serverless-containers/) are:
 
 * The resources (like CPU, memory, and even GPU) are allocated in a serverless way. Meaning you only pay for the time you use it.
-* You don’t need to send data out of your [VPC](https://cloud.google.com/vpc?hl=en), putting security first
+* You don’t need to send data out of your [VPC](https://cloud.google.com/vpc?hl=en), putting security first.
 * More cost control without counting tokens, as the LLMs are self-hosted; you can define how the resources are allocated rather than just counting the number of tokens sent and received.
 
 Now that that's out of the way, let’s access the Google Cloud Console and deploy Gemma 2 (2b—2 billion parameters) on Google Cloud Run.
@@ -63,7 +63,7 @@ Then click `Continue`. Next, keep the `Storage Class` as `Standard` and then cli
 
 <img class="center" src="/images/ollama-google-cloud-run/06select-standard-bucket.jpg" loading="lazy" title="Make it a standard bucket class" alt="Make it a standard bucket class">
 
-After that, let the access control be on the bucket level (not `Fine-grained` ) and click `Continue`:
+After that, let the access control be on the bucket level (not `Fine-grained`) and click `Continue`:
 
 <img class="center" src="/images/ollama-google-cloud-run/07bucket-access-control.jpg" loading="lazy" title="Make the bucket a uniform access control, not fine-grained access control" alt="Make the bucket a uniform access control, not fine-grained access control">
 
@@ -85,7 +85,7 @@ After the bucket is created, the next task is to deploy Ollama on Google Cloud R
 
 To deploy Ollama on Google Cloud Run, search for `cloud run` on the search bar:
 
-<img class="center" src="/images/ollama-google-cloud-run/11search-cloud-run.jpg" loading="lazy" title="Serach for cloud run on the GCP console search bar" alt="Serach for cloud run on the GCP console search bar">
+<img class="center" src="/images/ollama-google-cloud-run/11search-cloud-run.jpg" loading="lazy" title="Search for cloud run on the GCP console search bar" alt="Search for cloud run on the GCP console search bar">
 
 Then click `Cloud Run` to go to the Cloud Run page. On that page, click on `Deploy Container` and then click on `Service` as shown below:
 
@@ -100,7 +100,7 @@ You will do all the important configurations on this page, so be careful. You wi
  
 Till now, the form will look like the below:
 
-<img class="center" src="/images/ollama-google-cloud-run/13cloud-run-container-settings.jpg" loading="lazy" title="Point Cloud Run to use Ollama version 0.5.7 on Docker hub and use us-centra1 as the region" alt="Point Cloud Run to use Ollama version 0.5.7 on Docker hub and use us-centra1 as the region">
+<img class="center" src="/images/ollama-google-cloud-run/13cloud-run-container-settings.jpg" loading="lazy" title="Point Cloud Run to use Ollama version 0.5.7 on Docker hub and use us-central1 as the region" alt="Point Cloud Run to use Ollama version 0.5.7 on Docker hub and use us-central1 as the region">
 
 Then, for billing select `Instance-based` and keep the `Minimum number of instances` to 0. This makes it serverless. When no requests are coming in, no instances will be up and running, saving you money. After that, select the `Ingress` to be `All` so that it allows traffic from the internet. At this point, your form will look as follows:
 
@@ -108,7 +108,7 @@ Then, for billing select `Instance-based` and keep the `Minimum number of instan
 
 Next, you will link the GCS bucket as a Cloud Run volume.
 
-### Wire up GSC bucket as a Cloud Run Volume
+### Wire up GCS bucket as a Cloud Run Volume
 
 This is an important part where you will link up the Google Cloud Storage (GCS) bucket created in the previous part as a volume for Google Cloud Run Containers. Click the volumes tab on the `Container(s), Volumes, Networking, Security` part:
 
@@ -134,7 +134,7 @@ Similarly, add three more variables using the `Add Variable` button and fill up 
 
 * `OLLAMA_DEBUG` with value `false` – this is self-explanatory.
 * `OLLAMA_KEEP_ALIVE` with value `-1` – it keeps the model weight on the GPU (if GPU is used).
-* `GIN_MODE` with value `release` – is to remove any [Go Gin](https://github.com/gin-gonic/gin) debug-related message. Ollama uses [Gin](https://github.com/ollama/ollama/blob/main/server/routes.go#L43) under the hood.
+* `GIN_MODE` with value `release` – this is to remove any [Go Gin](https://github.com/gin-gonic/gin) debug-related message. Ollama uses [Gin](https://github.com/ollama/ollama/blob/main/server/routes.go#L43) under the hood.
 
 Your `Variables and Secrets` section will look like the below when you are done:
 
@@ -146,11 +146,11 @@ After that, click the `Settings` tab and set the `Memory` to `32 GiB` and the `C
 
 Your `Setting` section will look like the above when you are done editing it; after that, you can click `Done`. If you cannot allocate 32 GB of memory and 8 CPUs it might be because your account is new; you can request a [quota increase](https://cloud.google.com/run/quotas#increase). Even with 512 MB of memory and 1 CPU, which you should have without a quota increase, you can run the [smollm2:135m](https://ollama.com/library/smollm2:135m) at 135 million parameters; the model is 271 MB, which will fit in the 512 MB allocated memory.
 
-Then, move on to the `Requests` section. Here, you can set the `Request timeout` to `300` seconds (5 minutes), the default value, and keep the `Maximum concurrent requests per instance` at `80`. Keep the `Minimum number of instances` as `0`; the only value you should change will be `Maximum number of instances`; keep it at 3 or 4 maximum. If someone attacks your service, it should timeout or send back a server error, rather than scaling a lot and costing you loads of money. Your Cloud Run service creation form will look like the below:
+Then, move on to the `Requests` section. Here, you can set the `Request timeout` to `300` seconds (5 minutes), the default value, and keep the `Maximum concurrent requests per instance` at `80`. Keep the `Minimum number of instances` as `0`; the only value you should change will be `Maximum number of instances`; keep it at 3 or 4 maximum. If someone attacks your service, it should time out or send back a server error, rather than scaling a lot and costing you loads of money. Your Cloud Run service creation form will look like the below:
 
 <img class="center" src="/images/ollama-google-cloud-run/21cloud-run-instances.jpg" loading="lazy" title="Set Port for Cloud Run timeout, max concurrency and min and max number of instances" alt="Set Port for Cloud Run timeout, max concurrency and min and max number of instances">
 
-Then click `Create` and wait for some time as the `Ollama` image is 1.5 GB, it will take a bit to start. It will look like the following when it is deploying:
+Then click `Create` and wait for some time as the `Ollama` image is 1.5 GB, so it will take a bit to start. It will look like the following when it is deploying:
 
 <img class="center" src="/images/ollama-google-cloud-run/22cloud-run-creating.jpg" loading="lazy" title="Cloud run creating the Ollama service" alt="Cloud run creating the Ollama service">
 
@@ -178,7 +178,7 @@ Then, copy the URL of your service, which will be something like `https://ollama
 OLLAMA_HOST=<copied-url> ollama run gemma2:2b
 ```
 
-It will download (pull) Gemma 2:2b and save it in the GCS bucket (a linked volume), and then you can chat with Gemma 2:2b. You can ask `who are you" and Gemma will reply:
+It will download (pull) Gemma 2:2b and save it in the GCS bucket (a linked volume), and then you can chat with Gemma 2:2b. You can ask `who are you` and Gemma will reply:
 
 <img class="center" src="/images/ollama-google-cloud-run/26ollama-use-gemma2.jpg" loading="lazy" title="Use Gemma 2 2B params with Ollama installed on Google Cloud Console" alt="Use Gemma 2 2B params with Ollama installed on Google Cloud Console">
 
@@ -198,7 +198,7 @@ It will give an output as follows:
  
 <img class="center" src="/images/ollama-google-cloud-run/27ollama-curl.jpg" loading="lazy" title="Use Gemma 2 2B params with Ollama using a cURL POST on the generate API endpoint" alt="Use Gemma 2 2B params with Ollama using a cURL POST on the generate API endpoint">
 
-If you go in the bucket and look at its contents, you will find Gemma 2 there:
+If you go into the bucket and look at its contents, you will find Gemma 2 there:
 
 <img class="center" src="/images/ollama-google-cloud-run/28ollama-gemma-gcs.jpg" loading="lazy" title="Gemma 2 2B files in the Google Cloud Storage bucket created in the first step" alt="Gemma 2 2B files in the Google Cloud Storage bucket created in the first step">
 

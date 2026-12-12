@@ -64,7 +64,7 @@ export function getDayOfYear() {
 
 It looks long, but nothing complicated is happening in the above code. It was originally a one-liner on a Stack Overflow answer; it has been modified to look like the above. 
 
-First, you get today’s system date with `new Date()`, then you convert today’s date to milliseconds. Similarly, you convert the start of the year’s date to milliseconds. Then, you subtract those two by doing today’s date in milliseconds - start of the year in milliseconds. After that, you convert the difference, which is in milliseconds, to days by dividing it by `1000 * 60 * 60 * 24`, which has been illustrated in 3 lines to make it clearer. With this, you get a number, for example, `270` if you run the above code on September 26th.
+First, you get today’s system date with `new Date()`; then you convert today’s date to milliseconds. Similarly, you convert the start of the year’s date to milliseconds. Then, you subtract those two by doing today’s date in milliseconds - start of the year in milliseconds. After that, you convert the difference, which is in milliseconds, to days by dividing it by `1000 * 60 * 60 * 24`, which has been illustrated in 3 lines to make it clearer. With this, you get a number, for example, `270` if you run the above code on September 26th.
 
 If you run this code with:
 
@@ -133,6 +133,6 @@ You can also use the `jest-mock-date` NPM package, which has 270K+ downloads eac
 
 ## Conclusion
 
-In this guide, you've learned the easiest and most efficient way to mock the `Date` object in Jest without installing any extra NPM packages. This approach leverages Jest's built-in mocking capabilities, making it simple to control date/time within your tests with fake timers and set system date. You've also seen a practical example of how to use `Date` mocking to write deterministic tests for date-dependent code.
+In this guide, you've learned the easiest and most efficient way to mock the `Date` object in Jest without installing any extra NPM packages. This approach leverages Jest's built-in mocking capabilities, making it simple to control date/time within your tests with fake timers and setting the system date. You've also seen a practical example of how to use `Date` mocking to write deterministic tests for date-dependent code.
 
 Go ahead, embrace Jest's `Date` mocking, and elevate your testing game to the next level!

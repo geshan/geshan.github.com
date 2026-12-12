@@ -48,7 +48,7 @@ CREATE TABLE quote (
 );
 ```
 
-It is a simple table with an auto-increment primary key called `id`, then there are two character fields for quote and author. The quote field is unique. After that, there are two fields for the created and updated timestamps to track when the row was created and updated. Next, you will learn how to do a single-row insert.
+It is a simple table with an auto-increment primary key called `id`; then there are two character fields for quote and author. The quote field is unique. After that, there are two fields for the created and updated timestamps to track when the row was created and updated. Next, you will learn how to do a single-row insert.
 
 ## Single Insert
 
@@ -137,7 +137,7 @@ Let's break down the different parameters:
 
 ### Use the quotes example for copy
 
-You can create a new file named quotes.csv with the following data, similar to the quotes you added with `INSERT` statement in the earlier example:
+You can create a new file named quotes.csv with the following data, similar to the quotes you added with the `INSERT` statement in the earlier example:
 
 ```csv
 quote,author
@@ -152,7 +152,7 @@ You can download the quotes.csv file from [here](https://filebin.net/8je4l43gxeu
 
 For the CSV file you have:
 
-* **Header:** The first line has the header information, which matches the column name of the quotes table.
+* **Header:** The first line has the header information, which matches the column names of the quotes table.
 * **Delimiter:** The delimiter used in the CSV file to separate the columns is a comma.
 * **Quote:** Some of the quotes are wrapped in double quotes.
 
@@ -176,7 +176,7 @@ It will list all 5 quotes from the CSV file and the one you inserted earlier in 
 
 <img class="center" loading="lazy" src="/images/postgres-insert-multiple-rows/04postgres-10-rows.jpg" title="All 10 rows visible with select, 5 from bulk insert and 5 from the copy command" alt="All 10 rows visible with select, 5 from bulk insert and 5 from the copy command">
 
-The `COPY` command has efficiently inserted the data from the `quotes.csv` file. Now, you know how to use the `COPY` command to insert data from a CSV file. To use the copy command you will need extra permissions, below is a line from the official [docs](https://www.postgresql.org/docs/current/sql-copy.html):
+The `COPY` command has efficiently inserted the data from the `quotes.csv` file. Now, you know how to use the `COPY` command to insert data from a CSV file. To use the copy command you will need extra permissions; below is a line from the official [docs](https://www.postgresql.org/docs/current/sql-copy.html):
 
 > COPY naming a file or command is only allowed to database superusers or users who are granted one of the roles pg_read_server_files, pg_write_server_files, or pg_execute_server_program, since it allows reading or writing any file or running a program that the server has privileges to access.
 

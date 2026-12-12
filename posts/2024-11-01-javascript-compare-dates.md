@@ -46,14 +46,14 @@ In this guide, you will explore examples of all of the above methods. You will a
 
 To follow along with the provided code examples in this post, you will need the following:
 
-* **Node.js 22:** The code in this tutorial uses the latest features of Javascript/Node.js, hence it is advisable to have the newest version installed on your machine.
-* **A code editor:** Any code editor that you are comfortable with will do. I have used VS Code for this tutorial, you can use any editor you choose. 
+* **Node.js 22:** The code in this tutorial uses the latest features of JavaScript/Node.js, hence it is advisable to have the newest version installed on your machine.
+* **A code editor:** Any code editor that you are comfortable with will do. I have used VS Code for this tutorial; you can use any editor you choose. 
 * **General knowledge of JavaScript:** This tutorial requires a basic understanding of how JavaScript works.
 
 It is also helpful to have the following:
 
 * **NPM or Yarn:** Node Package Manager will be needed if you want to install `date-fns`.
-* **Git and Github:** You should know how to clone, commit, and push your changes to a Git repository on GitHub or similar service.
+* **Git and GitHub:** You should know how to clone, commit, and push your changes to a Git repository on GitHub or a similar service.
 
 Let's get started!
 
@@ -204,13 +204,13 @@ console.log([date1, date2, date3].sort(compareAsc));
 
 Let's analyze the above code. First, you import the compareAsc function from date-fns using ESM imports. Then, you initialize three date objects date1, date2, and date3. Then you run different comparisons between the three dates; you also do a sorting of the 3 dates in ascending order. When you run the above script, the output looks like the following:
 
-<img class="center" src="/images/javascript-compare-dates/04javascript-compare-date-fns.jpg" loading="lazy" title="Date comparison in JavaScirpt using compareAsc from date-fns NPM package" alt="Date comparison in JavaScirpt using compareAsc from date-fns NPM package">
+<img class="center" src="/images/javascript-compare-dates/04javascript-compare-date-fns.jpg" loading="lazy" title="Date comparison in JavaScript using compareAsc from date-fns NPM package" alt="Date comparison in JavaScript using compareAsc from date-fns NPM package">
 
 There are other useful functions like `isBefore`, `isAfter`, and `isEqual` that you can check out in the date-fns docs. In the next part, you will learn about more functions like these.
 
 ### Other useful date-fns functions
 
-`date-fns` is a powerful and versatile JavaScript library for manipulating and formatting dates and times. You have just seen a couple of functions from `date-fns` in the above example, some more useful `date-fns` functions are as follows:
+`date-fns` is a powerful and versatile JavaScript library for manipulating and formatting dates and times. You have just seen a couple of functions from `date-fns` in the above example; some more useful `date-fns` functions are as follows:
 
 * `format`: for formatting the date as per the needed locale.
 * `addDays`, `addMonths`, `addYears`: to add days, months, and years to a date.
@@ -224,6 +224,6 @@ All the code examples are available in this [GitHub repository](https://github.c
 
 ## Conclusion
 
-In this tutorial, you learned about three different methods to compare dates in JavaScript. First, you used direct comparison, then you learned how to reliably compare dates using the JavaScript Date object's `getTime()` method. Finally, you learned how to use the `date-fns` library to compare dates with more ease. I hope this helped you understand more about `javascript compare dates` and that you learned something useful from it.
+In this tutorial, you learned about three different methods to compare dates in JavaScript. First, you used direct comparison; then you learned how to reliably compare dates using the JavaScript Date object's `getTime()` method. Finally, you learned how to use the `date-fns` library to compare dates with more ease. I hope this helped you understand more about `javascript compare dates` and that you learned something useful from it.
 
 Happy coding and comparing Dates in JS!

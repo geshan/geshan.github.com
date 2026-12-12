@@ -32,7 +32,7 @@ Wouldn’t it be great if you had an on-demand experienced software engineer int
 
 ## Gemini Multimodal capabilities
 
-The Google Gemini LLM has multimodal capabilities. It can take text, images, audio (including speech and music), video, and large codebases (with a 1-million-token context window) as input. With that input, it can output text, image, audio, and code. For this tutorial, you will input audio/speech, and the output will also be mainly speech (audio), even though it will send the output in text as well for your ease.
+The Google Gemini LLM has multimodal capabilities. It can take text, images, audio (including speech and music), video, and large codebases (with a 1-million-token context window) as input. With that input, it can output text, images, audio, and code. For this tutorial, you will input audio/speech, and the output will also be mainly speech (audio), even though it will send the output in text as well for your ease.
 
 To use Gemini with the live native audio feature as an interviewer for a software engineering job (backend engineer), you will use the Google AI Studio [live feature](https://aistudio.google.com/live) as discussed next.
 
@@ -46,7 +46,7 @@ First, go to [Google AI Studio](https://aistudio.google.com) and click the `Play
 
 <img class="center" src="/images/gemini-live-audio/02gias-playground.jpg" loading="lazy" title="Google AI Studio Playground link" alt="Google AI Studio Playground link">
 
- After that, click the `Live` button available under the `Google AI Studio` logo, then click the `Gemini 2.5 Flash Native Audio Preview 12-2025` option available:
+After that, click the `Live` button available under the `Google AI Studio` logo, then click the `Gemini 2.5 Flash Native Audio Preview 12-2025` option available:
 
 <img class="center" src="/images/gemini-live-audio/03gias-live.jpg" loading="lazy" title="Google AI Studio Live Audio feature selection" alt="Google AI Studio Live Audio feature selection">
 
@@ -58,7 +58,7 @@ Subsequently, scroll down to turn on `Thinking mode`, then `Affective dialog`, a
 
 <img class="center" src="/images/gemini-live-audio/05gias-live-settings.jpg" loading="lazy" title="Google AI Studio Live feature settings panel" alt="Google AI Studio Live feature settings panel">
 
-When you hover over each, it will tell you what the setting does, for instance, `Affective dialog` on will: `Let Gemini adapt its response style to the input expression and tone`. 
+When you hover over each, it will tell you what the setting does. For instance, turning `Affective dialog` on will: `Let Gemini adapt its response style to the input expression and tone`. 
 
 After that, copy the prompt below and paste it into the `Start typing a prompt` text box:
 
@@ -124,13 +124,13 @@ implementation, including prioritization and how to maximize
 outcomes to ace the interview.
 ```
 
-The prompt is self-explanatory, and when pasted on the text area, it will look as follows:
+The prompt is self-explanatory, and when pasted into the text area, it will look as follows:
 
 <img class="center" src="/images/gemini-live-audio/06gias-prompt.jpg" loading="lazy" title="Adding the prompt to make Gemini live act as an experienced software interviewer who has done more than 100 technical interviews" alt="Adding the prompt to make Gemini live act as an experienced software interviewer who has done more than 100 technical interviews">
 
 After that, click `Run`.
 
-Then it will ask for a job description. It is best to give a backend engineer role you can try with this opening at Atlassian: `https://www.atlassian.com/company/careers/details/23645` – here is an internet web archive [link](https://web.archive.org/web/20251215100104/https://www.atlassian.com/company/careers/details/23645) for future reference, and again click `Run`:
+Then it will ask for a job description. It is best to give a backend engineer role. You can try with this opening at Atlassian: `https://www.atlassian.com/company/careers/details/23645` – here is an internet web archive [link](https://web.archive.org/web/20251215100104/https://www.atlassian.com/company/careers/details/23645) for future reference, and again click `Run`:
 
 <img class="center" src="/images/gemini-live-audio/07gias-jd.jpg" loading="lazy" title="Gemini Live prompt for software interview mode, providing the link to the job description" alt="Gemini Live prompt for software interview mode, providing the link to the job description">
 
@@ -143,7 +143,7 @@ Then it will move on to other technical questions, and you can follow along and 
 
 ### Switching modes
 
-At any point in the interview, you can say `switch to reviewer mode` then ask for feedback about your answers.
+At any point in the interview, you can say `switch to reviewer mode` and then ask for feedback about your answers.
 
 Then again, tell it to `switch to interviewer mode`, and it will continue the questions. You can also ask for feedback at the end, but for that, you will need to increase the `session context size` setting in the right sidebar. You can see this in action in the video below.
 
@@ -160,6 +160,6 @@ for a URL shortener. Be ready to draw some boxes and arrows :).
 
 ## Conclusion
 
-In this post, you saw the powerful combination of Gemini Live, native audio, and a detailed prompt offers a groundbreaking way to practice technical interviews. By simulating a real-world interview environment with an AI that provides immediate, actionable feedback, you can significantly enhance your preparation. 
+In this post, you saw that the powerful combination of Gemini Live, native audio, and a detailed prompt offers a groundbreaking way to practice technical interviews. By simulating a real-world interview environment with an AI that provides immediate, actionable feedback, you can significantly enhance your preparation. 
 
 This approach not only sharpens your technical knowledge but also builds confidence and clarity in your delivery and the real interview scenario. Give this free tool a try and take your software engineering interview skills to the next level. Keep learning and experimenting!

@@ -14,7 +14,7 @@ description: Learn how to use JavaScript Promise.all with a real-life Axios API 
 keywords: javascript promise all, promise all
 
 ---
-Async execution and promises are not easy to understand in any language and JavaScript is no exception. In this post, we will dissect how JavaScript Promise.all function works visually and with a real-life code example, let’s get started!
+Async execution and promises are not easy to understand in any language and JavaScript is no exception. In this post, we will dissect how the JavaScript Promise.all function works visually and with a real-life code example, let’s get started!
 
 <!-- more -->
 
@@ -23,7 +23,7 @@ Async execution and promises are not easy to understand in any language and Java
 ## Table of contents
 
 * [What is a JavaScript Promise](#what-is-a-javascript-promise)
-* [Why use Javascript Promise.all](#why-use-javascript-promise.all)
+* [Why use JavaScript Promise.all](#why-use-javascript-promise.all)
 * [How to use JavaScript Promise.all](#how-to-use-javascript-promise.all)
     * [Stack overflow practical search example with Axios](#stack-overflow-practical-search-example-with-axios)
     * [Prerequisites](#prerequisites)
@@ -46,17 +46,17 @@ In JavaScript, it is an object whose value is not known now when created, but it
 
 There are ways to run promises concurrently like Promise.race, Promise.any and Promise.all. In the next section, we will look into why use the JavaScript Promise all method.
 
-## Why use Javascript Promise.all
+## Why use JavaScript Promise.all
 
-JavaScript’s `Promise.all()` method takes in a parameter of iterable promises runs them concurrently then returns a single Promise that resolves to an array of results of the input promises. This returned Promise will only resolve if all the input promises have been resolved. If any one of the input promises gets rejected, the returned promise rejects immediately.
+JavaScript’s `Promise.all()` method takes in a parameter of iterable promises, runs them concurrently, then returns a single Promise that resolves to an array of results of the input promises. This returned Promise will only resolve if all the input promises have been resolved. If any one of the input promises gets rejected, the returned promise rejects immediately.
 
 Let’s look at the case when all the input promises of a Promise.all pass, how would it look visually:
 
 <img class="center" loading="lazy" src="/images/javascript-promise-all/02javascript-promise-all-visualized.gif" title="Javascript Promise.all visualized" alt="Javascript Promise.all visualized">
 
-This is taken from the Promise.all visualized page showing how does JavaScript Promise.all works. As seen above, only when the last promise in the iterable promises is fulfilled does the aggregate result of Promise.all get resolved. In contrast, `Promise.race` would have been resolved as soon as the first promise was resolved. 
+This is taken from the Promise.all visualized page showing how JavaScript Promise.all works. As seen above, only when the last promise in the iterable promises is fulfilled does the aggregate result of Promise.all get resolved. In contrast, `Promise.race` would have been resolved as soon as the first promise was resolved. 
 
-> So, it would be safe to say that `Promise.all` will take as long a the slowest promise to resolve and fail fast as soon as the first promise in the array fails.
+> So, it would be safe to say that `Promise.all` will take as long as the slowest promise to resolve and fail fast as soon as the first promise in the array fails.
 
 It can be used to speed up your process. For example, if you have to get user profiles for 3 users, that is an independent task. So you can put the fetching 3 user profiles promises in an array and pass it to the `Promise.all` and await on it. Rather than doing it one by one, `Promise.all` will fetch it concurrently, it may speed up the task by 3 times. The caveat here is to be careful using it, especially with external resources like API or database calls.
 
@@ -135,9 +135,9 @@ function getAxiosWithLogs() {
 }
 ```
 
-Let’s analyze what the above code is doing. First, we require the Axios npm package which can be installed by executing `npm i –save axios`. It is one of the most popular packages to do API calls with Javascript that works on both the browser and node.js.
+Let’s analyze what the above code is doing. First, we require the Axios npm package which can be installed by executing `npm i –save axios`. It is one of the most popular packages to do API calls with JavaScript that works on both the browser and Node.js.
 
-After that, in a self-calling async function (IIFE) we initialize the URL of the stack exchange API to search for the latest 5 questions with a given keyword in the title on StackOverflow website. Next up, we define round 10 programming languages from `javascript` to `shell`. Then, we call the `getAxiosWithLogs` function that I am going to explain in a bit.
+After that, in a self-calling async function (IIFE) we initialize the URL of the stack exchange API to search for the latest 5 questions with a given keyword in the title on the StackOverflow website. Next up, we define around 10 programming languages from `javascript` to `shell`. Then, we call the `getAxiosWithLogs` function that I am going to explain in a bit.
 
 Now comes the interesting part, we loop through the array of terms/programming languages one by one and start making a `GET` call to the above API endpoint with the name of the programming language in the array. This is a sequential call as we await each call before logging the title of the first question.
 
@@ -163,7 +163,7 @@ In the following section, we will get the same output by running the requests co
 
 ### Call StackOverflow API concurrently with Promise.all
 
-As we saw, the sequential execution was not fast as such taking 8 seconds to call 10 APIs, now we will call all the 10 APIs concurrently with Promise.all. This is a good practical use case for JavaScipt Promise.all function. The code which will do the same thing but with Promise.all is as follows:
+As we saw, the sequential execution was not fast as such taking 8 seconds to call 10 APIs, now we will call all the 10 APIs concurrently with Promise.all. This is a good practical use case for the JavaScript Promise.all function. The code which will do the same thing but with Promise.all is as follows:
 
 ```javascript
 const axios = require('axios');
@@ -216,10 +216,10 @@ function getAxiosWithLogs() {
 
 We will name this file `concurrent-requests.js` and the code does the following things:
 
-* Similar to the above sequential call, we first define the StackExchnage API endpoint without the keyword as a const.
+* Similar to the above sequential call, we first define the StackExchange API endpoint without the keyword as a const.
 * Then, we declare the terms which is an array of 10 programming languages’ names.
 * After that we use the same Axios with logs that will log the request start time as well as the time taken for each API call
-* At line 10-13 where we do `terms.map` is where the main difference starts, here we are looping through the terms array with a `map` but we are returning a promise with axiosWithLogs.get as there is no await before the call it just has a Promise object in a pending state.
+* At lines 10-13 where we do `terms.map` is where the main difference starts, here we are looping through the terms array with a `map` but we are returning a promise with axiosWithLogs.get as there is no await before the call it just has a Promise object in a pending state.
 * In the try-catch block, we use JavaScript Promise.all with the array of promises and await on it as it returns a Promise. This will fire up all the 10 API calls concurrently possibly within 5 milliseconds and will take as long as the slowest promise to be resolved.
 * Once the responses are there which might be a maximum of 1.2 seconds (from our previous experience) it will loop through the response and similar to the above example log the first question’s title.
 * Same as above if there is an error it will log the error and the `getAxiosWithLogs` function is exactly the same as above.
@@ -233,20 +233,20 @@ Now when we run this example with `time node concurrent-request.js`, it shows th
 
 </center>
 
-As we can see, the same output now is achieved in 1.03 seconds. All the 10 requests were started within 2 milliseconds and the aggregated promise would have been resolved in 986 ms the call for `python` took the longest. After that date was fetched in 986 ms printing it took basically no time and the whole script was done in just 1.039 seconds.
+As we can see, the same output now is achieved in 1.03 seconds. All the 10 requests were started within 2 milliseconds and the aggregated promise would have been resolved in 986 ms; the call for `python` took the longest. After that data was fetched in 986 ms printing it took basically no time and the whole script was done in just 1.039 seconds.
 
-> It is like 8 times faster now with the concurrent requests possible with Promise.all. The concurrent requests took 1.039 seconds in total compared to  8.067 seconds with the sequential requests.
+> It is like 8 times faster now with the concurrent requests possible with Promise.all. The concurrent requests took 1.039 seconds in total compared to 8.067 seconds with the sequential requests.
 
 The main caveat here is when working with external resources they will have a rate limit and if our app sends too many requests in a very short amount of time (say 10 milliseconds or even 1 second) the request will come back with HTTP 429 - Too many requests. Depending on the API they might even block your App’s IP address.
 
-> Even if it is an internal resource like a database, it might run out of connection because one app is almost trying to DDOS the database with too many requests in a short amount of time.
+> Even if it is an internal resource like a database, it might run out of connections because one app is almost trying to DDOS the database with too many requests in a short amount of time.
 
- As a software engineer, you should be aware of what you are doing and what repercussions it can bring. Use Promise.all or Promise.allSettled wisely and in the right situation than abusing it which will also cause more issues than a solution.
+As a software engineer, you should be aware of what you are doing and what repercussions it can bring. Use Promise.all or Promise.allSettled wisely and in the right situation rather than abusing it which will also cause more issues than a solution.
 
 All of the above code is available as [pull request](https://github.com/geshan/javascript-promise-all/pull/2) and an [open-source repository](https://github.com/geshan/javascript-promise-all/) on GitHub for your reference.
 
-You can also run multiple NPM commands simultenously like Promise.all with the [NPM concurrently](/blog/2022/09/npm-concurrently/) package. It is doing a similar thing but from the CLI level.
+You can also run multiple NPM commands simultaneously like Promise.all with the [NPM concurrently](/blog/2022/09/npm-concurrently/) package. It is doing a similar thing but from the CLI level.
 
 ## Conclusion
 
-We saw how to use `JavaScript Promise.all` to speed up the fetching time for data from external  API. It can also be used with internal resources or function in other files but be careful that running multiple things concurrently can be an issue for external as well as internal resources.
+We saw how to use `JavaScript Promise.all` to speed up the fetching time for data from an external API. It can also be used with internal resources or functions in other files but be careful that running multiple things concurrently can be an issue for external as well as internal resources.

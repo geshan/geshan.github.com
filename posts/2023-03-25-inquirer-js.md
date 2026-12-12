@@ -12,11 +12,11 @@ pagetitle: A step-by-step guide to using Inquirer.js for creating a CLI app in N
 description: In this step-by-step tutorial learn how to use Inquirer.js to create a simple yet complete CLI app using Node.js.
 keywords: inquirer js, inquirer, npm inquirer
 ---
-Inquirer.js is a useful NPM package to create Command Line Interface (CLI) apps with Node.js. You can make interactive interfaces by using Inquirer with questions of type option, list, checkbox, input, etc. This makes the CLI application built in Node.js with Inquirer.js useful. In this guide, you will learn how to create a basic CLI app in Node.js with Inquirer.js, let’s get started!
+Inquirer.js is a useful NPM package to create Command Line Interface (CLI) apps with Node.js. You can make interactive interfaces by using Inquirer with questions of type option, list, checkbox, input, etc. This makes the CLI application built in Node.js with Inquirer.js useful. In this guide, you will learn how to create a basic CLI app in Node.js with Inquirer.js. Let’s get started!
 
 <!-- more -->
 
-<img class="center" loading="lazy" src="/images/inquirer-js/01inquirer-js.jpg" title="Learn how to use Inquirer.js to bulid CLI apps in Node.js" alt="Learn how to use Inquirer.js to bulid CLI apps in Node.js">
+<img class="center" loading="lazy" src="/images/inquirer-js/01inquirer-js.jpg" title="Learn how to use Inquirer.js to build CLI apps in Node.js" alt="Learn how to use Inquirer.js to build CLI apps in Node.js">
 
 ## Table of contents
 
@@ -37,7 +37,7 @@ For this tutorial, you will create a command line application that will ask for 
 
 <img class="center" loading="lazy" src="/images/inquirer-js/02inquirer-js-app-demo.gif" title="Running CLI app built with Inquirer.js in Node.js" alt="Running CLI app built with Inquirer.js in Node.js">
 
-This is not a simple listing of the options avaiable in Inquirer.js. So get ready to build a simple yet complete and useful CLI app using Inquirer.js.
+This is not a simple listing of the options available in Inquirer.js. So get ready to build a simple yet complete and useful CLI app using Inquirer.js.
 
 ### Prerequisites
 
@@ -69,7 +69,7 @@ The above command will initialize the project as an NPM project and the `-y` fla
 
 ### Install inquirer.js and Axios
 
-To build your basic but useful command line interface application with Node.js, you will install two packages. Those two NPM packages are [Inquirer.js](https://github.com/SBoudrias/Inquirer.js) and Axios. You will use Inquirer to get the input from the user over the CLI. Axios will be used to do GET requests to the API that guess the gender and nationalities of the given first name.
+To build your basic but useful command line interface application with Node.js, you will install two packages. Those two NPM packages are [Inquirer.js](https://github.com/SBoudrias/Inquirer.js) and Axios. You will use Inquirer to get the input from the user over the CLI. Axios will be used to do GET requests to the APIs that guess the gender and nationalities of the given first name.
 
 To install both packages you can execute:
 
@@ -81,7 +81,7 @@ This will install both packages and add them to the package.json file too. Next,
 
 ### Code to get the first name
 
-Now as you have the necessary package installed and available for use, the next part is to write code to get the first name and operations the user wants to perform. To do this using Inquirer.js with validation you will write the code as seen below:
+Now as you have the necessary packages installed and available for use, the next part is to write code to get the first name and operations the user wants to perform. To do this using Inquirer.js with validation you will write the code as seen below:
 
 ```js
 import inquirer from 'inquirer';
@@ -136,7 +136,7 @@ In this IIFE, the `getAnswers` function is called with the `await` keyword as it
 
 The main part of this file is in the `getAnswers` function. It starts by returning the result of an `inquirer.prompt` that returns a [promise](https://github.com/SBoudrias/Inquirer.js/#inquirerpromptquestions-answers---promise). With the `prompt` method you can pass an array of questions and get back the answers object with the answer for each question. For this particular app, you are passing two questions, the first one to ask for the first name and the second one to ask for the operations to perform. 
 
-The first name is a regular input field where the user can type in an answer. The important part is you are using a `validate` function to make sure that the first name is between 3 and 20 characters. Other checks could have been done here like the first name cannot be numeric. Another feature you have used is the `filter` function that filters the value sent in by the user. The filter function here trims out any spaces before or after the answer, this means if the user input `    liam    ` it will result in `liam` trimming the spaces entered by the user before and after the input.
+The first name is a regular input field where the user can type in an answer. The important part is you are using a `validate` function to make sure that the first name is between 3 and 20 characters. Other checks could have been done here like the first name cannot be numeric. Another feature you have used is the `filter` function that filters the value sent in by the user. The filter function here trims out any spaces before or after the answer. This means if the user inputs `    liam    ` it will result in `liam` trimming the spaces entered by the user before and after the input.
 
 Next, you are asking the user for the choice of `gender` and/or `nationality`. Hence the choices option is used with two values accordingly. The `validate` function in this question makes sure that at least one of the two options is selected before going on. If you do not select any option the app will look like the below:
 
@@ -170,7 +170,7 @@ async function guessNationality(firstName) {
 
 There are two functions in the above code block. The first one is `guessGender` which calls the `genderize.io` API passing the first name to guess the gender. It uses the [Axios](https://axios-http.com/) package to make the HTTP Get call. Axios is a popular promise-based HTTP client that can be used in both Node.js and the browser. To make this call more resilient you can use [Axios Timeout](/blog/2022/11/axios-timeout/) too. From the response body, it plucks out the `gender` and the `probability` using destructuring to use it in the log to print out the guessed gender of the given first name with its probability. The `toFixed` method is used in the log to show an output like `95.74%` in place of `95.7537437%`.
 
-Next, you have coded the `guessNationality` function that does a similar thing by doing an HTTP Get call on the `nationalize.io` API using Axios. This API returns an array of countries with its probability for nationality. From this list, as it is sorted with the highest probability first, you pick the first country and print its `id` (which is the ISO2 code) and the probability with a `toFixed` formatting. In the next section, you will join up the above two code pieces to have a fully functioning CLI application to get the first name and guess the gender and/or nationality of that first name.
+Next, you have coded the `guessNationality` function that does a similar thing by doing an HTTP Get call on the `nationalize.io` API using Axios. This API returns an array of countries with their probability for nationality. From this list, as it is sorted with the highest probability first, you pick the first country and print its `id` (which is the ISO2 code) and the probability with a `toFixed` formatting. In the next section, you will join up the above two code pieces to have a fully functioning CLI application to get the first name and guess the gender and/or nationality of that first name.
 
 ### Sew up everything together
 
@@ -260,7 +260,7 @@ You can run the final code by executing `node index.js` which will look like the
 
 <img class="center" loading="lazy" src="/images/inquirer-js/02inquirer-js-app-demo.gif" title="Running CLI app built with Inquirer.js in Node.js" alt="Running CLI app built with Inquirer.js in Node.js">
 
-Hurray! You have built a running CLI application in Node.js using Inquirer.js and also used important features of the library like validation and filter in the process. You can run multiple commands with [NPM concurrently](/blog/2022/09/npm-concurrently/) or try [JavaScript Promise all](/blog/2022/07/javascript-promise-all/) for a similar effect programatically.
+Hurray! You have built a running CLI application in Node.js using Inquirer.js and also used important features of the library like validation and filter in the process. You can run multiple commands with [NPM concurrently](/blog/2022/09/npm-concurrently/) or try [JavaScript Promise all](/blog/2022/07/javascript-promise-all/) for a similar effect programmatically.
 
 You might not know that Inquirer.js is one of the most popular Node.js NPM libraries to build CLI apps much more used than the native [Node.js readline](/blog/2022/03/nodejs-readline/), that is what you will find out next. 
 
@@ -274,7 +274,7 @@ It was created 10 years ago and has over 17.6K stars. It is not as popular as [c
 
 ## Inquirer.js plugins
 
-Inquirer.js has a plugin-enabled architecture and there are many [plugins](https://github.com/SBoudrias/Inquirer.js#plugins) available. For instance, you could make the output colorful using the [NPM chalk] package pipe [plugin](https://github.com/LitoMore/inquirer-chalk-pipe) with Inquirer. Similarly, you could also use make use of the [auto complete](https://github.com/mokkabonna/inquirer-autocomplete-prompt), [data time](https://github.com/DerekTBrown/inquirer-datepicker-prompt) and even [emoji](https://github.com/tannerntannern/inquirer-emoji) plugins.
+Inquirer.js has a plugin-enabled architecture and there are many [plugins](https://github.com/SBoudrias/Inquirer.js#plugins) available. For instance, you could make the output colorful using the [NPM chalk] package pipe [plugin](https://github.com/LitoMore/inquirer-chalk-pipe) with Inquirer. Similarly, you could also make use of the [auto complete](https://github.com/mokkabonna/inquirer-autocomplete-prompt), [date time](https://github.com/DerekTBrown/inquirer-datepicker-prompt) and even [emoji](https://github.com/tannerntannern/inquirer-emoji) plugins.
 
 The plugins ecosystem makes Inquirer.js a more interesting option in comparison to other options.
 

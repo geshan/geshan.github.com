@@ -28,13 +28,13 @@ Both Docker and Node.js have risen in popularity in the past 5 years. Running No
 2.  [Node.js on Docker with high scalability](#node.js-on-docker-with-high-scalability)
 3.  [Assumptions for Docker with Node.js](#assumptions-for-docker-with-node.js)
 4.  [Steps](#steps)
-    1.  [Setup express with express-generator](#1.-setup-express-with-express-generator)
+    1.  [Set up Express with express-generator](#1.-set-up-express-with-express-generator)
         1.  [1.1 Use express-generator to scaffold the app](#1.1-use-express-generator-to-scaffold-the-app)
         2.  [1.2 Edit the index to see the changes](#1.2-edit-the-index-to-see-the-changes)
         3.  [1.3 Add nodemon to monitor changes and reload](#1.3-add-nodemon-to-monitor-changes-and-reload)
     2.  [Use Node.js on Docker](#2.-use-node.js-on-docker)
         1.  [2.1 Simple docker file for local Node.js docker development](#2.1-simple-docker-file-for-local-node.js-docker-development)
-        2.  [2.2 Multi-stage docker file to support Nodejs docker in production](#2.2-multi-stage-docker-file-to-support-nodejs-docker-in-production)
+        2.  [2.2 Multi-stage docker file to support Node.js docker in production](#2.2-multi-stage-docker-file-to-support-node.js-docker-in-production)
     3.  [Node.js Docker made better with docker-compose](#3.-node.js-docker-made-better-with-docker-compose)
         1.  [3.1 Build the Node.js docker-compose with dev target](#3.1-build-the-node.js-docker-compose-with-dev-target)
         2.  [3.2 Run the Docker with Node.js using docker compose up](#3.2-run-the-docker-with-node.js-using-docker-compose-up)
@@ -56,12 +56,12 @@ Docker is used by 35% of all respondents and 39.2% of professional developers. I
 
 ## Node.js on Docker with high scalability
 
-Node.js was initially released in 2009. It has been used for high traffic web applications by big companies like [Paypal](http://highscalability.com/blog/2013/12/11/using-nodejs-paypal-doubles-rps-lowers-latency-with-fewer-de.html), [Netflix](https://netflixtechblog.com/making-netflix-com-faster-f95d15f2e972), [Ebay](https://tech.ebayinc.com/engineering/how-we-built-ebays-first-node-js-application/), and [LinkedIn](http://highscalability.com/blog/2012/10/4/linkedin-moved-from-rails-to-node-27-servers-cut-and-up-to-2.html) to name a few. It has surely been battle-tested in the past 10 years and has proven its mettle. 
-It also works well with a big team where [Spotify](https://blog.risingstack.com/how-enterprises-benefit-from-microservices-architectures/#spotifybuildsflawlessuserexperiencewithmicroservices) is an example. It was used by 90 teams and 600 developers at Spotify. As per [W3tech](https://w3techs.com/technologies/details/ws-nodejs), 1% of websites use Node.js.
+Node.js was initially released in 2009. It has been used for high traffic web applications by big companies like [PayPal](http://highscalability.com/blog/2013/12/11/using-nodejs-paypal-doubles-rps-lowers-latency-with-fewer-de.html), [Netflix](https://netflixtechblog.com/making-netflix-com-faster-f95d15f2e972), [eBay](https://tech.ebayinc.com/engineering/how-we-built-ebays-first-node-js-application/), and [LinkedIn](http://highscalability.com/blog/2012/10/4/linkedin-moved-from-rails-to-node-27-servers-cut-and-up-to-2.html) to name a few. It has surely been battle-tested in the past 10 years and has proven its mettle. 
+It also works well with a big team where [Spotify](https://blog.risingstack.com/how-enterprises-benefit-from-microservices-architectures/#spotifybuildsflawlessuserexperiencewithmicroservices) is an example. It was used by 90 teams and 600 developers at Spotify. As per [W3Tech](https://w3techs.com/technologies/details/ws-nodejs), 1% of websites use Node.js.
 
-> 1% of the websites tracked by W3tech might seem a small number, but Node.js is popular in websites with high traffic as mentioned above.
+> 1% of the websites tracked by W3Tech might seem a small number, but Node.js is popular in websites with high traffic as mentioned above.
 
-With high [software scalability](/blog/2020/12/software-scalability/) in the picture, it becomes a lot easier to scale the application horizontally with Docker and Kubernetes. We can say thet, using Docker with Node.js enables high scalability.
+With high [software scalability](/blog/2020/12/software-scalability/) in the picture, it becomes a lot easier to scale the application horizontally with Docker and Kubernetes. We can say that using Docker with Node.js enables high scalability.
 
 ## Assumptions for Docker with Node.js
 
@@ -74,7 +74,7 @@ With high [software scalability](/blog/2020/12/software-scalability/) in the pic
 
 Let’s dive deeper into step-by-step details of this tutorial on how to run a Node.js express demo application on docker with docker-compose.
 
-### 1. Setup express with express-generator
+### 1. Set up Express with express-generator
 
 As the first step, it is time to set up a bare-bones Node.js express application. To generate the express js application we will use the [express application generator](https://expressjs.com/en/starter/generator.html).
 
@@ -116,7 +116,7 @@ You can edit the page to say something different like `Express on Docker` and `L
 
 It shows up on the browser like below:
 
-<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/05express-output-changes.jpg" title="Express code changes on the browser" alt="Code changes of Node.js express refected onn the browser">
+<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/05express-output-changes.jpg" title="Express code changes on the browser" alt="Code changes of Node.js express reflected on the browser">
 
 #### 1.3 Add nodemon to monitor changes and reload
 
@@ -131,11 +131,11 @@ After you run your application index (`bin/www` in this case) with [nodemon](/bl
 
 <img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/06run-express-with-nodemon.jpg" title="Run Express with nodemon" alt="Running Node.js express with nodemon">
 
-At this stage, you have the generated Node.js express app running. It can also be run with nodemon to restart the Node.js server on every file save. Next stage is to use Node.js on docker. 
+At this stage, you have the generated Node.js express app running. It can also be run with nodemon to restart the Node.js server on every file save. The next stage is to use Node.js on Docker. 
 
 ### 2. Use Node.js on Docker
 
-To use Node.js on Docker, we will start with a `Dockerfile`. As per the [Docker’s](https://docs.docker.com/engine/reference/builder/) official website:
+To use Node.js on Docker, we will start with a `Dockerfile`. As per [Docker’s](https://docs.docker.com/engine/reference/builder/) official website:
 
 > A Dockerfile is a text document that contains all the commands a user could call on the command line to assemble an image. Using docker build users can create an automated build that executes several command-line instructions in succession.
 
@@ -165,7 +165,7 @@ The dockerfile is simple. It is:
 * We first copy package.json and lock file to the WORKDIR `/src` to exploit docker’s build caching
 * Then we run `npm install --production` to get only the needed application dependencies from npm
 * After that our application code is copied to `/src`
-* Consequently the port is exposed and command to star the server is executed
+* Consequently the port is exposed and the command to start the server is executed
 
 With good use of Docker caching and BUILDKIT you can get [faster docker builds](/blog/2020/10/docker-build-example-faster-docker-build/). To build the above dockerfile to a Node.js docker image execute the following:
 
@@ -188,7 +188,7 @@ In the above command:
 * `--rm` is used to remove the container when it is stopped
 * `--name` is used to name the container running Node.js on docker, it will be used later to see logs and stop the container 
 * `-d` is used to detach the container process sending it in the background
-* `-p 3000:3000` means the local post 3000 is mapped to container port 3000
+* `-p 3000:3000` means the local port 3000 is mapped to container port 3000
 
 Now to know the container is running, run the following command:
 
@@ -216,11 +216,11 @@ docker stop nodejs_express
 
 Below is a recap of running the docker container, viewing logs and stopping it:
 
-<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/08docker-run-simple.jpg" title="Docker run logs and stop" alt="Ouptut of docker run with logs and later stopping it">
+<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/08docker-run-simple.jpg" title="Docker run logs and stop" alt="Output of docker run with logs and later stopping it">
 
 This above simple dockerfile is also available as a [pull request](https://github.com/geshan/express-app/pull/3/files) for your convenience. At this juncture, we can proceed to make the Node.js dockerfile even better with [multi-stage docker build](/blog/2019/11/how-to-use-docker-multi-stage-build/).
 
-#### 2.2 Multi-stage docker file to support Nodejs docker in production
+#### 2.2 Multi-stage docker file to support Node.js docker in production
 
 We will create 3 stages from the above simple dockerfile. The stages will be as follows:
 
@@ -258,17 +258,17 @@ DOCKER_BUILDKIT=1 docker build --target=dev -t nodejs-express-docker-multi-stage
 
 The addition here in this `docker build` command compared to the above one is the inclusion of `--target=dev`. It tells docker to build the `dev` stage not `production`. If you want to build this multi-stage docker file for Node.js on docker use `--target=production` and it will create a docker image optimized for production.
 
-To run the Node.js docker image and attach to its logs, you can run the following comamnd:
+To run the Node.js docker image and attach to its logs, you can run the following command:
 
 ``` bash
 docker run --rm --name nodejs_express_ms -d -p 3000:3000 -v "$(pwd)":/src nodejs-express-docker-multi-stage && docker logs -f nodejs_express_ms
 ```
 
-The main difference here from the above [docker run command](/blog/2022/05/docker-commands/#docker-run) for Node.js with Docker is `-v "$(pwd)":/src`. As we want the server to restart on every file change the current directory is mounted on the docker container’s work dir. With this on each change the sever will restart for Node.js on docker. 
+The main difference here from the above [docker run command](/blog/2022/05/docker-commands/#docker-run) for Node.js with Docker is `-v "$(pwd)":/src`. As we want the server to restart on every file change the current directory is mounted on the docker container’s work dir. With this on each change the server will restart for Node.js on docker. 
 
-The mulit-stage dockerfile for docker with Node.js can be found in this [pull request](https://github.com/geshan/express-app/pull/4/files). Below is a quick recap of the commands for Node.js docker multi-stage build:
+The multi-stage dockerfile for docker with Node.js can be found in this [pull request](https://github.com/geshan/express-app/pull/4/files). Below is a quick recap of the commands for Node.js docker multi-stage build:
 
-<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/09docker-run-multi-stage.jpg" title="Docker run logs and stop with multi-stage" alt="Ouptut of docker run with logs and later stopping it for multi-stage Docker with Node.js">
+<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/09docker-run-multi-stage.jpg" title="Docker run logs and stop with multi-stage" alt="Output of docker run with logs and later stopping it for multi-stage Docker with Node.js">
 
 ### 3. Node.js Docker made better with docker-compose
 
@@ -278,13 +278,13 @@ As seen, we had to run long commands like below:
 docker run --rm --name nodejs_express_ms -d -p 3000:3000 -v "$(pwd)":/src nodejs-express-docker-multi-stage 
 ```
 
-It was not easy, to say the least. Stopping the running contianer also needed another `docker stop` command. The solution to these issue is using docker-compose with Node.js on docker. Docker compose can be used effectively to sew up multiple services like a database with the applicaiton Node.js docker container.
+It was not easy, to say the least. Stopping the running container also needed another `docker stop` command. The solution to these issues is using docker-compose with Node.js on docker. Docker compose can be used effectively to sew up multiple services like a database with the application Node.js docker container.
 
-With docker-compose you can get the application running with just as single commands, `docker compose up`. It will build the containers if they are not built and run them for you. Next, we will see how to do it.
+With docker-compose you can get the application running with just a single command, `docker compose up`. It will build the containers if they are not built and run them for you. Next, we will see how to do it.
 
 #### 3.1 Build the Node.js docker-compose with dev target
 
-To being with, below is the docker-compose.yml file that can run the applicaiton on docker with Node.js using docker-compose:
+To begin with, below is the docker-compose.yml file that can run the application on docker with Node.js using docker-compose:
 
 ``` bash
 version: '3.8'
@@ -307,33 +307,32 @@ The docker compose file has some parts to understand:
 * The version is latest at `3.8`
 * In services, the web service has `target:dev` being sent so that we build only for the dev stage not production
 * The current directory `.` is mounted to the docker container at `/src` so the changes will be reflected in the container too.
-* We changed the `npm start` command in the Docker with Node.js to use `nodemon` as we wil use docker compose only for development.
-* We pass in only one environment variable `NODE_ENV` as `dev` other environment variables for instance database credentials can also be passed in as environment variables. In this tutorial, you can learn more about [docker compose environment varaibles](/blog/2023/08/docker-compose-environment-variables/) and ways to pass it.
+* We changed the `npm start` command in the Docker with Node.js to use `nodemon` as we will use docker compose only for development.
+* We pass in only one environment variable `NODE_ENV` as `dev`; other environment variables, for instance database credentials, can also be passed in as environment variables. In this tutorial, you can learn more about [docker compose environment variables](/blog/2023/08/docker-compose-environment-variables/) and ways to pass them.
 
-We will be using `BUILDKIT` to build docker containers with docker-compose too. To use BUILKIT with docker-compose while building the docker container we can execute the command below:
+We will be using `BUILDKIT` to build docker containers with docker-compose too. To use BUILDKIT with docker-compose while building the docker container we can execute the command below:
 
 ``` bash
 COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build
 ```
 
-Here you see the output of the docker-compose build for docker with Node.js with BUILKIT in action:
+Here you see the output of the docker-compose build for docker with Node.js with BUILDKIT in action:
 
-<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/10nodejs-docker-compose-build.jpg" title="Node.js Docker compose build with build kit" alt="Ouptut of docker bulid with multi-stage docker file using buildkit">
+<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/10nodejs-docker-compose-build.jpg" title="Node.js Docker compose build with build kit" alt="Output of docker build with multi-stage docker file using buildkit">
 
 #### 3.2 Run the Docker with Node.js using docker compose up
 
-After the containers are built it can be easily run with `docker-compose up`.
-After the Node.js docker containers are built, it can be run with `docker-compose up` like below:
+After the Node.js docker containers are built, they can be run with `docker-compose up` like below:
 
-<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/11nodejs-docker-compose-up.jpg" title="Node.js Docker compose up" alt="Ouptut of Node.js docker compoase up and logs">
+<img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/11nodejs-docker-compose-up.jpg" title="Node.js Docker compose up" alt="Output of Node.js docker compose up and logs">
 
-The changes for docker-compose addition is in this [pull request](https://github.com/geshan/express-app/pull/5/files). This is how you can run Node.js on Docker which works very well for Developing as well as putting the containers in production environment.
+The changes for docker-compose addition are in this [pull request](https://github.com/geshan/express-app/pull/5/files). This is how you can run Node.js on Docker which works very well for developing as well as putting the containers in a production environment.
 
 ## TLDR; Give me a quick run down
 
-All the code is in a public [github repository](https://github.com/geshan/express-app). You can run the following commands to get started quickly:
+All the code is in a public [GitHub repository](https://github.com/geshan/express-app). You can run the following commands to get started quickly:
 
-1. Given you have git setup correctly, clone the repo with: `git clone git@github.com:geshan/express-app.git`
+1. Given you have git set up correctly, clone the repo with: `git clone git@github.com:geshan/express-app.git`
 1. Then execute `cd express-app`
 1. After that run `COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build`, wait for build to finish.
 1. Consequently execute: `docker-compose up`, wait for some time to see `nodemon starting...` on your console.
@@ -342,15 +341,15 @@ All the code is in a public [github repository](https://github.com/geshan/expres
 
 <img class="center" loading="lazy" src="/images/nodejs-docker-docker-compose/05express-output-changes.jpg" title="Node.js Express code on the browser with docker and docker compose" alt="Node.js Express code on the browser with docker and docker compose">
 
-Enjoy! Now you can reverse engineer the `Dockerfile` and `docker-compose.yml` file. If you have any questions, search for specific thing like say `target` in this post.
+Enjoy! Now you can reverse engineer the `Dockerfile` and `docker-compose.yml` file. If you have any questions, search for a specific thing like say `target` in this post.
 
 ## Considerations
 
 There are some considerations you should be aware of:
 
-1. In my expreience, containers on production is run with an orcherstrator like Kubernetes. I believe Docker Swarm (and docker compose) in produciton have lost the race by now.
+1. In my experience, containers in production are run with an orchestrator like Kubernetes. I believe Docker Swarm (and docker compose) in production have lost the race by now.
 1. It is best to use Docker build caching and BUILDKIT for faster builds.
-1. Docker compose makes it easier to use multiple dependency on development environment. For exmaple if you application depends on MySQL and Redis it can be easily put together in the `docker-compose,yml` file.
+1. Docker compose makes it easier to use multiple dependencies in a development environment. For example, if your application depends on MySQL and Redis it can be easily put together in the `docker-compose,yml` file.
 
 ## Conclusion
 

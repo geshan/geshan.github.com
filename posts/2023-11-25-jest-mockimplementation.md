@@ -20,27 +20,27 @@ Jest Mock Implementation is a technique that lets you replace the internal logic
 ## Table of contents
 
 * [Jest Mock implementation an intro](#jest-mock-implementation-an-intro)
-* [When to use Jest mockImlementation](#when-to-use-jest-mockimlementation)
+* [When to use Jest mockImplementation](#when-to-use-jest-mockimplementation)
 * [How to use mockImplementation with Jest](#how-to-use-mockimplementation-with-jest)
     * [Example with Process exit and console](#example-with-process-exit-and-console)
-    * [Tests using Jest mockImplenentation.](#tests-using-jest-mockimplenentation.)
+    * [Tests using Jest mockImplementation.](#tests-using-jest-mockimplementation.)
 * [Conclusion](#conclusion)
 
 ## Jest Mock implementation an intro
 
 [Jest mockImplementation](https://jestjs.io/docs/mock-function-api#mockfnmockimplementationfn) enables developers to replace the original implementation of a function with a mock function, allowing them to control the function's behavior and verify specific interactions. This technique proves particularly beneficial when testing code that interacts with external dependencies, such as APIs, databases, or filesystem operations.
 
-Jest mockIementaiton accepts a function that will replace the real implementation. You can also use [Jest mockimplemantationOnce](https://jestjs.io/docs/mock-function-api#mockfnmockimplementationoncefn) to only mock the implementation once. For example,  if the same function is called three times you can call `mockFn.mockImplemenationOnce` two times to get the mock result and the last call and execute the real function. You will see this in the example in the later section. In the next part, you will learn when to use Jest mockImplementaiton.
+Jest mockImplementation accepts a function that will replace the real implementation. You can also use [Jest mockImplementationOnce](https://jestjs.io/docs/mock-function-api#mockfnmockimplementationoncefn) to only mock the implementation once. For example, if the same function is called three times you can call `mockFn.mockImplemenationOnce` two times to get the mock result and the last call will execute the real function. You will see this in the example in the later section. In the next part, you will learn when to use Jest mockImplementation.
 
-## When to use Jest mockImlementation
+## When to use Jest mockImplementation
 
 Jest mockImplementation can be used in multiple scenarios, it is especially useful when used with [Jest spyOn](https://www.meticulous.ai/blog/how-to-use-jest-spyon). Still, there are other useful scenarios when mockImplementation can be used.
 
-Without going into much detail, Jest mockImplentation is practical when you want to mock and test internal or external dependencies (like Axios), simulate error conditions, and test for the specific error case (like an API returning a 404 for instance). It is also handy to control the function output as needed and also isolate the system under test. In the next section, you will learn about how to use Jest mockImplenentation and Jest mockImplementationOnce with an example script that guesses Nationality from a given name.
+Without going into much detail, Jest mockImplementation is practical when you want to mock and test internal or external dependencies (like Axios), simulate error conditions, and test for the specific error case (like an API returning a 404 for instance). It is also handy to control the function output as needed and also isolate the system under test. In the next section, you will learn about how to use Jest mockImplementation and Jest mockImplementationOnce with an example script that guesses Nationality from a given name.
 
 ## How to use mockImplementation with Jest
 
-As mentioned there are multiple use cases of Jest mockImplemenation. It can be used to do basic mocking, mocking modules, mocking promises, etc. For this tutorial, you will see a simple yet useful example where given a name the script will guess the nationalities of the name with a probability percentage.
+As mentioned there are multiple use cases of Jest mockImplementation. It can be used to do basic mocking, mocking modules, mocking promises, etc. For this tutorial, you will see a simple yet useful example where given a name the script will guess the nationalities of the name with a probability percentage.
 
 To achieve this, you will use the [Nationalize.io API](https://nationalize.io/#overview) to send in the name and get back the percent probability of the nationalities. Technically you will use Node.js 20.x (to use top level await) and utilize the [Axios](https://axios-http.com/) library to make the HTTP calls and of course, [Jest](https://jestjs.io/) for unit testing. Let’s go ahead!
 
@@ -65,17 +65,17 @@ export async function guessNationalities(name) {
 }
 ```
 
-It is a simple script that imports Axios, then in the async function called `guessNationalites` takes in the name to guess the nationalities for. After that in the try block it sends a request to the Nationalize API with the name and if the country data is received loops through it and shows the output in the console. Then it also console logs `Done!`.
+It is a simple script that imports Axios, then the async function called `guessNationalites` takes in the name to guess the nationalities for. After that in the try block it sends a request to the Nationalize API with the name and if the country data is received loops through it and shows the output in the console. Then it also console logs `Done!`.
 
-In case of any error, it will jump to the catch section and log the error then exit the process with an exit code of 1. By default for successful execution, the [exit code](https://www.cyberciti.biz/faq/linux-bash-exit-status-set-exit-statusin-bash/) is 0. This is how it looks like when executed with the name `john`.
+In case of any error, it will jump to the catch section and log the error then exit the process with an exit code of 1. By default for successful execution, the [exit code](https://www.cyberciti.biz/faq/linux-bash-exit-status-set-exit-statusin-bash/) is 0. This is what it looks like when executed with the name `john`.
 
 <img class="center" src="/images/jest-mockimplementation/02jest-mockimplementation-run.jpg" title="Jest mock implementation example run for name and nationalities guesser script" alt="Jest mock implementation example run for name and nationalities guesser script">
 
 So the API responds with `john` is 7.5% Irish, 5.5% Kenyan, 4.9% British and other nationalities. Next you will learn about the test for the above script.
 
-### Tests using Jest mockImplenentation.
+### Tests using Jest mockImplementation.
 
-You can write test ([tests/nationalityGuesser.spec.js](https://github.com/geshan/jest-mockImplementation/blob/master/test/nationalityGuesser.spec.js)) for the above file which will look like the below:
+You can write tests ([tests/nationalityGuesser.spec.js](https://github.com/geshan/jest-mockImplementation/blob/master/test/nationalityGuesser.spec.js)) for the above file which will look like the below:
 
 ```js
 import { guessNationalities } from '../src/nationalityGuesser.js';
@@ -133,15 +133,15 @@ describe('guessNationalities', () => {
 });
 ```
 
-Let's understand what the test is doing and how Jest mockImlementation is crucial to it. First, you import the module to test that is `nationalityGuesser`. Then you import axios and in the next line mock the whole [module](https://jestjs.io/docs/mock-functions#mocking-modules).
+Let's understand what the test is doing and how Jest mockImplementation is crucial to it. First, you import the module to test that is `nationalityGuesser`. Then you import axios and in the next line mock the whole [module](https://jestjs.io/docs/mock-functions#mocking-modules).
 
 Consequently, you start the `describe` part of the test with the name of the module under test. After that, you add the [Jest beforeEach](/blog/2022/06/jest-beforeeach/) which as the name suggests runs before each test. Here, you call the `jest.ResetAllMocks()` to reset the mocks for each test so that older calls made for previous tests do not affect the current test.
 
-Next, you write the first test that checks `should return the nationality based on the name` which is an async function as await will be used in that test. You set the name to test to be `john`, then spy on the `console.log` method, you add the `mockImplentationOnce` which only mocks the first call to `console.log` the subsequent calls will work as usual and print the message on the real console. This is seen later when you run the test.
+Next, you write the first test that checks `should return the nationality based on the name` which is an async function as await will be used in that test. You set the name to test to be `john`, then spy on the `console.log` method, you add the `mockImplentationOnce` which only mocks the first call to `console.log`. The subsequent calls will work as usual and print the message on the real console. This is seen later when you run the test.
 
 After that, you add a mock response from nationalize API for the name `john` in the `mockResolvedValue` of `axios.get` call. Till this point it is the Arrange part of the [Arrange Act Assert](https://automationpanda.com/2020/07/07/arrange-act-assert-a-pattern-for-writing-good-tests/) pattern followed for good unit tests.
 
-Then, you call the `guessNationalities` function passing `john` with an await. After the act, the asserts start next. First, you assert that `axios.get` is called once and is called with the right string. For this you use [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/) and make sure the right URL of  `https://api.nationalize.io/?name=john` is sent to `axios.get`. Subsequently, you make sure that the `console.log` is called twice and also check that the parameters passed to it on both occasions are as expected.
+Then, you call the `guessNationalities` function passing `john` with an await. After the act, the asserts start next. First, you assert that `axios.get` is called once and is called with the right string. For this you use [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/) and make sure the right URL of `https://api.nationalize.io/?name=john` is sent to `axios.get`. Subsequently, you make sure that the `console.log` is called twice and also check that the parameters passed to it on both occasions are as expected.
 
 You can also run a [single test with jest](https://geshan.com.np/blog/2022/07/jest-run-single-test/) using the `-t` flag like:
 
@@ -166,9 +166,9 @@ Next, you have added a test titled `should handle errors and exit gracefully`. I
 const processExit = jest.spyOn(process, 'exit').mockImplementation(() => { });
 ```
 
-If you do not do this, it will exit the `jest` process and not run the test fully. With this important mock implementation the `process.exit` does nothing, which means the `jest` process completes the test. You can run your test with `npm test` or `npm t` on the root of the project. Which looks like the below:
+If you do not do this, it will exit the `jest` process and not run the test fully. With this important mock implementation the `process.exit` does nothing, which means the `jest` process completes the test. You can run your test with `npm test` or `npm t` on the root of the project, which looks like the below:
 
-<img class="center" src="/images/jest-mockimplementation/04jest-mockimplementation-test-run.jpg" title="Jest mock implementation run all jest test" alt="Jest mock implementation run all jest tests">
+<img class="center" src="/images/jest-mockimplementation/04jest-mockimplementation-test-run.jpg" title="Jest mock implementation run all jest tests" alt="Jest mock implementation run all jest tests">
 
 The other mocks and assertions in this second test are the same as the above one. In place of the `console.log` it mocks the `console.error` as this test case only has an error call and no log calls. If you want to get the code coverage you can run `npm run test:cov`. There you have it, now you know how to use both `mockImplementation` and `mockImplementationOnce` with Jest tests.
 
@@ -176,4 +176,4 @@ The other mocks and assertions in this second test are the same as the above one
 
 Jest Mock Implementation is a powerful tool that enhances the effectiveness of your tests by allowing you to control and isolate specific parts of your code. Knowing when and how to use Jest Mock Implementation is crucial for writing repeatable and reliable tests. By replacing original function implementations with mock functions, developers can verify specific interactions, simulate error conditions, and effectively test code that interacts with external dependencies. 
 
-In this tutorial, you learned what Jest mock implementation is and when to use it. Then you witnessed a full example of how to use it with a script that guesses Nationalities for a given name.  Whether you're a seasoned developer or a beginner, mastering Jest mockImplementation will significantly enhance your testing capabilities and contribute to the creation of high-quality software. Keep testing! 🚀
+In this tutorial, you learned what Jest mock implementation is and when to use it. Then you witnessed a full example of how to use it with a script that guesses Nationalities for a given name. Whether you're a seasoned developer or a beginner, mastering Jest mockImplementation will significantly enhance your testing capabilities and contribute to the creation of high-quality software. Keep testing! 🚀

@@ -46,7 +46,7 @@ Redis, as mentioned, can be used as a cache too. For this post, we will use Redi
 docker run --rm --name test-redis redis:6.2-alpine redis-server --loglevel warning
 ```
 
-The above command will start a container named `test-redis` for the given image version of 6.2-alpine` with the loglevel of warning. It will give the following output:
+The above command will start a container named `test-redis` for the given image version of `6.2-alpine` with the loglevel of warning. It will give the following output:
 
 <img class="center" loading="lazy" src="/images/redis-docker/02redis-docker.jpg" title="Run Redis with just Docker" alt="Run Redis with just Docker">
 
@@ -54,11 +54,11 @@ To run some Redis commands inside the container, we can run `docker exec -it tes
 
 <img class="center" loading="lazy" src="/images/redis-docker/03redis-cli.jpg" title="Execute Redis CLI inside Redis Docker container" alt="Execute Redis CLI inside Redis Docker container">
 
-As seen above we could set some value with the key `test` and get it back. As there are no volumes set or any commands given to persist the keys and values will be lost when the container stops. If you are looking for a Relational database with docker try this tutorial on [PostgreSQL and Docker](/blog/2021/12/docker-postgres/). Next up we will look into running the same version of Redis with docker-compose.
+As seen above we could set some value with the key `test` and get it back. As there are no volumes set or any commands given to persist, the keys and values will be lost when the container stops. If you are looking for a Relational database with docker try this tutorial on [PostgreSQL and Docker](/blog/2021/12/docker-postgres/). Next up we will look into running the same version of Redis with docker-compose.
 
 ## Redis with Docker-compose
 
-To run Redis with Docker-compose including persistence and authentication we will use the docker-compose file named  `docker-compose-redis-only.yml` as seen below:
+To run Redis with Docker-compose including persistence and authentication we will use the docker-compose file named `docker-compose-redis-only.yml` as seen below:
 
 ```bash
 version: '3.8'
@@ -76,9 +76,9 @@ volumes:
     driver: local
 ```
 
-Here in the above docker-compose file, we have defined a service called cache. The cache service will pull the `redis:6.2.alpine` image from Dockerhub. It is set to restart always, if the docker container fails for some reason it will restart. Then, we map the container port `6379` to the local port `6379`. If we aim to run multiple verisons of Redis, we can choose a random port.
+Here in the above docker-compose file, we have defined a service called cache. The cache service will pull the `redis:6.2.alpine` image from Dockerhub. It is set to restart always, if the docker container fails for some reason it will restart. Then, we map the container port `6379` to the local port `6379`. If we aim to run multiple versions of Redis, we can choose a random port.
 
-Consequently, we use a custom `redis-server` command with `--save 20 1` which instructs the server to save 1 or more writes every 20 seconds to disk in case the server restarts. We are using the `--requirepass` parameter to add authentication with the password to read/write data on the Redis server. As we know if this was a production-grade application the password won’t be exposed out. This is being done here because it is only intended for development purposes.
+Consequently, we use a custom `redis-server` command with `--save 20 1` which instructs the server to save 1 or more writes every 20 seconds to disk in case the server restarts. We are using the `--requirepass` parameter to add authentication with the password to read/write data on the Redis server. As we know if this was a production-grade application the password wouldn’t be exposed. This is being done here because it is only intended for development purposes.
 
 Subsequently, we use a volume for the `/data` where any writes will be persisted. It is mapped to a volume called `cache`. This volume is managed as a local driver, you can read more about [Docker volume driver](https://docs.docker.com/storage/volumes/#use-a-volume-driver) if you want.
 
@@ -161,21 +161,21 @@ Refresh this page 2-3 times and go back to the docker-compose console tab, we sh
 
 <img class="center" loading="lazy" src="/images/redis-docker/07redis-docker-fast-response.jpg" title="Much faster response times with Redis Docker" alt="Much faster response times with Redis Docker">
 
-As we can see above the first hit went to the database and it took 328.118 ms to get the quotes for the author `Chris`. All subsequent requests got the request from the Redis cache and it was super fast, responding between 5.7 to 3.48 ms. As the cached content is there for 10 minutes, if we run the `redis-cli` inside the container with the following command:
+As we can see above the first hit went to the database and it took 328.118 ms to get the quotes for the author `Chris`. All subsequent requests got the response from the Redis cache and it was super fast, responding between 5.7 and 3.48 ms. As the cached content is there for 10 minutes, if we run the `redis-cli` inside the container with the following command:
 
 ```bash
 docker exec -it nodejs-posgresql_cache_1 redis-cli -a eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81
 ```
 
-Then we can see the content of the cached key and its value with: `KEYS *` to list all keys. To list the value of the found key we can use `MGET quotes_author_chris_1` it will show us the contents of that particular key as seen below:
+Then we can see the content of the cached key and its value with: `KEYS *` to list all keys. To list the value of the found key we can use `MGET quotes_author_chris_1`. It will show us the contents of that particular key as seen below:
 
 <img class="center" loading="lazy" src="/images/redis-docker/08redis-docker-contents.jpg" title="Contents of the Redis Docker caching API response" alt="Contents of the Redis Docker caching API response">
 
-The PostgreSQL query cache will make things faster for consequent calls but if there are lots (thousands or millions) of rows on the database then the query cache won’t work that great. That is where a key-value cache stored on memory like Redis would be a great performance boost as you can see above. The change done for this tutorial is available as a [pull request](https://github.com/geshan/nodejs-posgresql/pull/27) for your reference. 
+The PostgreSQL query cache will make things faster for consequent calls but if there are lots (thousands or millions) of rows in the database then the query cache won’t work that great. That is where a key-value cache stored in memory like Redis would be a great performance boost as you can see above. The change done for this tutorial is available as a [pull request](https://github.com/geshan/nodejs-posgresql/pull/27) for your reference. 
 
 ## Conclusion
 
-We saw how to use Redis with docker and the with docker-compose. We also added Redis as a cache to an existing Node.js API and witnessed the performance benefits. 
+We saw how to use Redis with docker and then with docker-compose. We also added Redis as a cache to an existing Node.js API and witnessed the performance benefits. 
 
 > I hope this helps you understand how to use Redis in any application with docker and docker-compose without any hassle. 
 

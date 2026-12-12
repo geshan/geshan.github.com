@@ -78,8 +78,8 @@ Use the `docker compose up` command to build the images (if necessary) and start
 * `docker compose build`: Builds or rebuilds your services.
 * `docker compose down`: Stops and removes containers, networks, and volumes.
 * `docker compose ps`: Lists the status of your services.
-* `docker compose logs`: View logs from your services.
-* `docker compose exec`: Execute a command in a running container.
+* `docker compose logs`: Views logs from your services.
+* `docker compose exec`: Executes a command in a running container.
 
 Let’s have a look at the above in action in the next section of this Docker Compose tutorial blog post.
 
@@ -91,7 +91,7 @@ Here's a basic example of a `docker-compose.yml` file for an application with a 
 
 This example defines two services: `api` and `db`. The `api` service builds an image from the `Dockerfile` in the current directory and maps port 3000 of the container to port 3000 of the host machine. It also specifies that it depends on the `db` service, ensuring that the database is initiated to start before the web server.
 
-The `db` service uses the official PostgreSQL image Alpine Linux flavor and sets an environment variable for the user and password. You can find the `docker-compose.yml` file and all the other code of this Node.js application in this [GitHub repository](https://github.com/geshan/nodejs-postgres-docker-compose/tree/master). You can learn more about the `docker-compose.yml` [file](https://github.com/geshan/nodejs-postgres-docker-compose/blob/master/docker-compose.yml) as seen below:
+The `db` service uses the official PostgreSQL image Alpine Linux flavor and sets environment variables for the user and password. You can find the `docker-compose.yml` file and all the other code of this Node.js application in this [GitHub repository](https://github.com/geshan/nodejs-postgres-docker-compose/tree/master). You can learn more about the `docker-compose.yml` [file](https://github.com/geshan/nodejs-postgres-docker-compose/blob/master/docker-compose.yml) as seen below:
 
 ```bash
 version: '3.8'
@@ -133,7 +133,7 @@ volumes:
 
 Let’s look at how the Docker Compose file is structured.
 
-First, `version: '3.8'` - This line specifies the Docker Compose file format version. Then the services needed for the [Node.js Postgres](/blog/2021/01/nodejs-postgresql-tutorial/) docker application with [Postgres and Docker Compose](https://geshan.com.np/blog/2021/12/docker-postgres/) are defined.
+First, `version: '3.8'` - This line specifies the Docker Compose file format version. Then the services needed for the [Node.js Postgres](/blog/2021/01/nodejs-postgresql-tutorial/) Docker application with [Postgres and Docker Compose](https://geshan.com.np/blog/2021/12/docker-postgres/) are defined.
 
 Among them `db` is the first service; this service defines a Postgres database container with:
 
@@ -165,7 +165,7 @@ All you need to do is clone the [repository](https://github.com/geshan/nodejs-po
 
 <img class="center" loading="lazy" src="/images/docker-compose-tutorial/03docker-compose-working.jpg" title="Node.js app with Postgres DB running with docker compose locally" alt="Node.js app with Postgres DB running with docker compose locally">
 
-You see the running app at `http://localhost:3000/quotes` that will look something like the below:
+You can see the running app at `http://localhost:3000/quotes`, which will look something like the below:
 
 <img class="center" loading="lazy" src="/images/docker-compose-tutorial/04nodejs-app-running.jpg" title="Node.js app with Postgres DB running on the browser" alt="Node.js app with Postgres DB running on the browser">
 

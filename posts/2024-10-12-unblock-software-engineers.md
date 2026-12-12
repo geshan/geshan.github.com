@@ -31,15 +31,15 @@ Writing code is a small part of your job as a software engineer. You will also b
 
 ## What to do vs how to do it
 
-For any given feature, what to do and how the feature should work for the customer is always the responsibility of a [product manager](https://www.atlassian.com/agile/product-management/product-manager) (or another product person) in the team. Also, prioritization and what to do now (next sprint) falls under the PM’s duty. Regardless of whether the team is following Agile or not, Scrum or Kanban, how a new feature will behave, and the formula to calculate profit in this scenario are questions a product person in the team is liable to answer.
+For any given feature, what to do and how the feature should work for the customer are always the responsibility of a [product manager](https://www.atlassian.com/agile/product-management/product-manager) (or another product person) in the team. Also, prioritization and what to do now (next sprint) fall under the PM’s duty. Regardless of whether the team is following Agile or not, Scrum or Kanban, how a new feature will behave, and the formula to calculate profit in this scenario are questions a product person in the team is liable to answer.
 
 > As a software engineer, maintain balance in the “what to do” part. You can provide your input here but don’t step on the PM’s foot and start dictating what the software should do.
 
-On the other hand, the engineering team's prerogative is how to do a particular feature from a technical point of view. As a software engineer, you have to decide whether to write a single type of test or three types of tests, and whether to refactor that 500-line file and that 100-liner function. All the technical hows of the feature rest on your shoulders. Be careful here; the feature should be functional, and you should also address the performance and security aspects of that particular feature.
+On the other hand, the engineering team's prerogative is how to do a particular feature from a technical point of view. As a software engineer, you have to decide whether to write a single type of test or three types of tests, and whether to refactor that 500-line file and that 100-line function. All the technical hows of the feature rest on your shoulders. Be careful here; the feature should be functional, and you should also address the performance and security aspects of that particular feature.
 
 ## Software engineers blocked on what to do
 
-It is common for software engineers to pick up a task (usually a ticket on a task management software like Jira) and realize that the task does not have enough context to get started or make any progress. Tasks without enough description are commonplace, and bugs without steps to reproduce are also typical.
+It is common for software engineers to pick up a task (usually a ticket on task management software like Jira) and realize that the task does not have enough context to get started or make any progress. Tasks without enough description are commonplace, and bugs without steps to reproduce are also typical.
 
 As a product manager (or product owner), having a clear [definition of ready](/blog/2018/11/5-signs-that-reveal-your-software-development-process-is-agile-only-on-paper-and-solutions-for-them/#unclear-definition-of-ready-for-development-and-done) for tasks to be worked on is required. Another important aspect is that the definition of ready is followed strictly on almost all tasks. For instance, if the definition of ready means a task will have a user story and technical requirements defined, it is the task of the product team to have it filled in on all the tickets.
 
@@ -47,7 +47,7 @@ As a product manager (or product owner), having a clear [definition of ready](/b
 
 So, how can you, as a product person, unblock the software engineer from taking on a new task or part of a more significant feature? The main thing here is to provide optimal context and examples so that the software engineer has fewer questions and decisions to make. It is better to overcommunicate and provide examples of what to do and how the user will achieve their goals.
 
-A recent example I remember is when we had to calculate the average cost price of shares. The easiest way for me to understand the logic and formula and then convert the formula into code was to ask for a Google sheet where I could see an example. If the PM can add such artifacts beforehand to the task, it would be much easier for the software engineer to get started.
+A recent example I remember is when we had to calculate the average cost price of shares. The easiest way for me to understand the logic and formula and then convert the formula into code was to ask for a Google Sheet where I could see an example. If the PM can add such artifacts beforehand to the task, it would be much easier for the software engineer to get started.
 
 From the engineer’s point of view, it is a balancing act, too. You should be able to ask questions of the relevant people for clarity in order to be a product-minded engineer. On the other hand, the ticket should also have enough context and examples to make your job easier.
 
@@ -67,7 +67,7 @@ The difference is that experienced engineers, with more than a decade of experie
 
 More senior engineers have called me on a board, and the solution comes faster on a board than being tied to a screen. That's where, especially for junior and mid-level engineers, the time you spend on a whiteboard teaches you many things. Architecture-level things, like drawing boxes and arrows between them, are best done collaboratively on a physical whiteboard.
 
-You will also get stuck with technical things in multiple ways; they can be as small as a syntax issue. For instance, you might forget how to use JavaScript's spread syntax `...`. An issue in the library or the framework you use for that project can also block you.  For example, you might need to learn how to do [database transaction](https://typeorm.io/transactions) in TypeORM. You can solve many of these blockages with a quick Google search or by asking an LLM. The more difficult technical blockers are the ones that could be more obvious, as discussed next.
+You will also get stuck with technical things in multiple ways; they can be as small as a syntax issue. For instance, you might forget how to use JavaScript's spread syntax `...`. An issue in the library or the framework you use for that project can also block you. For example, you might need to learn how to do a [database transaction](https://typeorm.io/transactions) in TypeORM. You can solve many of these blockages with a quick Google search or by asking an LLM. The more difficult technical blockers are the ones that could be more obvious, as discussed next.
 
 ### Getting unblocked from technical blockers
 
@@ -83,7 +83,7 @@ Sometimes, you find yourself in a situation where no one deployed any new code. 
 
 One fine morning, it started throwing unusual errors, and we had not deployed any change to the system for over a week. So, it was clear that the issue was not in the code we had written but something with a third-party library or a thing out of our control. On investigating deeper, it turned out to be an SSL [issue](https://github.com/blakmatrix/node-zendesk/issues/221).
 
-The quickest thing I did to unblock was to fork the [Node.js Zendesk library](https://github.com/blakmatrix/node-zendesk) we were using and [patch](https://github.com/blakmatrix/node-zendesk/pull/222) the issue. After that, use the patched fork in our code base. The app was down for a couple of hours. Due to the time zone, the main library accepted the patch later that day. The next day, we moved back to the patched version of the library.
+The quickest thing I did to unblock was to fork the [Node.js Zendesk library](https://github.com/blakmatrix/node-zendesk) we were using and [patch](https://github.com/blakmatrix/node-zendesk/pull/222) the issue. After that, I used the patched fork in our code base. The app was down for a couple of hours. Due to the time zone, the main library accepted the patch later that day. The next day, we moved back to the patched version of the library.
 
 #### For things that can wait, StackOverflow is your friend
 

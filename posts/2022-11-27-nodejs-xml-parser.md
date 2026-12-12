@@ -9,8 +9,8 @@ tags:
 - Web Development
 cover: "/images/nodejs-xml-parser/01nodejs-xml-parser.jpg"
 pagetitle: A beginner’s guide to parse and create XML with Node.js
-description: In this tutorial, learn how validate and parse XML with Node.js. You
-  will also know about creating a XML file with Node.js
+description: In this tutorial, learn how to validate and parse XML with Node.js. You
+  will also know about creating an XML file with Node.js
 keywords: nodejs xml parser, node.js xml parser, nodejs xml, nodejs xml build
 
 ---
@@ -37,7 +37,7 @@ You might be wondering in this era of JSON and REST is XML still used. In additi
 
 Let’s assume for an e-commerce website, the customer order is taken from the checkout system built with Node.js and MySQL database. The warehouse, however, is managed with a Microsoft Business Central ERP (moved from Navision). It is very likely that the orders are sent to the ERP from the web system using SOAP and XML. The cost of rewriting the business critical part is high in terms of writing a new service as well as managing the risk of failure.
 
-> In  [comparison](https://npmtrends.com/@angular/core-vs-fast-xml-parser-vs-vue) fast-XML-parser NPM package has more downloads/week (6 million) than Vue (3.4 million)  or Angular (3 million).
+> In [comparison](https://npmtrends.com/@angular/core-vs-fast-xml-parser-vs-vue) fast-XML-parser NPM package has more downloads/week (6 million) than Vue (3.4 million) or Angular (3 million).
 
 
 Thereby XML is used and will be used in the future too.
@@ -48,7 +48,7 @@ Thereby XML is used and will be used in the future too.
 To follow along with the example code below for this tutorial, below are some of the requisites:
 
 1. Prior knowledge of JavaScript, NPM, and the Node.js ecosystem will be beneficial. The example will be run with Node.js 18 the current LTS version.
-1. Understanding the difference between [common js and es6 modules](https://blog.logrocket.com/commonjs-vs-es-modules-node-js/) will be helpful
+1. Understanding the difference between [CommonJS and ES6 modules](https://blog.logrocket.com/commonjs-vs-es-modules-node-js/) will be helpful
 1. Using git and GitHub will be necessary
 1. Any previous experience working with XML will be advantageous
 
@@ -56,12 +56,12 @@ Given that is mentioned, you can proceed to get your hands dirty with code now.
 
 ## Example - Parse sample XML
 
-For this example, you will parse XML using the `fast-xml-parser` NPM library. Create an empty folder named `nodejs-xml`. Then run `npm init -y` to create a `package.json` file with all default values. Then, You can install the Fast XML parser NPM package by running:
+For this example, you will parse XML using the `fast-xml-parser` NPM library. Create an empty folder named `nodejs-xml`. Then run `npm init -y` to create a `package.json` file with all default values. Then, you can install the Fast XML parser NPM package by running:
 
 ```bash
 npm install --save fast-xml-parser
 ```
-The above command will add `fast-xml-parser` to your Node.js project. Fast XML parser is used by companies like IBM, VMWare, Microsoft, and [others](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/USERs.md). For this tutorial, you will use [ES6 module import in place of common Js require](https://www.geeksforgeeks.org/difference-between-node-js-require-and-es6-import-and-export/). To this, depending on your project, you will need `”type”: “module”` in your package.json file as discussed further in this [StackOverflow](https://stackoverflow.com/a/68558580/112849) thread. 
+The above command will add `fast-xml-parser` to your Node.js project. Fast XML parser is used by companies like IBM, VMware, Microsoft, and [others](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/USERs.md). For this tutorial, you will use [ES6 module import in place of CommonJS require](https://www.geeksforgeeks.org/difference-between-node-js-require-and-es6-import-and-export/). To do this, depending on your project, you will need `”type”: “module”` in your package.json file as discussed further in this [StackOverflow](https://stackoverflow.com/a/68558580/112849) thread. 
 
 In the next section, you will look at a sample XML file that lists some books.
 
@@ -226,7 +226,7 @@ if (result.err) {
 }
 ```
 
-You will save the above file as `xml-validate.js`. It starts by importing the `XMLValidate` object for the Fast XML parser library. After that, you define an XML string named `xmlFile` which is not valid. The opening tag is `book` in all small letters but the closing tag is `BOOK` in all caps. This should be picked up by the validator.
+You will save the above file as `xml-validate.js`. It starts by importing the `XMLValidate` object from the Fast XML parser library. After that, you define an XML string named `xmlFile` which is not valid. The opening tag is `book` in all small letters but the closing tag is `BOOK` in all caps. This should be picked up by the validator.
 
 Next, you run the invalid XML string (could be a file too) through the `XMLValidator.validate` method, the result of this operation is put in the `result` constant. Then you check if the result is true, and the XML is valid. If there is `result.err` present then there is an issue and you do a console.log to show the error to the user. You can run this file with:
 
@@ -237,9 +237,9 @@ node xml-validate.js
 
 It will result in an output like the below:
 
-<img class="center" loading="lazy" src="/images/nodejs-xml-parser/02nodejs-xml-validate.jpg" title="Node.js XML vaildate output on the CLI" alt="Node.js XML vaildate output on the CLI">
+<img class="center" loading="lazy" src="/images/nodejs-xml-parser/02nodejs-xml-validate.jpg" title="Node.js XML validate output on the CLI" alt="Node.js XML validate output on the CLI">
 
-In the consequent section, you will learn about parsing the XML file (or string) into a JavaSciprt object using XMLParser from the Fast XML parser library. 
+In the consequent section, you will learn about parsing the XML file (or string) into a JavaScript object using XMLParser from the Fast XML parser library. 
 
 ## Parse XML with Node.js
 
@@ -259,13 +259,13 @@ console.log(`First book: `, json.catalog.book[0]);
 
 This example starts by importing the `XMLParser` class from the Fast XML Parser library. Then it also imports the `readFileSync` function from the native file system (fs) module. The file system module is used to [read data from file using Node.js](/blog/2021/10/nodejs-read-file-line-by-line/).
 
-Next, you load the whole file on a const called `xmlFile` with `readFileSync`. The file is located in the current directory `/xml/books.xml`. This is the sample file discussed previously in this tutorial. It will be loaded with `utf8` encoding. After that, you instantiate the parser the call the `parse` method on the parser passing the contents of the XML file. Here the parser will run the validator first then do the parsing. 
+Next, you load the whole file on a const called `xmlFile` with `readFileSync`. The file is located in the current directory `/xml/books.xml`. This is the sample file discussed previously in this tutorial. It will be loaded with `utf8` encoding. After that, you instantiate the parser, then call the `parse` method on the parser passing the contents of the XML file. Here the parser will run the validator first then do the parsing. 
 
 After the parsing is successful you log the first book, which will look like the following on running with `node xml-parse.js`:
 
-<img class="center" loading="lazy" src="/images/nodejs-xml-parser/03nodejs-xml-parse.jpg" title="Node.js XML parser parsign a XML file output on the CLI" alt="Node.js XML parser parsign a XML file output on the CLI">
+<img class="center" loading="lazy" src="/images/nodejs-xml-parser/03nodejs-xml-parse.jpg" title="Node.js XML parser parsing an XML file output on the CLI" alt="Node.js XML parser parsing an XML file output on the CLI">
 
-Great! You have passed the XML file into a JavaScript object. As per the need, you can loop through the `books` array or do the task that you want to accomplish. 
+Great! You have parsed the XML file into a JavaScript object. As per the need, you can loop through the `books` array or do the task that you want to accomplish. 
 
 In many real-world projects, the next step after parsing is to move that XML data into a relational database so it can be queried with SQL instead of being processed only in memory. For that use case, using an online converter like [Flexter Online XML to SQL converter](https://sonra.io/xml-to-sql-database-converter/
 ) can save a lot of manual schema design and insert-statement writing. It automatically turns complex XML structures into normalized tables and SQL scripts that your Node.js application can work with directly.
@@ -313,11 +313,11 @@ console.log(`xml: `, xmlContent.substring(0, 118));
 
 This code snippet starts with importing `XMLBuilder` from the Fast XML parser library. Then you define a couple of book objects in the `books` array. After that, you instantiate the `XMLBuilder` class with an options object having the `arrayNodeName` property set as `book`. You can read more about the options available for the XMLBuilder in the [docs](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/docs/v4/3.XMLBuilder.md).
 
-Consequently, you define a const named `xmlContent` which is going to have the built XML. To make it valid you add the XML tag and the catalog tag by hand. Then you call the `builder.build` method passing the books array defined earlier. Finally, you log the first 118 characters of the XML content. You can run this code snipped by executing `node xml-build.js` which is show the following output:
+Consequently, you define a const named `xmlContent` which is going to have the built XML. To make it valid you add the XML tag and the catalog tag by hand. Then you call the `builder.build` method passing the books array defined earlier. Finally, you log the first 118 characters of the XML content. You can run this code snippet by executing `node xml-build.js` which will show the following output:
 
 <img class="center" loading="lazy" src="/images/nodejs-xml-parser/04nodejs-xml-build.jpg" title="Building a XML file from JavaScript Object using Node.js and Fast XML Library" alt="Building a XML file from JavaScript Object using Node.js and Fast XML Library">
 
-You can find all the code shown in the examples in this [Github repository](https://github.com/geshan/nodejs-xml) for your reference. In this tutorial, you have converted XML to JSON and JavaScript objects to XML using the Fast XML parser library. Next up, you will learn about other options to do the same task and their popularity.
+You can find all the code shown in the examples in this [GitHub repository](https://github.com/geshan/nodejs-xml) for your reference. In this tutorial, you have converted XML to JSON and JavaScript objects to XML using the Fast XML parser library. Next up, you will learn about other options to do the same task and their popularity.
 
 ## Comparing with other libraries
 
@@ -329,7 +329,7 @@ Below is a quick comparison of the downloads per week from [NPM Trends](https://
 
 <img class="center" loading="lazy" src="/images/nodejs-xml-parser/05nodejs-xml-compare.jpg" title="Comparing different Node.js XML parser libraries available on NPM on their weekly downloads count" alt="Comparing different Node.js XML parser libraries available on NPM on their weekly downloads count">
 
-However, for this guide, the [Fast XML parser](https://github.com/NaturalIntelligence/fast-xml-parser) was chosen because it was updated last week whereas XML2JS was last updated 3 years ago. It is also used by big companies like Microsoft, NASA, and VMWare to name some. Both will do the job, which library to select will be a matter of choice for you.
+However, for this guide, the [Fast XML parser](https://github.com/NaturalIntelligence/fast-xml-parser) was chosen because it was updated last week whereas XML2JS was last updated 3 years ago. It is also used by big companies like Microsoft, NASA, and VMware to name some. Both will do the job, which library to select will be a matter of choice for you.
 
 ## Conclusion
 

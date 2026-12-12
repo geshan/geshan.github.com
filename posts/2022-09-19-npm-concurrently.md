@@ -9,7 +9,7 @@ tags:
 cover: "/images/npm-concurrently/01npm-concurrently.jpg"
 pagetitle: How to run multiple NPM commands simultaneously using concurrently
 description: Use concurrently to run two or more NPM commands simultaneously following
-  this step-by-step tutorial. You can also add the script as part of you package.json.
+  this step-by-step tutorial. You can also add the script as part of your package.json.
 keywords: npm concurrenlty, concurrently npm, multiple npm commands, parallel npm
   commands
 
@@ -18,7 +18,7 @@ Two or more NPM commands can be run simultaneously with the NPM concurrently pac
 
 <!-- more -->
 
-<img class="center" loading="lazy" src="/images/npm-concurrently/01npm-concurrently.jpg" title="Use NPM concurrenlty to run multiple commands simultenaously" alt="Use NPM concurrenlty to run multiple commands simultenaously">
+<img class="center" loading="lazy" src="/images/npm-concurrently/01npm-concurrently.jpg" title="Use NPM concurrently to run multiple commands simultaneously" alt="Use NPM concurrently to run multiple commands simultaneously">
 
 ## Table of contents
 
@@ -32,7 +32,7 @@ Two or more NPM commands can be run simultaneously with the NPM concurrently pac
 
 ## Prerequisites
 
-Before you dive deeper into the details of the NPM concurrently package, it would be best to know the following
+Before you dive deeper into the details of the NPM concurrently package, it would be best to know the following:
 
 * Any prior knowledge of NPM and Node.js ecosystem will be helpful
 * Latest Node.js LTS version running on your machine
@@ -47,7 +47,7 @@ Given the general requirements that have been mentioned for you, now is the time
 
 For this guide, you will be using an example React.js application generated with Create React App (CRA) that will be deployed to Cloudflare pages. The reason to choose Cloudflare pages is that it has the Cloudflare pages function which is an adapted version of Cloudflare workers. Given Cloudflare already has [data centers](https://www.cloudflare.com/en-gb/network/) in 275 cities in 100+ countries it fits the use case of this application very well.
 
-The example React.js application in the context of this tutorial is a simple weather application that will show the city you are requesting the application form. The application will not ask for you to input the city you are located in. It will use Cloudflare’s [Geolocaiton](https://developers.cloudflare.com/workers/examples/geolocation-hello-world/) data available as part of the request to guess the city. If the city cannot be determined it will try to use the latitude and longitude to fetch the weather, mainly temperature. You will also use the [wrangler CLI](https://developers.cloudflare.com/workers/wrangler/get-started/) to test the application locally and deploy the application to Cloudflare pages.
+The example React.js application in the context of this tutorial is a simple weather application that will show the city you are requesting the application from. The application will not ask for you to input the city you are located in. It will use Cloudflare’s [Geolocation](https://developers.cloudflare.com/workers/examples/geolocation-hello-world/) data available as part of the request to guess the city. If the city cannot be determined it will try to use the latitude and longitude to fetch the weather, mainly temperature. You will also use the [wrangler CLI](https://developers.cloudflare.com/workers/wrangler/get-started/) to test the application locally and deploy the application to Cloudflare pages.
 
 For the Weather API, you will be using API Ninjas’ [Weather API](https://api-ninjas.com/api/weather) which can work with either city or latitude and longitude. The application looks as follows:
 
@@ -55,9 +55,9 @@ For the Weather API, you will be using API Ninjas’ [Weather API](https://api-n
 
 You just hit the URL and with Cloudflare provided city or latitude and longitude the weather API will be called automatically and you will know your current temperature. There is no need to input your city.
 
-For your reference, the codebase is available on [GitHub](https://github.com/geshan/geo-weather). You can also look at the list of [pull request](https://github.com/geshan/hackernews-react/pulls?q=is%3Apr+is%3Aclosed) to know how the app has been built. It is available for you to try out on [Cloudflare pages](https://geo-weather.pages.dev). Hopefully, it will guess your city correctly or a city near by :).
+For your reference, the codebase is available on [GitHub](https://github.com/geshan/geo-weather). You can also look at the list of [pull requests](https://github.com/geshan/hackernews-react/pulls?q=is%3Apr+is%3Aclosed) to know how the app has been built. It is available for you to try out on [Cloudflare pages](https://geo-weather.pages.dev). Hopefully, it will guess your city correctly or a city nearby :).
 
-If you are looking for an easier Express.js and React.js example, this [video](https://youtu.be/v0t42xBIYIs?t=1382) and [code example](https://github.com/bradtraversy/react_express_starter) by Traversy Media would be helpful. NPM concurrently is used to run the backend and the frontend with the single command. In the next section, you will learn about how the application is developed locally.
+If you are looking for an easier Express.js and React.js example, this [video](https://youtu.be/v0t42xBIYIs?t=1382) and [code example](https://github.com/bradtraversy/react_express_starter) by Traversy Media would be helpful. NPM concurrently is used to run the backend and the frontend with a single command. In the next section, you will learn about how the application is developed locally.
 
 ## Developing locally
 
@@ -68,7 +68,7 @@ Before using the NPM concurrently package, the following two commands were run i
 
 ### Run CRA build on file change
 
-The first command to run the react build step each time a file changes:
+The first command is to run the React build step each time a file changes:
 
 ```bash
 ./node_modules/run-when-changed/bin/run-when-changed.js  --watch "src/*.js" --exec "npm run build"
@@ -80,9 +80,9 @@ The above command translates to the following NPM script:
 "build:watch": "run-when-changed --watch 'src/*.js' --exec 'npm run build'",
 ```
 
-The requirement is to re-run the build (not use npm start) for the dev server. There is an [issue](https://github.com/facebook/create-react-app/issues/1070) on GitHub CRA repository to do this. A simple solution is to use the `run-when-changed` NPM package like above and get it done.
+The requirement is to re-run the build (not use npm start) for the dev server. There is an [issue](https://github.com/facebook/create-react-app/issues/1070) on the GitHub CRA repository to do this. A simple solution is to use the `run-when-changed` NPM package like above and get it done.
 
-The reason you are not using the `npm start` command is that the `/api/weather` endpoint will not work for `localhost:3000` dev server as it will not have the Cloudflare pages function. This function is the heart of this application that guesses the user’s city and pulls in the weather information. This command will build the react application with the [Weather](https://github.com/geshan/geo-weather/blob/master/src/Weather.js) component that looks like the below:
+The reason you are not using the `npm start` command is that the `/api/weather` endpoint will not work for `localhost:3000` dev server as it will not have the Cloudflare pages function. This function is the heart of this application that guesses the user’s city and pulls in the weather information. This command will build the React application with the [Weather](https://github.com/geshan/geo-weather/blob/master/src/Weather.js) component that looks like the below:
 
 ```js
 import { useState, useEffect } from 'react';
@@ -145,7 +145,7 @@ For this to work, the build folder has to be available and wrangler CLI installe
 
 This command runs the React.js application on port 8788 by default with [Miniflare](https://github.com/cloudflare/miniflare). As Miniflare is a local simulation of Cloudflare workers (which powers Cloudflare pages function) you will get the Geo-location data needed for this example application to work.
 
-The Cloudflare pages [function](https://github.com/geshan/geo-weather/blob/master/functions/api/weather.js) that does the heavy lifting of guessing the city and calling the API Ninas’ API for weather information looks like the below:
+The Cloudflare pages [function](https://github.com/geshan/geo-weather/blob/master/functions/api/weather.js) that does the heavy lifting of guessing the city and calling the API Ninjas’ API for weather information looks like the below:
 
 ```js
 export async function onRequestGet(context) {
@@ -186,7 +186,7 @@ export async function onRequestGet(context) {
 
 Here the file is placed at `/functions/api/weather.js` which will equate to the route `/api/weather` on Cloudflare pages. On every `GET` request on that URI, the above function will be invoked. 
 
-This function pulls the data from Cloudfare’s Geo-location data available at `reqeust.cf` and gives first priority to the city name. If the city name is not found it takes the latitude and longitude from the request. Then depending on the data, it fetches the weather information from API Ninjas. To use API Ninjas’ API you need an API key. This API key is provided securely as an ENV variable. 
+This function pulls the data from Cloudflare’s Geo-location data available at `reqeust.cf` and gives first priority to the city name. If the city name is not found it takes the latitude and longitude from the request. Then depending on the data, it fetches the weather information from API Ninjas. To use API Ninjas’ API you need an API key. This API key is provided securely as an ENV variable. 
 
 After that, the function exposes only some of the values pulled in from API Ninjas’ Weather API. Now the problem here is when files change you have to check 2 CLI tabs to see if the changes are working fine. This is where the NPM concurrently package can run both the above commands simultaneously as a single NPM script, how? That is what you will find out next.
 
@@ -197,14 +197,14 @@ You want to rebuild the React.js app on every file change and run the wrangler p
 ```bash
 npm install --save-dev concurrently
 ```
-The yarn variant will be `yarn install concurrently`. Then you can use `concurrently` in your package.json script. To run the build watch and wrangler page dev simultaneously, you will add:
+The yarn variant will be `yarn install concurrently`. Then you can use `concurrently` in your package.json script. To run the build watch and wrangler pages dev simultaneously, you will add:
 
 ```bash
 ## command to start dev server with build watch
 "start:dev": "concurrently 'npm run build:watch' 'npm run start:cf'"
 ```
 
-To package.json’s `scirpts` sections. Now to run both `bulid:watch` and `start:cf` simultaneously you can easily run `npm run start:dev` which will show something like:
+To package.json’s `scirpts` section. Now to run both `bulid:watch` and `start:cf` simultaneously you can easily run `npm run start:dev` which will show something like:
 
 ```bash
 npm run start:dev
@@ -242,15 +242,15 @@ It looks like the following in your CLI:
 
 This will also open a browser window at `http://localhost:8788` and you can see the app running with the weather information of your current city. There are other [CLI parameters](https://github.com/open-cli-tools/concurrently#usage) in concurrently that might be good to know and use. For instance the `-s` or `--success` parameter can be useful to stop other commands if one fails. 
 
-In the next seciton, you will learn about other options to run commands simultaneously in addition to concurrently.
+In the next section, you will learn about other options to run commands simultaneously in addition to concurrently.
 
 ## Other options
 
-Concurrently NPM package is a great option to run multiple commands or NPM scripts simultaneously. Still, it is not the only option as with many other things in the JavaScript ecosystem. You can try out [npm run all](https://www.npmjs.com/package/npm-run-all) or [parallel shell](https://www.npmjs.com/package/parallelshell) as other alternatives. The main issue with these and other similar libraries is that they have not been updated for years. Whereas the last change in concurrently, at the time of writing this was done 11 days ago. To compare such packages you can use [NPM Trends](https://npmtrends.com/concurrently-vs-npm-run-all-vs-parallelshell).
+The Concurrently NPM package is a great option to run multiple commands or NPM scripts simultaneously. Still, it is not the only option as with many other things in the JavaScript ecosystem. You can try out [npm run all](https://www.npmjs.com/package/npm-run-all) or [parallel shell](https://www.npmjs.com/package/parallelshell) as other alternatives. The main issue with these and other similar libraries is that they have not been updated for years. Whereas the last change in concurrently, at the time of writing this, was done 11 days ago. To compare such packages you can use [NPM Trends](https://npmtrends.com/concurrently-vs-npm-run-all-vs-parallelshell).
 
 ## Conclusion
 
-You have learned how to use NPM concurrently package to run two (or more) commands simultaneously. In the process, you also learned about a simple yet useful React.js application to show weather information. 
+You have learned how to use the NPM concurrently package to run two (or more) commands simultaneously. In the process, you also learned about a simple yet useful React.js application to show weather information. 
 
 > The main difference in this Weather app is it will guess the user’s city or latitude and longitude using the Geolocation data provided by Cloudflare. 
 
