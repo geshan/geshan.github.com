@@ -134,7 +134,7 @@ In this example:
 2. Inside the `try` block:
    - You read the file asynchronously using `await fs.readFile(filePath, 'utf8')`, specifying the encoding as `utf8`.
    - The read file's content is parsed into a JavaScript object using `JSON.parse(data)`.
-   Then, from the parsed data, the data of the second-rank Billionaire, Elon Musk, is logged on the console.
+   Then, from the parsed data, the data of the second-ranked billionaire, Elon Musk, is logged on the console.
 3. If an error occurs during the process in the `catch` block, it is logged with `console.error`.
 
 As you are using Node version 22, top-level await is available. You can run the example with `node index.js`. It will show the following output:

@@ -11,13 +11,13 @@ tags:
 cover: "/images/take-home-coding-challenges/01take-home-coding-challenges.jpg"
 pagetitle: 'Take-home coding challenges: how to outshine your competition'
 description: Like it or not, your hiring process will most of the time involve take-home
-  coding challenges. With the steps in this 1550+ words guide, you can surely outshine
+  coding challenges. With the steps in this 1550+ word guide, you can surely outshine
   your competition in them.
 keywords: take-home coding challenges, take-home coding challenge, take-home coding
   task, take-home coding assignment
 
 ---
-Like it or not, your hiring process will most of the time involve take-home coding challenges. You can either perform poorly in it or excel. With the steps in this guide, you can surely outclass your competition in any take-home coding challenge. Follow on to find out how:
+Like it or not, your hiring process will most of the time involve take-home coding challenges. You can either perform poorly in them or excel. With the steps in this guide, you can surely outclass your competition in any take-home coding challenge. Follow on to find out how:
 
 <!-- more -->
 
@@ -39,9 +39,9 @@ You, me, and many other software engineers have done one or more of these take-h
 
 With a take-home coding challenge the main thing that is being assessed is if you can write code as per the company’s levels and standards. Because you are given ample amounts of time, you are expected to provide a decent quality of output.
 
-On top of it, the decisions you are implying in the form of code is also being evaluated. You are also being analyzed on how well have you followed the instructions.
+On top of it, the decisions you are implying in the form of code are also being evaluated. You are also being analyzed on how well you have followed the instructions.
 
-> If a take-home coding challenge clearly instructs you not to use an external library and you still use it. It is pretty sure that you will fail it and not proceed to the next step.
+> If a take-home coding challenge clearly instructs you not to use an external library and you still use it, it is pretty sure that you will fail it and not proceed to the next step.
 
 Another aspect implicitly being assessed is your written communication ability. How you write a clear and concise readme will also play a vital role to move you forward in the hiring process. So think about these things before submitting your solution. Make a small checklist of the steps below, that will definitely help you.
 
@@ -61,11 +61,11 @@ Limiting the scope gives you the leverage to perform very well in the things you
 
 > Other candidates will try to do lots of things. This equates to learning multiple things within the deadline of the take-home coding challenges.
 
-That will most likely result in low-quality output or late delivery. This is one of the most important things you must have that early advantage over your competition.
+That will most likely result in low-quality output or late delivery. This is one of the most important things you must do to have that early advantage over your competition.
 
 ### Plan and do step-by-step pull requests
 
-By this point, you know what to do and how much time you have allotted for the take-home coding challenge. The next logical step is to plan. Break down the whole task into smaller parts. If you can, put an approximate time on each task it would be great. [First, solve the problem, then write the code](/blog/2018/12/the-most-important-tip-for-beginner-software-engineers-is/). Break the task to [smaller parts](/blog/2015/07/how-to-split-a-new-feature-into-independent-parts-before-coding-it/) to make it easier to plan then execute.
+By this point, you know what to do and how much time you have allotted for the take-home coding challenge. The next logical step is to plan. Break down the whole task into smaller parts. If you can put an approximate time on each task, it would be great. [First, solve the problem, then write the code](/blog/2018/12/the-most-important-tip-for-beginner-software-engineers-is/). Break the task into [smaller parts](/blog/2015/07/how-to-split-a-new-feature-into-independent-parts-before-coding-it/) to make it easier to plan then execute.
 
 Once the take-home coding challenge is broken down into smaller chunks, start with a basic readme. Then open a pull request for it.
 
@@ -79,23 +79,23 @@ Keep your [pull request](/blog/2019/12/how-to-get-your-pull-request-pr-merged-qu
 
 ### Write automated tests
 
-Generally speaking, a take-home coding challenge won't specifically ask you to write tests. I would recommend investing a bit more time and write tests.
+Generally speaking, a take-home coding challenge won't specifically ask you to write tests. I would recommend investing a bit more time and writing tests.
 
-If you can write automated unit tests first using a TDD approach. If you write tests after code that's fine too. The main point is to have automated tests and know the test's code coverage on the take-home coding challenge.
+If you can, write automated unit tests first using a TDD approach. If you write tests after code, that's fine too. The main point is to have automated tests and know the test's code coverage on the take-home coding challenge.
 
 > The focus must be on writing clean and meaningful tests. This will automatically shape up your code to be much more readable and maintainable.
 
 If you sprinkle up some CI/CD goodness on top of tests, it will give you some extra brownie points.
 
-Also explore other forms of automated testing like mutant testing or some integration/end to end tests, if you have time. This will help outperform your competition. It will also indicate the evaluators that you know your craft well.
+Also explore other forms of automated testing like mutation testing or some integration/end to end tests, if you have time. This will help outperform your competition. It will also indicate to the evaluators that you know your craft well.
 
 ### Dockerize it
 
 Similar to the above point, using Docker can give you another advantage while doing the take-home coding challenge. Docker's popularity has exploded in the last few years. It has also [changed the way](/blog/2018/11/4-ways-docker-changed-the-way-software-engineers-work-in-past-half-decade/) we software engineers work.
 
-With docker for the [development environment](/blog/2018/10/why-use-docker-3-reasons-from-a-development-perspective/), you can easily use the needed version of the language/framework for the take-home coding challenge.
+With Docker for the [development environment](/blog/2018/10/why-use-docker-3-reasons-from-a-development-perspective/), you can easily use the needed version of the language/framework for the take-home coding challenge.
 
-> It will also make it far easier to try and test your solution for the evaluators. If they try to run the solution on their machines you will get a better chance to be advance to the next step.
+> It will also make it far easier to try and test your solution for the evaluators. If they try to run the solution on their machines you will get a better chance to advance to the next step.
 
 A dockerized app not only makes it a breeze to deploy, it also gives you an edge as some of your competition will not bother to use it. You could easily deploy your web application to say [Google Cloud Run](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/) if you dockerized it. With a working URL, your final output will have more chances of being checked and commented on by the evaluators.
 
@@ -117,7 +117,7 @@ Some other things to be very mindful of:
 * Explain how you came to the solution, brief your thought process
 * Be clear of the scope you covered, as you are not expected to do everything in the given amount of time
 * Always mention decisions and tradeoffs you took to complete the take-home coding challenge
-* Also, be clear about things that could have been done better, but it was not done due to reasons like time availability.
+* Also, be clear about things that could have been done better, but were not done due to reasons like time availability.
 
 Even as an evaluator of take-home coding challenges, I have seen many candidates write up a poor readme or they don’t include it at all. It just decreases your chances of getting a fair review. That results in friction for you moving forward to the next step of the hiring process.
 
@@ -127,12 +127,12 @@ Bottom line: write a killer readme and blow your competition away :).
 
 Needless to say, you absolutely must read the take-home coding challenge description at least twice. This will help you understand the problem space and what the evaluators are expecting from you.
 
-Another ultra-important thing is don’t mess up the basics. For instance, name your variables appropriate to the context don’t name then a, b or i, and j. The same goes for your function names.
+Another ultra-important thing is don’t mess up the basics. For instance, name your variables appropriate to the context; don’t name them a, b, or i and j. The same goes for your function names.
 
 I have been on both sides of the table, a candidate as well as an evaluator of take-home coding challenges. You will need to balance things well so that your application moves forward smoothly.
 
 > “A user interface is like a joke. If you have to explain it, it’s not that good”. — Martin Leblanc
 
-Without doubts, the same things can be said for code, if you need to explain your code to someone you are not making it simple enough. This becomes paramount as the evaluator will check the code without you on the side so be mindful of this too.
+Without a doubt, the same thing can be said for code: if you need to explain your code to someone, you are not making it simple enough. This becomes paramount as the evaluator will check the code without you on the side so be mindful of this too.
 
 I hope these steps and tips will help you ace your next take-home coding challenge, best of luck!

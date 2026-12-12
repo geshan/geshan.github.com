@@ -14,7 +14,7 @@ pagetitle: "How to create a text summarizer API using Gemini on Vertex AI with N
 description: "Learn how to create a simple summarizer with Gemini API on Vertex AI with Node.js that runs on the CLI."
 keywords: Gemini, Gemini api, vertex ai, gemini node.js, vertex ai nodejs, vertex ai node.js, google gemini, gemini pro nodejs
 ---
-Gemini by Google is a powerful LLM. In this tutorial, you will use the Gemini Pro 1.0 version to summarize text from a URL. In the previous [part](https://geshan.com.np/blog/2024/02/gemini-vertex-ai-nodejs/) you learned how to set up a GCP project, try out the prompt on Vertex AI studio and then try to code on the CLI. In this part, you will refactor and convert that code to take in a URL, scrape its content, and use it to create the summary, let's get going!
+Gemini by Google is a powerful LLM. In this tutorial, you will use the Gemini Pro 1.0 version to summarize text from a URL. In the previous [part](https://geshan.com.np/blog/2024/02/gemini-vertex-ai-nodejs/) you learned how to set up a GCP project, try out the prompt on Vertex AI Studio and then try the code on the CLI. In this part, you will refactor and convert that code to take in a URL, scrape its content, and use it to create the summary. Let's get going!
 
 <!-- more -->
 
@@ -36,7 +36,7 @@ From the [last part](/blog/2024/02/gemini-vertex-ai-nodejs/), you have a folder 
 
 <img class="center" loading="lazy" src="/images/gemini-vertex-ai-nodejs/17cli-output-sync.jpg" title="Better one shot non-streamed output after changing the code to work in a sync manner" alt="Better one shot non-streamed output after changing the code to work in a sync manner">
 
-After the quick recap, in the next section, you will build the API step-by-step starting with some code refactoring and reorganization. Then you will add a scraper and glue everything up with two entry points, one is a CLI and another one is a Web App with API.
+After the quick recap, in the next section, you will build the API step-by-step starting with some code refactoring and reorganization. Then you will add a scraper and glue everything up with two entry points: one is a CLI and another one is a Web App with an API.
 
 ## Build the Node.js API
 
@@ -161,9 +161,9 @@ const summaryGenerator = require('./gemini');
 })();
 ```
 
-Here, you first require the `scraper.js` and the `gemini.js`  as `summaryGenerator`. Then you have an async [IIFE](https://developer.mozilla.org/en-US/docs/Glossary/IIFE) - Immediately Invoked Function Expression which parses the URL from the CLI parameters. If the URL is not provided, it falls back to a News post from 7News. Then it prints the URL it is going to use for scraping and ultimately generating a summary.
+Here, you first require the `scraper.js` and the `gemini.js` as `summaryGenerator`. Then you have an async [IIFE](https://developer.mozilla.org/en-US/docs/Glossary/IIFE) - Immediately Invoked Function Expression which parses the URL from the CLI parameters. If the URL is not provided, it falls back to a News post from 7News. Then it prints the URL it is going to use for scraping and ultimately generating a summary.
 
-After that, it sends the URL to the scraper’s `getContents` function to get the contents of that web page. If there is no content (even due to an error), it returns `Could not get data from the given URL` else it sends the page contents to the `getSummary` function in the `gemini.js` file to get the summary.
+After that, it sends the URL to the scraper’s `getContents` function to get the contents of that web page. If there is no content (even due to an error), it returns `Could not get data from the given URL`; else it sends the page contents to the `getSummary` function in the `gemini.js` file to get the summary.
 
 If you run this script with `node --no-warnings cli.js https://7news.com.au/news/advice-for-swifties-on-getting-to-taylor-swifts-eras-tour-shows-at-sydney-olympic-park-c-13672302` it will show something like the below:
 

@@ -47,7 +47,7 @@ I will include 3+ other services that ask for credit cards or have pretty inexpe
 
 ## Prerequisites
 
-All 3 of these services that we are going to look at in the next sections. Before we dive into actually deploying our Node.js applications below are some prerequisites:
+We are going to look at all 3 of these services in the next sections. Before we dive into actually deploying our Node.js applications below are some prerequisites:
 
 1. You have a GitHub account and know how to fork repositories
 2. Your application code is available on GitHub
@@ -57,7 +57,7 @@ Time to start revealing our free Node.js hosting services:
 
 ## Free Node.js hosting services
 
-The free Node.js hosting services are Render (free tier), Genzio (free plan), and Koyeb. All these services can host your Node.js application for $0 a month a.k.a. absolutely and completely free. You don't even need to add a credit card for backup or safety reasons. But there are strings attached, as discussed next.
+The free Node.js hosting services are Render (free tier), Genezio (free plan), and Koyeb. All these services can host your Node.js application for $0 a month a.k.a. absolutely and completely free. You don't even need to add a credit card for backup or safety reasons. But there are strings attached, as discussed next.
 
 ## Issues with these services
 
@@ -65,32 +65,32 @@ Render apps sleep if they are inactive for 15 minutes.
 
 Or you can use something like Cron-Job.org to ping your Render service every 10 minutes to keep it awake. Render apps might take up to 30 seconds to respond after sleeping.
 
-With completely free services there will always be some kind of limitation. For example, you will get less resources like CPU and memory. Also, you might not get a custom domain or SSL certificate for free. These restrictions are logical and acceptable for free services.
+With completely free services there will always be some kind of limitation. For example, you will get fewer resources like CPU and memory. Also, you might not get a custom domain or SSL certificate for free. These restrictions are logical and acceptable for free services.
 
-Well, that is still better than the above two options if you only have only one [coding challenge](/blog/2020/09/take-home-coding-challenges-outshine-competition/) to deploy.
+Well, that is still better than the above two options if you only have one [coding challenge](/blog/2020/09/take-home-coding-challenges-outshine-competition/) to deploy.
 
 ## Free Node.js hosting platforms to deploy your app
 
-Ok, let’s cut the rant and get to deploying a demo application. For this illustration I will use A [node.js Express Tutorial with Pug](https://github.com/yashcrest/nodejs-express-tutorial).
+Ok, let’s cut the rant and get to deploying a demo application. For this illustration I will use a [Node.js Express Tutorial with Pug](https://github.com/yashcrest/nodejs-express-tutorial).
 
-This is a demo project to show how to build a demo app with Express js and Pug and you can find the code open-source on [Github](https://github.com/yashcrest/nodejs-express-tutorial). Time to see this app hosted for free on Render.
+This is a demo project to show how to build a demo app with Express js and Pug and you can find the code open-source on [GitHub](https://github.com/yashcrest/nodejs-express-tutorial). Time to see this app hosted for free on Render.
 
 ### Render
 
-[Render](https://render.com?utm_source=geshan.com.np) is a relatively new company that used to provide only static hosting for free. Now it provides an array of free servcies including Node.js and Docker hosting. The [pricing](https://render.com/pricing?utm_source=geshan.com.np) page lists static site, services, PostgreSQL and Redis for free. There is a catch for PostgreSQL though, it runs free for 90 days only.
+[Render](https://render.com?utm_source=geshan.com.np) is a relatively new company that used to provide only static hosting for free. Now it provides an array of free services including Node.js and Docker hosting. The [pricing](https://render.com/pricing?utm_source=geshan.com.np) page lists static sites, services, PostgreSQL and Redis for free. There is a catch for PostgreSQL though, it runs free for 90 days only.
 
-> Render has one of the smoothest developer experience and deploy the Node.js app was a breeze.
+> Render has one of the smoothest developer experiences and deploying the Node.js app was a breeze.
 
 It also has comprehensive [docs](https://render.com/docs?utm_source=geshan.com.np) to help you deploy not only Node.js apps for free but a host of other languages and frameworks. Some other things you can deploy on Render are Python, Go, PHP (Laravel) and Docker. You can also host other [Node.js alternatives](/blog/2022/08/nodejs-alternatives/) on Render like Deno and Bun.js.
 
 #### Deploy Node.js app on Render
 
-You will need a [free account](https://dashboard.render.com/?utm_source=geshan.com.np) on Render to get started. After you have registered with your preferred method like Github or Email, please follow the steps below to run your Node.js app on Render:
+You will need a [free account](https://dashboard.render.com/?utm_source=geshan.com.np) on Render to get started. After you have registered with your preferred method like GitHub or Email, please follow the steps below to run your Node.js app on Render:
 
-- Login to your Render account
+- Log in to your Render account
 - On the dashboard, under "Web Services", click "New Web Service" as seen below:
 
-<img class="center" loading="lazy" src="/images/free-nodejs-hosting/25render-new-service.jpg" title="Add a new Render servcie" alt="Add a new Render servcie">
+<img class="center" loading="lazy" src="/images/free-nodejs-hosting/25render-new-service.jpg" title="Add a new Render service" alt="Add a new Render service">
 
 - On the next screen, choose `Public Git Repository`, then paste the following GitHub URL: `https://github.com/geshan/nodejs-express-tutorial` and click `Connect` as seen here:
 
@@ -118,30 +118,30 @@ You will need a [free account](https://dashboard.render.com/?utm_source=geshan.c
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/25render-app-running.jpg" title="Render web service Up and running successfully" alt="Render web service Up and running successfully">
 
-That was a quick and easy way to get your Node.js app up and running on Render. Next, let’s look how to deploy the same application on Genezio.
+That was a quick and easy way to get your Node.js app up and running on Render. Next, let’s look at how to deploy the same application on Genezio.
 
 ### Genezio
 
 [Genezio](https://genezio.com/deployment-platform/) is a great place to deploy both frontend and backend apps.
 
-> [Genezio Pricing](https://genezio.com/deployment-platform/pricing/) is pretty straight forward. Personal projects run free and it integrates with GitHub, BitBucket, and GitLab.
+> [Genezio Pricing](https://genezio.com/deployment-platform/pricing/) is pretty straightforward. Personal projects run free and it integrates with GitHub, Bitbucket, and GitLab.
 
 Let's look at how we can deploy our Node.js app on Genezio.
 
 #### Deploy Node.js app on Genezio
 
-Given you have [registered](https://app.genez.io/auth/signup) on to Genezio with Github and are logged in, do the following steps:
+Given you have [registered](https://app.genez.io/auth/signup) on Genezio with GitHub and are logged in, do the following steps:
 
 - Fork the [https://github.com/geshan/nodejs-express-tutorial](https://github.com/geshan/nodejs-express-tutorial) to your GitHub account
 - Go to Genezio [dashboard](https://app.genez.io/new-project)
-- Click on "Import from Github" and
+- Click on "Import from GitHub"
 - You will be asked to connect Genezio with GitHub.
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-connect-github.jpg" title="Connect Genezio to github" alt="Connect Genezio to github">
 
 - Once connected with GitHub, search for the forked repo.
 
-<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genez-import-repo.jpg" title="Link your GitHub with Genez via its app" alt="Link your GitHub with Genez via its app">
+<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genez-import-repo.jpg" title="Link your GitHub with Genezio via its app" alt="Link your GitHub with Genezio via its app">
 
 - Once the repo is imported to Genezio, if you have any Environment Variables you can add them and click "Create".
 
@@ -149,11 +149,11 @@ Given you have [registered](https://app.genez.io/auth/signup) on to Genezio with
 
 - Subsequently, Genezio will build and deploy the app for you in a live URL in a couple of minutes.
 
-<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-live-url.jpg" title="Genezio URL" alt="Genzio URL">
+<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-live-url.jpg" title="Genezio URL" alt="Genezio URL">
 
-- To view the working app click on the URL on overview page
+- To view the working app click on the URL on the overview page
 
-<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-overview.jpg" title="Genezio Dashboard" alt="Genzio dashboard">
+<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-overview.jpg" title="Genezio Dashboard" alt="Genezio dashboard">
 
 - It should come up something like this
 
@@ -161,7 +161,7 @@ Given you have [registered](https://app.genez.io/auth/signup) on to Genezio with
 
 - You can also edit your code directly in Genezio or get help on your code using Genezio AI built in.
 
-<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-ai.jpg" title="Chat with Genezio AI" alt="Chat with Genezio Ai">
+<img class="center" loading="lazy" src="/images/free-nodejs-hosting/05genezio-ai.jpg" title="Chat with Genezio AI" alt="Chat with Genezio AI">
 
 ### Koyeb
 
@@ -170,21 +170,21 @@ simplifies deploying and scaling applications, APIs, and machine learning models
 
 #### Deploy Node.js app on Koyeb
 
-- [Signup](https://app.koyeb.com/auth/signup) with your GitHub account (preferred)
+- [Sign up](https://app.koyeb.com/auth/signup) with your GitHub account (preferred)
 
-- Once you're in, click on the `Create Service` button and then select `Web service` option and then select the source `GitHub` for our use case. You can choose other services or sources depending on your use case.
+- Once you're in, click on the `Create Service` button and then select the `Web service` option and then select the source `GitHub` for our use case. You can choose other services or sources depending on your use case.
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-01-create-new.jpg" title="Create new service on koyeb" alt="Create new service on koyeb">
 
-- Put the repository url manually or you can install GitHub app and then select the app from there.
+- Put the repository URL manually or you can install the GitHub app and then select the app from there.
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-02-source.jpg" title="Enter or select repository source" alt="Enter or select repository source">
 
-- Choose the free CPU option. There are various other options availbale for both CPUs and GPUs. You can choose those depending on your need but they're not free $$.
+- Choose the free CPU option. There are various other options available for both CPUs and GPUs. You can choose those depending on your need but they're not free $$.
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-03-choose-cpu.jpg" title="Choose free CPU" alt="Choose free CPU">
 
-- Then you scroll down and confirm and in few minutes, you'll see this screen with the public URL to visit your app.
+- Then you scroll down and confirm and in a few minutes, you'll see this screen with the public URL to visit your app.
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-04-public-url.jpg" title="See deployed app info" alt="See deployed app info">
 
@@ -196,9 +196,9 @@ simplifies deploying and scaling applications, APIs, and machine learning models
 
 <img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-06-page-visit.jpg" title="Visit deployed app" alt="Visit deployed app">
 
-- Furthermore, you can go to `Setting` tab and then `Plans` to see more info about plans and pricing.
+- Furthermore, you can go to the `Setting` tab and then `Plans` to see more info about plans and pricing.
 
-<img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-07-plan-pricing.jpg" title="Pland and pricing" alt="Pland and pricing">
+<img class="center" loading="lazy" src="/images/free-nodejs-hosting/koyeb-07-plan-pricing.jpg" title="Plans and pricing" alt="Plans and pricing">
 
 ---
 
@@ -221,13 +221,13 @@ After that contrast, let’s look at some other options that are free but still 
 Some other services where you can host your Node.js application free/almost free but you need to put your credit card are as follows:
 
 1. Railway - [Railway](https://railway.app?referralCode=Tcesg7) is a great service with free $5 a month. We can even run a database on Railway without adding a credit card.
-1. Fly.io - Pretty good, it is like CDN for the backend. The [free plan](https://fly.io/docs/about/pricing/) has 3 shared-CPU-1x VMs with 256 MB of RAM. Asks for a credit-card on registration.
+1. Fly.io - Pretty good, it is like a CDN for the backend. The [free plan](https://fly.io/docs/about/pricing/) has 3 shared-CPU-1x VMs with 256 MB of RAM. Asks for a credit-card on registration.
 1. Google Cloud Run - You can host your Node.js app on [Google Cloud Run](https://cloud.google.com/run) as [serverless containers](/blog/2023/04/serverless-containers/). You can get up to [2 million requests](https://cloud.google.com/run/pricing) per month free. But it will involve setting up Google Cloud Registry and other tools. Part of Google Cloud Platform which asks for a credit card on registration.
 1. Glitch - [Glitch](https://glitch.com/pricing) can host one of your Node.js Apps for free. It is better used to code collaboratively than host a Node.js app or API.
 
-> You can host your Node.js App on all 3 of the big cloud providers AWS, Azure, and GCP and/or their function as a service (FAAS) serverless options or even on free-forever VM. But, they will ask for your credit-card.
+> You can host your Node.js App on all 3 of the big cloud providers AWS, Azure, and GCP and/or their function as a service (FAAS) serverless options or even on a free-forever VM. But, they will ask for your credit-card.
 
-You can even explore other cloud providers like IBM Cloud or Alibaba to host your Node.js app for $0 a month. Heroku will sunset it's free plan soon. I will leave the digging deeper part for you.
+You can even explore other cloud providers like IBM Cloud or Alibaba to host your Node.js app for $0 a month. Heroku will sunset its free plan soon. I will leave the digging deeper part for you.
 
 If your app needs a database, you can also use [Postgres with Docker](/blog/2021/12/docker-postgres/) or use free services like ElephantSQL or Neon.tech.
 

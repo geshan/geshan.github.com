@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Node.js Postgresql tutorial: Build a simple REST API with Express step-by-step'
+title: 'Node.js PostgreSQL tutorial: Build a simple REST API with Express step-by-step'
 date: 2021-01-01T21:15:35.000+11:00
 comments: true
 tags:
@@ -8,15 +8,15 @@ tags:
 - Node.js
 - Postgres
 cover: "/images/nodejs-postgresql-tutorial/01nodejs-postgres-tutorial.jpg"
-pagetitle: 'Node.js Postgresql tutorial: Build a simple REST API with Express step-by-step'
+pagetitle: 'Node.js PostgreSQL tutorial: Build a simple REST API with Express step-by-step'
 description: Follow this 2500+ word step-by-step tutorial to learn Node.js and PostgreSQL
-  together. You will build a REST API for quotes using Express Js in this guide.
+  together. You will build a REST API for quotes using Express.js in this guide.
 keywords: Nodejs postgres tutorial, Node.js postgres tutorial, nodejs postgres, nodejs
   express postgres, node.js express postgres example, nodejs postgres express tutorial,
   Node js postgresql tutorial, node js postgres tutorial
 
 ---
-Node.js can be used efficiently with relational databases like PostgreSQL. In this post about Node.js PostgreSQL tutorial, we are going to build a REST API for Quotes step-by-step using Express Js.
+Node.js can be used efficiently with relational databases like PostgreSQL. In this post about Node.js PostgreSQL tutorial, we are going to build a REST API for Quotes step-by-step using Express.js.
 
 <!-- more -->
 
@@ -42,36 +42,36 @@ Node.js can be used efficiently with relational databases like PostgreSQL. In th
 
 </nav>
 
-You can read my previous tutorial to try [Node.js with MySQL](/blog/2020/11/nodejs-mysql-tutorial/). You should read this guide to use [Docker with Node.js](/blog/2020/11/nodejs-with-docker/), it is also a step-by-step guide. You can, of course, carry on with this Node.js with PostgreSQL tutorial :).
+You can read my previous tutorial to try [Node.js with MySQL](/blog/2020/11/nodejs-mysql-tutorial/). You should read this guide to use [Docker with Node.js](/blog/2020/11/nodejs-with-docker/). It is also a step-by-step guide. You can, of course, carry on with this Node.js with PostgreSQL tutorial :).
 
-> For your convinience, each step has been carved out as a distinct pull reqeust so that you can follow the tutorial with ease.
+> For your convenience, each step has been carved out as a distinct pull request so that you can follow the tutorial with ease.
 
 ## Prerequisites
 
 1. You have Node.js (preferably Node 18.x) installed and running on your machine (or Node.js running with a docker container).
-2. You are aware of how Node.js generally works and also have a bit of Express Js experience.
+2. You are aware of how Node.js generally works and also have a bit of Express.js experience.
 3. Having some knowledge of Git and GitHub will be really useful.
 4. For the database we will use a free database on [ElephantSQL](https://www.elephantsql.com/), so please register and set up a free PostgreSQL database there. Of course, you should know how a relational database works. If you want to use PostgreSQL locally you should try out [Docker and PostgreSQL](/blog/2021/12/docker-postgres/).
 5. You are able to code using an IDE. I will be using VS Code as an editor but you are free to use any code editor of your choice for this Node.js PostgreSQL tutorial.
 
 ## Steps for Node.js PostgreSQL tutorial
 
-We will be building a very simple REST API with Express Js that can send out some quotes. A quick refresher on what [REST APIs](https://www.mulesoft.com/resources/api/what-is-rest-api-design) are would be greatly helpful at this point.
+We will be building a very simple REST API with Express.js that can send out some quotes. A quick refresher on what [REST APIs](https://www.mulesoft.com/resources/api/what-is-rest-api-design) are would be greatly helpful at this point.
 
 > It will be great to read about HTTP verbs and brush up on some cURL commands too. We will be using cURL to run the examples.
 
-At this juncture, we believe that your Node.js is running fine. So let’s start with setting up Express js:
+At this juncture, we believe that your Node.js is running fine. So let’s start with setting up Express.js:
 
 ### Setup Express with express generator
 
-To step Express js with [express-generator](https://expressjs.com/en/starter/generator.html) run the following command:
+To set up Express.js with [express-generator](https://expressjs.com/en/starter/generator.html) run the following command:
 
 ``` bash
 npx express-generator --no-view --git nodejs-postgresql
 ```
 
 The `--no-view` parameter tells the generator to generate the Express app without any view like Pug. The other `--git` parameter indicates that we want to add the default `.gitignore` file in our Express app.
-It will create the needed files in `nodesj-postgresql` directory. Your express will be set up when the command runs successfully. To quickly check if Express is setup correctly run the below:
+It will create the needed files in the `nodesj-postgresql` directory. Your Express app will be set up when the command runs successfully. To quickly check if Express is set up correctly run the below:
 
 ``` bash
 cd nodejs-posgresql && npm install && DEBUG=nodejs-posgresql:* npm start
@@ -81,7 +81,7 @@ You should see something similar on your browser when you hit `http://localhost:
 
 <img class="center" loading="lazy" src="/images/nodejs-postgresql-tutorial/02express.jpg" title="Express running on local at port 3000" alt="Express running on local at port 3000">
 
-The generated barebones Express Js app can be viewed in this [pull request](https://github.com/geshan/nodejs-posgresql/pull/1/files).
+The generated barebones Express.js app can be viewed in this [pull request](https://github.com/geshan/nodejs-posgresql/pull/1/files).
 
 #### Delete the public folder
 
@@ -95,7 +95,7 @@ rm -rf public
 
 #### Delete unnecessary existing routes then create a new route for quotes
 
-At this juncture, we will delete the unnecessary users' route found in `routes/users.js`. Consequently, we will add `routes/quotes.js` file that will have the following content:
+At this juncture, we will delete the unnecessary users' route found in `routes/users.js`. Consequently, we will add a `routes/quotes.js` file that will have the following content:
 
 ``` js
 const express = require('express');
@@ -148,7 +148,7 @@ The changes on the above file are only on lines 7 and 18 where the users’ rout
 
 #### Change index route to give out JSON
 
-The last change in this step is on line 6 of `index.js` file found in the root of the project. We will edit it to send out JSON in place of rendering a view. The file will look like before after this change:
+The last change in this step is on line 6 of the `index.js` file found in the root of the project. We will edit it to send out JSON in place of rendering a view. The file will look like below after this change:
 
 ``` js
 var express = require('express');
@@ -170,7 +170,7 @@ To swiftly view the output of the above changes run the following:
 DEBUG=nodejs-postgresql:* npm start
 ```
 
-Then hit `http://localhost:3000/quotes` on the browser tab, you will see something like below:
+Then hit `http://localhost:3000/quotes` on the browser tab, and you will see something like below:
 
 <img class="center" loading="lazy" src="/images/nodejs-postgresql-tutorial/03quotes-static.jpg" title="Quotes API with static output" alt="Quotes API with static output">
 
@@ -200,7 +200,7 @@ Here is how it looks on the Elephant SQL interface:
 
 <img class="center" loading="lazy" src="/images/nodejs-postgresql-tutorial/04create-table-elephant-sql.jpg" title="Create Quotes table on Elephant SQL interface" alt="Create Quotes table on Elephant SQL interface">
 
-This is a very simple table with 5 columns. The first one is the `id` which is a sequence and primary key. Then there are `quote` and `author` both are variable characters.
+This is a very simple table with 5 columns. The first one is the `id` which is a sequence and primary key. Then there are `quote` and `author`; both are variable characters.
 
 After that `created_at` and `updated_at` are both time stamps. There is a unique index added to the `quote` column so that we don’t have the same quote more than once. After the table is created we will fill up some quotes in the `quote` table executing the insert SQL below:
 
@@ -239,7 +239,7 @@ You can find the init database SQL file in this [pull request](https://github.co
 
 ### Link Node.js with Postgres
 
-To link up the Node.js Express Js application with the database that we have set up we will need to install the Postgres npm library. To get this useful library please run the following command:
+To link up the Node.js Express.js application with the database that we have set up we will need to install the Postgres npm library. To get this useful library please run the following command:
 
 ``` bash
 npm install --save pg
@@ -249,7 +249,7 @@ The changes we have got by installing this npm package are in this [pull request
 
 ### Show Quotes - GET API with pagination
 
-When you go to `http://localhost:3000/quotes` after starting the Express Js app, you can see something like below:
+When you go to `http://localhost:3000/quotes` after starting the Express.js app, you can see something like below:
 
 ``` js
 {
@@ -331,7 +331,7 @@ module.exports = {
 }
 ```
 
-At this juncture, we will add `services/quotes.js` file which will have contents as below:
+At this juncture, we will add a `services/quotes.js` file which will have contents as below:
 
 ``` js
 const db = require('./db');
@@ -378,19 +378,19 @@ router.get('/', async function(req, res, next) {
 module.exports = router;
 ```
 
-The main change here in the `routes/quotes.js` file is the addition of quotes service. After that, the `/quotes` is getting the quotes dynamically using the added quotes service.
+The main change here in the `routes/quotes.js` file is the addition of the quotes service. After that, the `/quotes` route is getting the quotes dynamically using the added quotes service.
 
 Please take note that the quotes are already paginated, meaning `https://localhost:3000/quotes?page=2` will give out quotes 11-20 as it has 10 quotes per page in the config.js file. You can also represent the quotes as a [TypeScript Record](/blog/2022/12/typescript-record/) Type which makes it easier to find by Id. The output at this point for page 2 should look something like below:
 
 <img class="center" loading="lazy" src="/images/nodejs-postgresql-tutorial/06quotes-api-page-2.jpg" title="Quotes on page 2 fetched dynamically from the database table" alt="Quotes on page 2 fetched dynamically from the database table">
 
-Now let’s proceed to add the POST quote API which will insert a new quote on the database. As above, you can view all file changes for this step in this neatly organized [pull request](https://github.com/geshan/nodejs-posgresql/pull/5/files).
+Now let’s proceed to add the POST quote API which will insert a new quote into the database. As above, you can view all file changes for this step in this neatly organized [pull request](https://github.com/geshan/nodejs-posgresql/pull/5/files).
 
 ### Save a new quote - POST API for Node.js PostgreSQL tutorial
 
 To create a new quote we will keep it a simple POST API. We will not use any validation library and keep the response codes as simple as possible.
 
-The first thing we will do for adding the save new quote endpoint is to add it to the `/routes/quotes.js` file just above `module.exports = router` line as shown below:
+The first thing we will do for adding the save new quote endpoint is to add it to the `/routes/quotes.js` file just above the `module.exports = router` line as shown below:
 
 ``` js
 /* POST quotes */
@@ -406,7 +406,7 @@ router.post('/', async function(req, res, next) {
 module.exports = router;
 ```
 
-For the time being, we will not add any code level validation. The database table `quote`  has the `quote` field required and 255 characters. So, if the quote is empty it will get a database level error. Unlike MySQL, PostgreSQL will give an error if the quote is longer than 255 characters.
+For the time being, we will not add any code level validation. The database table `quote` has the `quote` field required and 255 characters. So, if the quote is empty it will get a database level error. Unlike MySQL, PostgreSQL will give an error if the quote is longer than 255 characters.
 
 In a more real-life scenario, I would recommend using a validation library for these kinds of cases. For now, let’s add the `create` method in `/services/quotes.js` like below:
 
@@ -431,7 +431,7 @@ module.exports = {
 }
 ```
 
-After you run the server, you can try the following curl to see if it create a new quote:
+After you run the server, you can try the following curl to see if it creates a new quote:
 
 ``` bash
 curl -i -X POST -H 'Accept: application/json' \
@@ -441,7 +441,7 @@ curl -i -X POST -H 'Accept: application/json' \
 
 It should come back with a 200 response saying the quote has been created. You can try other quotes from this [post](https://dzone.com/articles/best-programming-jokes-amp-quotes).
 
-With the create quote POST API working. You can easily build upon it to create the edit and the delete quote endpoints with respective `UPDATE` and `DELETE` SQL statements. Just be careful to pass the right id to carry out those operations.
+With the create quote POST API working, you can easily build upon it to create the edit and the delete quote endpoints with respective `UPDATE` and `DELETE` SQL statements. Just be careful to pass the right id to carry out those operations.
 
 Similar to the previous steps, all the code changes for this step can be found in this [pull request](https://github.com/geshan/nodejs-posgresql/pull/6/files).
 
@@ -449,7 +449,7 @@ Similar to the previous steps, all the code changes for this step can be found i
 
 Till now it should be functional but we should not push validation to the database layer as it will be more resource expensive. So in the next part of this step, we will add validation on the code level.
 
-We will add a `validateCreate` method above `create` method in `/services/quotes.js` to do the validation like below:
+We will add a `validateCreate` method above the `create` method in `/services/quotes.js` to do the validation like below:
 
 ``` js
 function validateCreate(quote) {
@@ -528,7 +528,7 @@ Nodemon is great for development. Some other [Node.js alternatives](/blog/2022/0
 
 ## TLDR; quick rundown
 
-All the code shown above is in a public [GitHub repository](https://github.com/geshan/nodejs-posgresql), to quickly get started with what has already been built you can follow the steps below:
+All the code shown above is in a public [GitHub repository](https://github.com/geshan/nodejs-posgresql). To quickly get started with what has already been built you can follow the steps below:
 
 1. Clone the repository with: `git clone git@github.com:geshan/nodejs-posgresql.git`
 2. Then run `cd nodejs-postgresql`
@@ -542,4 +542,4 @@ All the code shown above is in a public [GitHub repository](https://github.com/g
 
 Setting up a REST API with Node.js and PostgreSQL was pretty fun till now. Still, it is more like scratching the surface. You can use the [GitHub repo](https://github.com/geshan/nodejs-posgresql) as a boilerplate to create simple REST APIs.
 
-> This tutorial is a great starting point to build a full-on real-life REST API. I hope you can use this as commencement of something exciting. Best of luck!
+> This tutorial is a great starting point to build a full-on real-life REST API. I hope you can use this as the commencement of something exciting. Best of luck!

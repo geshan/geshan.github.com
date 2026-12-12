@@ -39,7 +39,7 @@ The world of AI has been hyped for more than two years now since the release of 
 
 Ollama is an [open-source](https://github.com/ollama/ollama) tool mainly written in Go (89%) that runs open LLMs on your local machine (or a server). It acts like a bridge between any open LLM and your machine, not only running them but also providing an API layer on top of them so that another application or service can use them.
 
-[Ollama](https://ollama.com/) is a user-friendly and powerful software for running LLMs locally. It hides the complexities of LLMs, packaging them to be accessible and easily customizable with a [model file](https://github.com/ollama/ollama/blob/main/docs/modelfile.md). There are alternatives to Ollama, like [vllm](https://github.com/vllm-project/vllm) and [aphrodite](https://github.com/aphrodite-engine/aphrodite-engine), but Ollama is surely the most popular one. Ollama provides a clean, user-friendly interface that allows you to interact directly with LLMs, tailoring the experience to your needs.
+[Ollama](https://ollama.com/) is user-friendly and powerful software for running LLMs locally. It hides the complexities of LLMs, packaging them to be accessible and easily customizable with a [model file](https://github.com/ollama/ollama/blob/main/docs/modelfile.md). There are alternatives to Ollama, like [vllm](https://github.com/vllm-project/vllm) and [aphrodite](https://github.com/aphrodite-engine/aphrodite-engine), but Ollama is surely the most popular one. Ollama provides a clean, user-friendly interface that allows you to interact directly with LLMs, tailoring the experience to your needs.
 
 ## Ollama blog post series
 
@@ -57,11 +57,11 @@ Below are some important features of Ollama:
 
 ### Privacy and offline access
 
-One of the most important features of Ollama is privacy and offline access. You can run open models privately on your machine, even without internet access. This not only enables you to use an LLM (say, for code suggestions) on a plane but also keeps your data on your local machine. Your data and files can stay safe in your local machine, and other big tech companies do not see it or get to use it for other purposes like training an LLM. This is a big advantage of Ollama over other cloud-based LLM services which send your data to the cloud for processing and may use it for other purposes.
+One of the most important features of Ollama is privacy and offline access. You can run open models privately on your machine, even without internet access. This not only enables you to use an LLM (say, for code suggestions) on a plane but also keeps your data on your local machine. Your data and files can stay safe on your local machine, and other big tech companies do not see it or get to use it for other purposes like training an LLM. This is a big advantage of Ollama over other cloud-based LLM services which send your data to the cloud for processing and may use it for other purposes.
 
 ### Model management
 
-Adding a new model to the library of local models is easy. You can pull a model with `ollama pull` command and run it. At the time of writing, there are 150+ models you can pull and run locally, from DeepSeek R1 to Smollm, you can run popular models like Llama 3, Phi 4, Gemma 2, Mistral to code-specific models like Codeqwen, and Codestral. There is no need to navigate any complex format or dependencies or install any other software on your machine. You can pull a model and run it; if your system's resources support it, it will run easily.
+Adding a new model to the library of local models is easy. You can pull a model with the `ollama pull` command and run it. At the time of writing, there are 150+ models you can pull and run locally, from DeepSeek R1 to Smollm; you can run popular models like Llama 3, Phi 4, Gemma 2, and Mistral, as well as code-specific models like Codeqwen and Codestral. There is no need to navigate any complex format or dependencies or install any other software on your machine. You can pull a model and run it; if your system's resources support it, it will run easily.
 
 ### Seamless installation
 
@@ -77,7 +77,7 @@ With Ollama, you can tweak parameters and extract the most value out of LLMs on 
 
 ### Hardware acceleration
 
- Figuring out the resource and computational needs of the LLMs, Ollama can leverage the available hardware resources on your system including GPUs and CPUs. To check this you can run a `ollama ps` command and see the [resource](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-tell-if-my-model-was-loaded-onto-the-gpu) usage. Ollama makes sure the resources in your machine are utilized efficiently which enables you to run even large LLMs easily.
+Figuring out the resource and computational needs of the LLMs, Ollama can leverage the available hardware resources on your system including GPUs and CPUs. To check this you can run the `ollama ps` command and see the [resource](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-tell-if-my-model-was-loaded-onto-the-gpu) usage. Ollama makes sure the resources in your machine are utilized efficiently which enables you to run even large LLMs easily.
 
 ### Adding a user interface
 
@@ -87,7 +87,7 @@ In the next section, you will learn how to install and use Ollama.
 
 ## How to run Ollama locally
 
-Ollama is easy to install and use on any operating system, be it Windows, Linux or Mac. For this guide, you will install it on a Mac and run the `smollm2` model with 135 million parameters which is 271 MB. The [smollm](https://ollama.com/library/smollm) 135 M parameters is 92 MB which is one of the smallest but still useful models.
+Ollama is easy to install and use on any operating system, be it Windows, Linux or Mac. For this guide, you will install it on a Mac and run the `smollm2` model with 135 million parameters which is 271 MB. The [smollm](https://ollama.com/library/smollm) 135M parameter model is 92 MB, which is one of the smallest but still useful models.
 
 To install Ollama on the operating system of your choice, you can navigate to the official Ollama [download](https://ollama.com/download) page. It looks as follows:
 
@@ -132,19 +132,19 @@ You can type in `/bye` to stop the running model and get out of its prompt. Cong
 
 ### Run DeepSeek R1 with Ollama
 
-To run DeepSeek R1 8 billion parameter model you can run the following command:
+To run the DeepSeek R1 8 billion parameter model, you can run the following command:
 
 ```bash
 ollama run deepseek-r1:8b
 ```
 
-Keep in mind, you are downloading almost 4.9 GB of data, so depending on your internet speed it might take minutes (or hours, I can’t say). With Ollama you can try many open models, have a look at their [models](https://ollama.com/search) page and you can choose which model you would like to run on your local machine. Make sure that you have enough resources, memory, CPU and disk space to run a really large model. For instance the DeepSeek R1 671B parameters model is 404 GB which will surely not run on a consumer-grade laptop.
+Keep in mind, you are downloading almost 4.9 GB of data, so depending on your internet speed it might take minutes (or hours, I can’t say). With Ollama you can try many open models; have a look at their [models](https://ollama.com/search) page and you can choose which model you would like to run on your local machine. Make sure that you have enough resources, memory, CPU and disk space to run a really large model. For instance the DeepSeek R1 671B parameter model is 404 GB which will surely not run on a consumer-grade laptop.
 
 In my case, after a few minutes of waiting the `deepseek-r1:8b` model was downloaded and it ran. You can run the same question/prompt of `why is the sky blue? give the shortest possible answer` and see the response from the model as seen below:
 
 <img class="center" src="/images/what-is-ollama/06ollama-deepseek-r1.jpg" loading="lazy" title="Running Deepseek R1 8 billion parameters model (4.9 GB) with Ollama" alt="Running Deepseek R1 8 billion parameters model (4.9 GB) with Ollama">
 
-As you can see above, DeepSeek R1 (R for reasoning) apparently “thinks” and then gives back a response. That's is something new. To stop the model and exit the chat you can type `/bye` and then get back to the bash.
+As you can see above, DeepSeek R1 (R for reasoning) apparently “thinks” and then gives back a response. That's something new. To stop the model and exit the chat you can type `/bye` and then get back to bash.
 
 ### Where does Ollama store the models
 
@@ -152,7 +152,7 @@ Depending on your operating system and how you installed Ollama it may vary. In 
 
 <img class="center" src="/images/what-is-ollama/07ollama-model-storage.jpg" loading="lazy" title="Ollama stores models at ~/.ollama/models" alt="Ollama stores models at ~/.ollama/models">
 
-Ollama stores the models at `~/.ollama/models` on Linux machines as well. It can be changed by setting an [environment variable](https://github.com/ollama/ollama/blob/main/docs/faq.md#setting-environment-variables-on-linux) called `OLLAMA_MODELS`.  In the next part of this series, you will learn about [Ollama commands](/blog/2025/02/ollama-commands/).
+Ollama stores the models at `~/.ollama/models` on Linux machines as well. It can be changed by setting an [environment variable](https://github.com/ollama/ollama/blob/main/docs/faq.md#setting-environment-variables-on-linux) called `OLLAMA_MODELS`. In the next part of this series, you will learn about [Ollama commands](/blog/2025/02/ollama-commands/).
 
 ## Conclusion
 

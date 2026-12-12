@@ -12,7 +12,7 @@ pagetitle: "How to Use Enums in TypeScript for Cleaner Code"
 description: "Discover how to use enums in TypeScript to create cleaner code and improve your programming skills! Learn how to define, assign, and use enums for more readable and organized code."
 keywords: typescript enum, enum typescript, typescript enums, enums typescript
 ---
-TypeScript has emerged as a powerful tool that brings static typing to JavaScript, enhancing code maintainability and reducing bugs. One of TypeScript's features that significantly contributes to code clarity and organization is Enum, short for enumeration. In this blog post, you will learn more about Enums in TypeScript, why and how to use them, let’s get going!
+TypeScript has emerged as a powerful tool that brings static typing to JavaScript, enhancing code maintainability and reducing bugs. One of TypeScript's features that significantly contributes to code clarity and organization is Enum, short for enumeration. In this blog post, you will learn more about Enums in TypeScript, why and how to use them. Let’s get going!
 
 <!-- more -->
 
@@ -38,7 +38,7 @@ TypeScript has emerged as a powerful tool that brings static typing to JavaScrip
 
 Enums, short for enumerations, are a feature of languages that allows developers to define a set of named constants, allowing developers to represent a group of related values in a more meaningful and readable way. These named constants represent a distinct set of values that are related in some way. 
 
-Enums are available in other languages like [Java and C#](https://weyprecht.de/2019/10/16/enums-in-csharp-and-java/), even databases like [MySQL](https://dev.mysql.com/doc/refman/8.0/en/enum.html) and [Postgres](https://dev.mysql.com/doc/refman/8.0/en/enum.html) have Enum types.  Unfortunately, JavaScript does not support Enums natively, even though a workaround is to use a regular JavaScript object as a proxy Enum. TypeScript, on the other hand, has support for Enums. In TypeScript, Enums make it possible to create a symbolic name for a set of values, providing more meaningful names to improve code readability.
+Enums are available in other languages like [Java and C#](https://weyprecht.de/2019/10/16/enums-in-csharp-and-java/); even databases like [MySQL](https://dev.mysql.com/doc/refman/8.0/en/enum.html) and [Postgres](https://dev.mysql.com/doc/refman/8.0/en/enum.html) have Enum types. Unfortunately, JavaScript does not support Enums natively, even though a workaround is to use a regular JavaScript object as a proxy Enum. TypeScript, on the other hand, has support for Enums. In TypeScript, Enums make it possible to create a symbolic name for a set of values, providing more meaningful names to improve code readability.
 
 Let's dive deeper into the structure of Enums in TypeScript. Enum declarations begin with the `enum` keyword, followed by the name of the enumeration. Inside the braces, you list the possible values of the enum, each separated by a comma. Below is a simple Enum for traffic lights:
 
@@ -52,7 +52,7 @@ enum TrafficLights {
 
 In this example, you have created an enum named `TrafficLights` with three possible values: `Red`, `Yellow`, and `Green`. By default, TypeScript assigns numeric values starting from 0 to each enum member. In this case, `Red` will have the value 0, `Yellow` will have 1, and so on.
 
-In the next section, you will learn why to use Enums in Typescript.
+In the next section, you will learn why to use Enums in TypeScript.
 
 ## Why Use TypeScript Enums
 
@@ -64,7 +64,7 @@ Enums improve the readability of your code by replacing magic numbers or strings
 
 ### Code Maintainability
 
-Enums make your code more maintainable by centralizing the definition of related constants. If you ever need to add, remove, or modify a value, you can do so in one place – the enum declaration; rather than hunting through your codebase for every occurrence of a particular constant. It is also helpful to replace existing values by searching for the enum.
+Enums make your code more maintainable by centralizing the definition of related constants. If you ever need to add, remove, or modify a value, you can do so in one place – the enum declaration, rather than hunting through your codebase for every occurrence of a particular constant. It is also helpful to replace existing values by searching for the enum.
 
 ### Autocompletion Support
 
@@ -93,7 +93,7 @@ enum OrderStatus {
 }
 ```
 
-In this example, we've defined an enum named `OrderStatus` with four possible values: `Placed`, `Packed`, `Shipped`, and `Delivered`.  More on what the values will be for the above Enum in the next segment.
+In this example, we've defined an enum named `OrderStatus` with four possible values: `Placed`, `Packed`, `Shipped`, and `Delivered`. More on what the values will be for the above Enum in the next segment.
 
 
 ### Order Status with Numeric Enums
@@ -123,7 +123,7 @@ You can try out all the examples locally with TypeScript or on the [TypeScript P
 
 <img class="center" loading="lazy" src="/images/typescript-enum/02typescript-enum-playground.jpg" title="Order Status TypeScript enum example running on TypeScript playground" alt="Order Status TypeScript enum example running on TypeScript playground">
 
-You can run all the code examples in this blog post on the TypeScript Playground to see how they run and what they compile to in the form of JavaScript. Next, you will look into Order Status enum with strings.
+You can run all the code examples in this blog post on the TypeScript Playground to see how they run and what they compile to in the form of JavaScript. Next, you will look into the Order Status enum with strings.
 
 ### Order Status with String Enums
 
@@ -159,7 +159,7 @@ This flexibility can be useful in scenarios where a mix of data types is require
 
 ## More about Enums
 
-There are more things to Enums than the ones already mentioned in this post. It would be useful for you to know about [Ambient Enums](https://levelup.gitconnected.com/introduction-to-typescript-enums-const-and-ambient-enums-1fe686b67495), which are basically like a redefinition of existing enums. Similarly, it would be helpful to know about [extracting object type of Enums](https://www.digitalocean.com/community/tutorials/how-to-use-enums-in-typescript#extracting-the-object-type-of-enums), which can make it easier to use an Enum as a Type in TypeScript. Another couple of interesting things about Enums that would be handy for you to know are how enums are represented at [runtime](https://www.typescriptlang.org/docs/handbook/enums.html#enums-at-runtime) and [compile time](https://www.typescriptlang.org/docs/handbook/enums.html#enums-at-compile-time).
+There are more things to Enums than the ones already mentioned in this post. It would be useful for you to know about [Ambient Enums](https://levelup.gitconnected.com/introduction-to-typescript-enums-const-and-ambient-enums-1fe686b67495), which are basically like a redefinition of existing enums. Similarly, it would be helpful to know about [extracting the object type of Enums](https://www.digitalocean.com/community/tutorials/how-to-use-enums-in-typescript#extracting-the-object-type-of-enums), which can make it easier to use an Enum as a Type in TypeScript. Another couple of interesting things about Enums that would be handy for you to know are how enums are represented at [runtime](https://www.typescriptlang.org/docs/handbook/enums.html#enums-at-runtime) and [compile time](https://www.typescriptlang.org/docs/handbook/enums.html#enums-at-compile-time).
 
 ## Conclusion
 

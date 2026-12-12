@@ -9,7 +9,7 @@ tags:
 - Web Development
 cover: "/images/axios-retry/01axios-retry.jpg"
 pagetitle: A beginner's guide to retrying failed requests with Axios Retry
-description: "In this guide, you will learn how to use Axios Retry plugin to retry failed request with Axios applying certain rules. Get going now!"
+description: "In this guide, you will learn how to use the Axios Retry plugin to retry failed requests with Axios applying certain rules. Get going now!"
 keywords: axios retry, retry axios, retry failed request axios
 ---
 In the ever-evolving world of web development, handling HTTP requests is a fundamental task. Whether you're building a frontend application or a backend service, you'll likely find yourself dealing with APIs and remote servers. [Axios](https://axios-http.com/docs/intro), a popular JavaScript library, simplifies the process of making HTTP requests. However, what happens when those requests fail? In this beginner’s guide, you will explore how to tackle this issue by using [Axios Retry](https://www.npmjs.com/package/axios-retry), an essential plugin that can save you time and frustration. Let's get started!
@@ -40,7 +40,7 @@ Before delving into Axios and Axios Retry, let's understand the importance of re
 
 * Reduced Manual Intervention: Without automated retry mechanisms, developers may need to intervene and manually retry requests, which is neither efficient nor scalable.
 
-With the above in mind, in the next part,  you will learn about Axios.
+With the above in mind, in the next part, you will learn about Axios.
 
 ## What is Axios?
 
@@ -58,7 +58,7 @@ Axios Retry is an Axios plugin that simplifies the process of retrying failed re
 
 * Enhances Code Readability: By encapsulating retry logic within [Axios interceptors](/blog/2022/12/axios-interceptors/), your code remains clean and maintainable, improving readability.
 
-Axios retry plugin has a flexible config you can use, which is described in the next section.
+The Axios retry plugin has a flexible config you can use, which is described in the next section.
 
 ### Axios retry config
 
@@ -68,7 +68,7 @@ The main configs from that table are:
 
 * Retries - number of retries to do when the request fails.
 * Retry condition - the condition should pass for the next retry to take place. By default, it retries on 5xx errors on idempotent requests.
-* Retry delay - the delay in milliseconds between retrieved requests. [Exponential backoff](https://developers.google.com/analytics/devguides/reporting/core/v3/errors#backoff) is one of the best strategies for it.
+* Retry delay - the delay in milliseconds between retried requests. [Exponential backoff](https://developers.google.com/analytics/devguides/reporting/core/v3/errors#backoff) is one of the best strategies for it.
 
 Below is an example that uses all the above configs.
 
@@ -92,7 +92,7 @@ For this example, you will send an HTTP GET request to a dummy server by Postman
 
 ### Use axios retry to retry failed requests
 
-For the request retry example, while calling the Postman Echo test server, you will follow some rules. The rules are, that you will retry 3 times and there will be a delay of more than 1 * no. of retries second + random number of milliseconds between each retry – this is the [exponential backoff](https://cloud.google.com/iot/docs/how-tos/exponential-backoff#example_algorithm) algorithm. The retry will be done only in the case of `500` and `501` response codes.
+For the request retry example, while calling the Postman Echo test server, you will follow some rules. The rules are, that you will retry 3 times and there will be a delay of more than 1 * no. of retries seconds + random number of milliseconds between each retry – this is the [exponential backoff](https://cloud.google.com/iot/docs/how-tos/exponential-backoff#example_algorithm) algorithm. The retry will be done only in the case of `500` and `501` response codes.
 
 Just to complete the circuit, you will change the request URL after 2 retries to a URL that sends back a 200 response so that the third retry is not required. You will also log the number of retries and response status if the request is successful. Below is the code that follows all these rules in a file named `index.js`:
 
@@ -133,19 +133,19 @@ axiosRetry(axios, {
 
 You first import `axios` and `axois retry` in the above script. Then set the config for Axios retry to follow all the above defined rules of 3 retries and exponential backoff.
 
-Then in the async function, you call the Postman Echo endpoint that always sends back a 500. If you are using Node 18+ and `module` in package.json you can try [top-level await](https://github.com/geshan/axios-retry/blob/master/index.js#L34-L36) too.  In case of an error, it is logged. If the response comes back successfully the status code is logged.
+Then in the async function, you call the Postman Echo endpoint that always sends back a 500. If you are using Node 18+ and `module` in package.json you can try [top-level await](https://github.com/geshan/axios-retry/blob/master/index.js#L34-L36) too. In case of an error, it is logged. If the response comes back successfully the status code is logged.
 
-Another interesting aspect to note here is, that each retry attempt number is logged in the `onRetry` function. After retry no. 2, you change the request URL to become successful. To make the requests more resilient you can also add a [timeout to Axios](/blog/2022/11/axios-timeout/) request. The script runs like below when you run it with `time node index.js` (you can also use `node index.js`, time is used here to see how long the whole script takes:
+Another interesting aspect to note here is, that each retry attempt number is logged in the `onRetry` function. After retry no. 2, you change the request URL to become successful. To make the requests more resilient you can also add a [timeout to Axios](/blog/2022/11/axios-timeout/) request. The script runs like below when you run it with `time node index.js` (you can also use `node index.js`; time is used here to see how long the whole script takes):
 
-<img class="center" loading="lazy" src="/images/axios-retry/02axios-retry-script-run.jpg" title="Axios retry script with 3 retries and exponetial backoff output" alt="Axios retry script with 3 retries and exponetial backoff output">
+<img class="center" loading="lazy" src="/images/axios-retry/02axios-retry-script-run.jpg" title="Axios retry script with 3 retries and exponential backoff output" alt="Axios retry script with 3 retries and exponential backoff output">
 
-Because of the exponential backoff, the script takes 11.5 seconds to run after 2 retires. You can find this code in an open source [GitHub repository](https://github.com/geshan/axios-retry) for your reference. In the next section, you will learn about how do other alternatives to Axios retry compare to it.
+Because of the exponential backoff, the script takes 11.5 seconds to run after 2 retries. You can find this code in an open source [GitHub repository](https://github.com/geshan/axios-retry) for your reference. In the next section, you will learn about how other alternatives to Axios retry compare to it.
 
 ## NpmTrends comparison
 
-There are not many alternatives to Axois Retry. One of them is Retry Axois but it is not as popular as the Axios Retry. Of course, you can whip up your own solution using [Axois interceptors](/blog/2022/12/axios-interceptors/) but that won’t be an optimal solution. Below is a quick comparison of the alternatives retry Axios and Axios retry interceptor from [NPM Trends](https://npmtrends.com/axios-retry-vs-axios-retry-interceptor-vs-retry-axios) :
+There are not many alternatives to Axios Retry. One of them is Retry Axios, but it is not as popular as Axios Retry. Of course, you can whip up your own solution using [Axios interceptors](/blog/2022/12/axios-interceptors/) but that won’t be an optimal solution. Below is a quick comparison of the alternatives retry Axios and Axios retry interceptor from [NPM Trends](https://npmtrends.com/axios-retry-vs-axios-retry-interceptor-vs-retry-axios):
 
-<img class="center" loading="lazy" src="/images/axios-retry/03axios-retry-alt-comparision.jpg" title="Axios retry popularity comparision to its alternatives" alt="Axios retry popularity comparision to its alternatives">
+<img class="center" loading="lazy" src="/images/axios-retry/03axios-retry-alt-comparision.jpg" title="Axios retry popularity comparison to its alternatives" alt="Axios retry popularity comparison to its alternatives">
 
 As you can see, Axios Retry currently has more than 2.5 million downloads per week whereas Retry Axios has around 600K downloads per week. Similarly, `axios-retry-interceptor` has only around 50 downloads per week. So, it is safe to say that Axios Retry is the most popular retry plugin/library for retrying requests in Axios.
 

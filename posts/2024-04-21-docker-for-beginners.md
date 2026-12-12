@@ -57,11 +57,11 @@ Next, you will learn why to use containers and Docker. Carry on reading!
 
 ## Why Use Containers and Docker?
 
-The simple reason to use Docker is you can ship your machine, how?
+The simple reason to use Docker is you can ship your machine. How?
 
 <img class="center" loading="lazy" src="/images/docker-for-beginners/02docker-works.jpg" title="Works on your machine, ship your machine" alt="Works on your machine, ship your machine">
 
-Apart from the above [meme](https://www.reddit.com/r/ProgrammerHumor/comments/cw58z7/it_works_on_my_machine/). On a serious note, several compelling reasons drive developers and businesses toward Docker, some of which are:
+Apart from the above [meme](https://www.reddit.com/r/ProgrammerHumor/comments/cw58z7/it_works_on_my_machine/), on a serious note, several compelling reasons drive developers and businesses toward Docker, some of which are:
 
 1. **Reproducibility**: Docker packages the entire application stack, including all of its dependencies, into a single container. This ensures that the application will behave consistently across different environments, eliminating dependency issues and making it easier to reproduce results.
 1. **Efficiency**: Docker containers share the host operating system's kernel, which makes them lightweight and efficient compared to virtual machines. This translates to faster startup times, lower resource utilization, and improved performance.
@@ -114,7 +114,7 @@ This can be better understood visually:
 
 <img class="center" loading="lazy" src="/images/serverless-container/03docker-build-run.jpg" title="Visual representation of Docker build to image and run as container" alt="Visual representation of Docker build to image and run as container"> 
 
-For a more production-like Docker pipeline, you will also need a container registry and a different software or service that runs and orchestrates those running containers. Below is a visual representation of that kind of pipeline:
+For a more production-like Docker pipeline, you will also need a container registry and different software or a service that runs and orchestrates those running containers. Below is a visual representation of that kind of pipeline:
 
 <img class="center" loading="lazy" src="/images/serverless-container/05docker-run.jpg" title="Visual representation of Docker build to image push to registry, pull and run on a platform" alt="Visual representation of Docker build to image push to registry, pull and run on a platform">
 

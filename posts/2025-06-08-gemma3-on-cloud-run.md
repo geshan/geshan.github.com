@@ -10,10 +10,10 @@ tags:
 - Google Cloud Run
 cover: "/images/gemma3-on-cloud-run/01gemma3-on-cloud-run.jpg"
 pagetitle: "How to run Gemma 3 on Google Cloud Run, the easiest way with AI Studio"
-description: "Learn how to deploy Gemma 3 on Google Cloud Run using Google AI Studio, also understand the magic behind the process."
+description: "Learn how to deploy Gemma 3 on Google Cloud Run using Google AI Studio, and also understand the magic behind the process."
 keywords: gemma3 on google cloud run, gemma3 on gcp
 ---
-Gemma is a collection of lightweight, modern open models built by Google. They are designed to run fast on devices like phones, on machines in the cloud, to help developers create AI applications. In this post, you will learn the easiest and fastest way to run the latest version of [Gemma, 3](https://blog.google/technology/developers/gemma-3/) (4 B), on Google Cloud Run deployed from Google AI Studio. Let’s get started!
+Gemma is a collection of lightweight, modern open models built by Google. They are designed to run fast on devices like phones, or on machines in the cloud, to help developers create AI applications. In this post, you will learn the easiest and fastest way to run the latest version of [Gemma, 3](https://blog.google/technology/developers/gemma-3/) (4 B), on Google Cloud Run deployed from Google AI Studio. Let’s get started!
 
 <!-- more -->
 
@@ -30,7 +30,7 @@ Gemma is a collection of lightweight, modern open models built by Google. They a
 
 ## Gemma 3 on Cloud Run
 
-It is easy to deploy Gemma 3 (4 billion parameters model) on Google Cloud Run from Google AI Studio. Gemma 3 models’ sizes [range](https://ollama.com/library/gemma3) from 815 MB for 1B parameters to 17 GB for the 27B parameters. The model you will deploy is the 4B parameters model, which is 3.3 GB.
+It is easy to deploy Gemma 3 (4 billion parameter model) on Google Cloud Run from Google AI Studio. Gemma 3 models’ sizes [range](https://ollama.com/library/gemma3) from 815 MB for 1B parameters to 17 GB for the 27B parameters. The model you will deploy is the 4B parameter model, which is 3.3 GB.
 
 You will first create a new Google Cloud Project. You can deploy Gemma 3 from AI Studio with just a few clicks. When deployed from AI Studio, it uses Ollama under the hood to run Gemma 3 inside a container. In that container, there is a slim Go server/proxy to [verify](https://github.com/google-gemini/gemma-cookbook/blob/main/Demos/Gemma-on-Cloudrun/proxy.go#L86) the API key.
 
@@ -54,7 +54,7 @@ On [Google AI Studio](https://aistudio.google.com/), go to the `Chat` section, w
 
 <img class="center" src="/images/gemma3-on-cloud-run/04google-ai-studio-chat.jpg" loading="lazy" title="Google AI Studio with the default chat screen" alt="Google AI Studio with the default chat screen">
 
-Under the `Run setting` on the right side bar, click on the dropdown that has the model name selected, like `Gemini 2.5 Flash…`, then select `Gemma`, and after that click `Gemma 3 4B`, as seen below:
+Under the `Run setting` on the right sidebar, click on the dropdown that has the model name selected, like `Gemini 2.5 Flash…`, then select `Gemma`, and after that click `Gemma 3 4B`, as seen below:
 
 <img class="center" src="/images/gemma3-on-cloud-run/05gemma3-4b-on-ai-studio.jpg" loading="lazy" title="Select Gemma 3 with 4 billion parameters on Google AI Studio" alt="Select Gemma 3 with 4 billion parameters on Google AI Studio">
 
@@ -101,7 +101,7 @@ Hurray! You have Gemma 3 running on Google Cloud Run. Now you can use it in your
 
 ## The Docker image
 
-From the surface, it looks partially like magic, but most of the heavy lifting is being done by a prebuilt Docker image available on the Google Cloud Artifact registry (pkg.dev) built with Google Cloud Build. 
+From the surface, it looks partially like magic, but most of the heavy lifting is being done by a prebuilt Docker image available on the Google Cloud Artifact Registry (pkg.dev) built with Google Cloud Build. 
 
 When you read the official docs about [Gemma on Cloud Run](https://github.com/google-gemini/gemma-cookbook/tree/main/Demos/Gemma-on-Cloudrun), you can find out that there are pre-built Docker images like [Gemma 3:4B](http://us-docker.pkg.dev/cloudrun/container/gemma/gemma3-4b) on the package registry. As [GPUs on Cloud Run](https://cloud.google.com/run/docs/configuring/services/gpu) have become available on demand with no reservations needed, deploying any model with Ollama on Cloud Run has become much easier. 
 
@@ -134,15 +134,15 @@ You can run it on Google Cloud Shell as:
 
 <img class="center" src="/images/gemma3-on-cloud-run/12cloud-run-deploy-gemma3-4b.jpg" loading="lazy" title="Gcloud run deploy command to deploy Gemma 3 4B on Cloud Run" alt="Gcloud run deploy command to deploy Gemma 3 4B on Cloud Run">
 
-It might ask you to deploy with `no zonal redundancy`, write `y` for yes, and it should deploy the service and give you back a URL as follows:
+It might ask you to deploy with `no zonal redundancy`. Write `y` for yes, and it should deploy the service and give you back a URL as follows:
 
 <img class="center" src="/images/gemma3-on-cloud-run/13gemma3-deploy-with-cli.jpg" loading="lazy" title="Gemma 3 deploy with Gcloud run command" alt="Gemma 3 deploy with Gcloud run command">
 
-If you hit the URL key with the API key, you can see the `Ollama is running` message as seen below:
+If you hit the URL with the API key, you can see the `Ollama is running` message as seen below:
 
 <img class="center" src="/images/gemma3-on-cloud-run/14gemma3-running.jpg" loading="lazy" title="Gemma 3 running deployed with Gcloud run command" alt="Gemma 3 running deployed with Gcloud run command">
 
-There you have it. Now you know you have decoded the secret of what AI Studio is doing in the background to enable the API key. Gemma 3 is running on Google Cloud Run with Ollama and a proxy server written in Go.
+There you have it. Now you know; you have decoded the secret of what AI Studio is doing in the background to enable the API key. Gemma 3 is running on Google Cloud Run with Ollama and a proxy server written in Go.
 
 ## Conclusion
 

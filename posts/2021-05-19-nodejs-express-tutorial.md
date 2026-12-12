@@ -19,7 +19,7 @@ Express Js is one of the most popular Node.js frameworks. In this Node.js Expres
 
 <!-- more -->
 
-<img class="center" loading="lazy" src="/images/nodejs-express-tutorial/01nodejs-express-tutorial.jpg" title="Node.js express tutoral to build a simple 1 page website" alt="Node.js express tutoral to build a simple 1 page website">
+<img class="center" loading="lazy" src="/images/nodejs-express-tutorial/01nodejs-express-tutorial.jpg" title="Node.js express tutorial to build a simple 1 page website" alt="Node.js express tutorial to build a simple 1 page website">
 
 ## Table of contents
 
@@ -48,7 +48,7 @@ We will download the responsive theme which will have HTML, JS, and CSS files an
 
 Before we begin diving into the code, below are some nice to have prerequisites:
 
-1. You are generally aware of how Node.js and JavaScript works.
+1. You are generally aware of how Node.js and JavaScript work.
 1. Familiarity with NPM and installing NPM modules, so having npm and Node.js running locally is expected.
 1. Working with Git is a known concept for you. It will be useful if you want to clone and test out the project.
 1. Knowledge of basic HTML will also be greatly helpful
@@ -58,7 +58,7 @@ Time to get our hands dirty with the code.
 
 ## Setup project
 
-To begin, we will create an empty directory named `eventually-podcast` and setup NPM in it running the following commands:
+To begin, we will create an empty directory named `eventually-podcast` and set up NPM in it by running the following commands:
 
 ```bash
 mkdir eventually-podcast
@@ -94,7 +94,7 @@ mkdir views
 mkdir public
 ```
 
-We will copy the `assets` and `images` folder from the `html5up-eventually` folder we got after unzipping the theme zip file and copy it into `PROJECT_ROOT/public` folder. For my example, I am using headphone images from Pixabay and Unsplash. You can either use what you like or just go with the default provided images.
+We will copy the `assets` and `images` folders from the `html5up-eventually` folder we got after unzipping the theme zip file and copy them into the `PROJECT_ROOT/public` folder. For my example, I am using headphone images from Pixabay and Unsplash. You can either use what you like or just go with the default provided images.
 
 If you want you can also add a `favicon.ico` file using a [generator](https://realfavicongenerator.net/), I leave it up to you to add or not add a favicon.
 
@@ -104,7 +104,7 @@ After that, you can delete the `saas` folder inside the `assets` folder with:
 rm -rf public/assets/sass
 ```
 
-We will not be changing any of the CSS so we can safely delete the saas folder for the scope of this tutorial. Consequently, we will add 2 pug empty pug files in the `views` folder executing the following command:
+We will not be changing any of the CSS so we can safely delete the sass folder for the scope of this tutorial. Consequently, we will add 2 empty pug files in the `views` folder executing the following command:
 
 ```bash
 touch views/layout.pug
@@ -115,7 +115,7 @@ At this juncture your folder and file structure for the project will look simila
 
 <img class="center" loading="lazy" src="/images/nodejs-express-tutorial/05project-structure.jpg" title="Folder and file structure of the project with public and views" alt="Folder and file structure of the project with public and views">
 
-Of course, there will be `package.json` and `package-lock.json` as we have already installed Express and Pug in an earlier step. Subsequently, we will fill up the two Pug view files. I used [HTML to Pug](https://html-to-pug.com/) online tool to convert the HTML from the template to be Pug. Our `layout.pug` file should look like below:
+Of course, there will be `package.json` and `package-lock.json` as we have already installed Express and Pug in an earlier step. Subsequently, we will fill up the two Pug view files. I used [HTML to Pug](https://html-to-pug.com/) online tool to convert the HTML from the template to Pug. Our `layout.pug` file should look like below:
 
 ```
 doctype html
@@ -132,7 +132,7 @@ body.is-preload
   block body-content
 ```
 
-The two main things to notice here are, first,  the body is a block content that can be extended and changed as per need. And the second thing is on line 7, `#{title}` will be filled up dynamically. Next up, our `index.pug` file will have the following contents:
+The two main things to notice here are, first, the body is a block content that can be extended and changed as per need. And the second thing is on line 7, `#{title}` will be filled up dynamically. Next up, our `index.pug` file will have the following contents:
 
 ```
 extends layout
@@ -171,7 +171,7 @@ block body-content
   script(src='/assets/js/main.js')
 ```
 
-As `index.pug` extends the layout this template will only fill up the body part. Even here there are two variables used `#{mainText}` and `!{subText}`. The `!` in subtext denotes that it is [unescaped](https://pugjs.org/language/interpolation.html#string-interpolation-unescaped) but we know this string can be trusted as we are passing it ourselves from the server as we will see it in the next part. Generally, it is not advisable to use this as it can lead to unwanted code injection. In the next section, we will set up the server and the root route to render our templates.
+As `index.pug` extends the layout this template will only fill up the body part. Even here there are two variables used `#{mainText}` and `!{subText}`. The `!` in subtext denotes that it is [unescaped](https://pugjs.org/language/interpolation.html#string-interpolation-unescaped) but we know this string can be trusted as we are passing it ourselves from the server as we will see in the next part. Generally, it is not advisable to use this as it can lead to unwanted code injection. In the next section, we will set up the server and the root route to render our templates.
 
 ## Add the server and routes
 
@@ -208,20 +208,20 @@ app.listen(port, () => {
 Let’s evaluate what is happening in the above index.js file:
 
 1. Till line 5 we are instantiating a new express application which is our web server as well as the web application framework. 
-1. On lines 7-8 we are telling express that we will use `pug` as our views engine and views will be available in the `views` folder
+1. On lines 7-8 we are telling express that we will use `pug` as our view engine and views will be available in the `views` folder
 1. On line 9 we are routing all the static files in the `public` folder to be available from the webserver as static files, for instance `BASE_URL/assets/css/main.css` will render our main CSS file.
 1. At lines 11-21, we define our `/` route which is a GET route. It renders the `index` view passing needed variables like title, mainText, and subText.
 1. Finally at line 23 we start the express server and it is listening to the port which will be 3000 if not passed as an environment variable called `PORT`. If the environment variable is set that will take priority.
 
 ## Testing
 
-To test the app, we can run `node index.js`, to make things easier we can add a npm start script that looks like below in the scripts section of the `package.json` file:
+To test the app, we can run `node index.js`, to make things easier we can add an npm start script that looks like below in the scripts section of the `package.json` file:
 
 ```js
 "start": "node index.js",
 ```
 
-Now we can run the app with either `node index.js` or `npm start`, which would yield and output as follows:
+Now we can run the app with either `node index.js` or `npm start`, which would yield an output as follows:
 
 <img class="center" src="/images/nodejs-express-tutorial/06npm-start.jpg" loading="lazy" title="Output of NPM start, express server listening at port 3000" alt="Output of NPM start, express server listening at port 3000">
 
@@ -235,11 +235,11 @@ You can run this project in your browser with [StackBlitz](https://stackblitz.co
 
 <iframe src="https://stackblitz.com/github/geshan/nodejs-express-tutorial?ctl=1&embed=1&file=index.js" width="800" height="600" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen></iframe>
 
-You can even fork it and change the code fully on your browsers and see the change reflected in the preview URL in a mattor of seconds.
+You can even fork it and change the code fully in your browser and see the change reflected in the preview URL in a matter of seconds.
 
 ## Next steps
 
-This is just scratching the surface. If you want to change how the form submission behavior works you can look into the [form submission](https://github.com/geshan/nodejs-express-tutorial/blob/master/public/assets/js/main.js#L141) part in the main.js file and change it to call an internal API or external route. All the code is available as an [open source](https://github.com/geshan/nodejs-express-tutorial) repository on Github for your convenience. 
+This is just scratching the surface. If you want to change how the form submission behavior works you can look into the [form submission](https://github.com/geshan/nodejs-express-tutorial/blob/master/public/assets/js/main.js#L141) part in the main.js file and change it to call an internal API or external route. All the code is available as an [open source](https://github.com/geshan/nodejs-express-tutorial) repository on GitHub for your convenience. 
 
 The application has a [docker file](https://github.com/geshan/nodejs-express-tutorial/blob/master/Dockerfile) if you want to quickly run it locally or deploy it to something like [Google Cloud Run](/blog/2019/11/why-use-google-cloud-run-5-compelling-reasons/). You can dig more about [Node.js and Docker](/blog/2020/11/nodejs-with-docker/) if you want. I have also deployed the application on Qovery for quickly testing how it looks, if you want to deploy it yourself you can choose from any of the 3 [free nodejs hosting](/blog/2021/01/free-nodejs-hosting/) services.
 

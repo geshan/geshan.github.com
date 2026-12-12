@@ -45,7 +45,7 @@ Kubernetes Lens brands itself as "The Kubernetes IDE" and it is [open-source](ht
 
 > With over 1 million users, Lens is the most popular Kubernetes IDE in the world.
 
-Lens has also announced useful new features for the [Lens 2024](https://k8slens.dev/blog/announcing-lens-2024) edition. I have used other tools to manage Kubernetes in the past, those will be discussed in the next section.
+Lens has also announced useful new features for the [Lens 2024](https://k8slens.dev/blog/announcing-lens-2024) edition. I have used other tools to manage Kubernetes in the past; those will be discussed in the next section.
 
 ## Tools used in the past
 
@@ -88,9 +88,9 @@ port to access it from your machine with `kubectl port-forward service/kubernete
 * Set up role-based access control (RBAC)
 
 Rancher is a good choice for organizations that need to manage multiple Kubernetes clusters or that are using a mix of container orchestration tools. If you need to manage multiple clusters or
-different container orchestration tools, Rancher is a good fit for your needs. It does take up a lot of resources to run.  I used Rancher from 2018-2021, it was a good tool and did the job well.
+different container orchestration tools, Rancher is a good fit for your needs. It does take up a lot of resources to run. I used Rancher from 2018-2021; it was a good tool and did the job well.
 
-There are other tools to navigate Kubernetes like [K9s](https://k9scli.io/), [Seabird](https://getseabird.github.io/), and [K8Studio](https://k8studio.io/) , but I have not used them enough to comment on them.
+There are other tools to navigate Kubernetes like [K9s](https://k9scli.io/), [Seabird](https://getseabird.github.io/), and [K8Studio](https://k8studio.io/), but I have not used them enough to comment on them.
 
 ## Kubernetes Lens is simple
 
@@ -134,7 +134,7 @@ In addition to viewing the logs of your pods, you can also check the status of y
 
 To view the cron jobs for your cluster, click on the `Cluster Name (Left bar) > Workloads > CronJobs tab` in the left sidebar. It will show you the list of cron jobs with the schedule and other info. You can then select a cron job to see more information about it, including its history, status, and configuration.
 
-There are many features you will like about Lens Kubernetes, please explore it and find the ones you will admire. You can have a look at secrets, replica sets, Horizontal Pod Autoscalers (HPA) and many other Kubernetes artifacts.
+There are many features you will like about Lens Kubernetes; please explore it and find the ones you will admire. You can have a look at secrets, replica sets, Horizontal Pod Autoscalers (HPA) and many other Kubernetes artifacts.
 
 ## Conclusion
 

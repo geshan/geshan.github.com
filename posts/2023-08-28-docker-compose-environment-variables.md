@@ -8,7 +8,7 @@ tags:
 - Docker
 cover: "/images/docker-compose-environment-variables/01docker-compose-environment-variables.jpg"
 pagetitle: Setting up environment variables in Docker Compose an almost complete guide
-description: "In this tutorial, you will learn how to set up environment variable sin docker compose in the docker-compose.yml file and an external .env file with substitution and precedence."
+description: "In this tutorial, you will learn how to set up environment variables in docker compose in the docker-compose.yml file and an external .env file with substitution and precedence."
 keywords: docker compose environment variables, docker compose env vars, docker compose env_file, docker compose env_file .env, docker compose env_file .env substitution, docker compose env_file .env precedence
 ---
 Docker Compose is a powerful tool for orchestrating multi-container applications. It allows software engineers to define and manage environment variables seamlessly. In the realm of modern software development and containerization, environment variables play a pivotal role in configuring applications and services. They offer a flexible way to manage settings, credentials, and other secret and dynamic values without hardcoding them into code. In this comprehensive guide, you will delve into the intricacies of setting up environment variables in Docker Compose, covering everything from the basics to best practices. Let's get going!
@@ -25,7 +25,7 @@ Docker Compose is a powerful tool for orchestrating multi-container applications
 * [Adding environment variables in the Docker compose file](#adding-environment-variables-in-the-docker-compose-file)
     * [Substitute from shell or .env file](#substitute-from-shell-or-.env-file)
     * [Pass the env file with --env-file argument](#pass-the-env-file-with---env-file-argument)
-* [Putting environment variable in an external file](#putting-environment-variable-in-an-external-file)
+* [Putting environment variables in an external file](#putting-environment-variables-in-an-external-file)
     * [Use the env_file attribute](#use-the-env_file-attribute)
 * [Docker compose environment variables precedence](#docker-compose-environment-variables-precedence)
 * [Best practices for Docker compose environment variables](#best-practices-for-docker-compose-environment-variables)
@@ -35,11 +35,11 @@ Docker Compose is a powerful tool for orchestrating multi-container applications
 
 Before you go to the code section, the following are some prerequisites:
 
-1. You have docker and docker-compose installed on your local machine. This post will make use of Docker 24.0.2 and docker-compose v 2.18.1 on a Mac. Docker compose can be run with `docker-compose` or `docker compose` command in this version of docker and docker-compose.
+1. You have docker and docker-compose installed on your local machine. This post will make use of Docker 24.0.2 and docker-compose v 2.18.1 on a Mac. Docker compose can be run with the `docker-compose` or `docker compose` command in this version of docker and docker-compose.
 1. Prior experience with docker and docker-compose will be helpful.
 1. Knowledge of MySQL and injecting environment variables will be useful but not necessary.
 
-For the context of this guide, you will use docker-compose in a development setting only. You are not expected to use docker-compose to orchestrate or scale containers. Scaling and orchestrating containers is done in a better way by Kubernetes. Given the requisites are mentioned, in the next section you will learn about MySQL container as an example for the whole post. 
+For the context of this guide, you will use docker-compose in a development setting only. You are not expected to use docker-compose to orchestrate or scale containers. Scaling and orchestrating containers is done in a better way by Kubernetes. Given the prerequisites are mentioned, in the next section you will learn about the MySQL container as an example for the whole post. 
 
 ## Using MySQL container as an example
 
@@ -55,8 +55,8 @@ docker run --name mysql81 --rm -v /tmp/mysql-data:/var/lib/mysql -e MYSQL_ROOT_P
 
 The parameters in the above docker run command are doing the following things:
 
-* the option `--name` is used to assign the container the name "mysql8". If this option is not provided, Docker will assign a random name to the container
-* To ensure the container is removed when it stops, the --rm flag is utilized
+* The option `--name` is used to assign the container the name "mysql8". If this option is not provided, Docker will assign a random name to the container.
+* To ensure the container is removed when it stops, the --rm flag is utilized.
 * A volume -v is attached to /tmp/mysql-data and /var/lib/mysql, ensuring that the data is retained between container restarts. However, this data will be removed when the host machine restarts, given its location in /tmp.
 * Environment variables -e are set to configure the MySQL instance. For instance, `MYSQL_ROOT_PASSWORD` is set to "mauFJcuf5dhRMQrjj" for the root user's password, and `MYSQL_DATABASE` is set to "testing" to initialize a database named "testing". This is the main focus here.
 * The option `-p 3306:3306` maps the host port 3306 to the container's port 3306. Port 3306 is MySQL's default port, and you can choose to map to a different host port, such as 3307:3306, which would link the local port 3307 to the container's port 3306.
@@ -70,7 +70,7 @@ If you want you can go into the container using the [docker exec](/blog/2022/05/
 
 ## Adding environment variables in the Docker compose file
 
-You can run the same MySQL container much more easily, without the need to remember all the parameters more declaratively with a `docker-compose.yml` file which looks like the below:
+You can run the same MySQL container much more easily, without the need to remember all the parameters, and more declaratively with a `docker-compose.yml` file which looks like the below:
 
 ```bash
 version: '3.8'
@@ -93,13 +93,13 @@ volumes:
     driver: local
 ```
 
-Here the environment variables are passed using the `environment` attribute. An init file is used to load the database with a sample quotes schema and some data, you can see the [file](https://github.com/geshan/docker-compose-env-vars/blob/master/db/init.sql) and its content in this [GitHub repository](https://github.com/geshan/docker-compose-env-vars). You can learn more about [Docker-compose and MySQL](/blog/2022/02/mysql-docker-compose/#running-mysql-with-docker-compose) by reading this tutorial. For now, let's focus on the environment variable part.
+Here the environment variables are passed using the `environment` attribute. An init file is used to load the database with a sample quotes schema and some data. You can see the [file](https://github.com/geshan/docker-compose-env-vars/blob/master/db/init.sql) and its content in this [GitHub repository](https://github.com/geshan/docker-compose-env-vars). You can learn more about [Docker-compose and MySQL](/blog/2022/02/mysql-docker-compose/#running-mysql-with-docker-compose) by reading this tutorial. For now, let's focus on the environment variable part.
 
 As you can see above, the environment variables are part of the docker-compose file, and the sensitive variables are not replaced by another file or OS/shell variables. You will learn substitution in the next section.
 
 ### Substitute from shell or .env file
 
-To make the environment variables more obscure and not easily visible in the docker-compose.yml file you can substitute them. It can be substituted either from a `.env` file or from a shell variable. You can add a file named `.env` on the same level as your `docker-compose.yml` file with the following contents:
+To make the environment variables more obscure and not easily visible in the docker-compose.yml file you can substitute them. They can be substituted either from a `.env` file or from a shell variable. You can add a file named `.env` on the same level as your `docker-compose.yml` file with the following contents:
 
 ```bash
 MYSQL_DATABASE=quotes
@@ -129,20 +129,20 @@ volumes:
     driver: local
 ```
 
-Now the variables `${MYSQL_DATABASE}` and `${MYSQL_ROOT_PASSWORD}` will be replaced by the values store in the `.env` file. You can check the final `docker-compose.yml` file that will be used for docker-compose commands by running `docker compose -f docker-compose-02-env-file.yml config` it will show you the compiled file as below:
+Now the variables `${MYSQL_DATABASE}` and `${MYSQL_ROOT_PASSWORD}` will be replaced by the values stored in the `.env` file. You can check the final `docker-compose.yml` file that will be used for docker-compose commands by running `docker compose -f docker-compose-02-env-file.yml config`. It will show you the compiled file as below:
 
 <img class="center" loading="lazy" src="/images/docker-compose-environment-variables/03environment-attr.jpg" title="Docker compose environment variable substituted from file" alt="Docker compose environment variable substituted from file">
 
-You can also set the variable as Shell variables and it will also be used. For example you can set the `MYSQL_DATABASE` variable to `test` by executing `export MYSQL_DATABASE=test`. After that if you run `docker compose -f docker-compose-02-env-file.yml config` you will see:
+You can also set the variable as a shell variable and it will also be used. For example you can set the `MYSQL_DATABASE` variable to `test` by executing `export MYSQL_DATABASE=test`. After that if you run `docker compose -f docker-compose-02-env-file.yml config` you will see:
 
 <img class="center" loading="lazy" src="/images/docker-compose-environment-variables/04env-from-shell.jpg" title="Docker compose environment variable substituted from shell" alt="Docker compose environment variable substituted from shell">
 
-In addition to the environment variables, you can also replace other things in the `docker-compose.yml` file with this pattern. For instance, if you want to put `image: mysql:{MYSQL_VERSION}` and get it replaced with a value from `.env` or shell variable it can be done too.
+In addition to the environment variables, you can also replace other things in the `docker-compose.yml` file with this pattern. For instance, if you want to put `image: mysql:{MYSQL_VERSION}` and get it replaced with a value from a `.env` or shell variable it can be done too.
 
 
 ### Pass the env file with --env-file argument
 
-If you need to use a different set of environment variables for different environments on the fly then you can do it using `--env-file` argument with docker-compose commands. This will substitute the variable on the `docker-compose.yml` file for each command. Below is a `.env.test` file with the following variables:
+If you need to use a different set of environment variables for different environments on the fly then you can do it using the `--env-file` argument with docker-compose commands. This will substitute the variable on the `docker-compose.yml` file for each command. Below is a `.env.test` file with the following variables:
 
 ```bash
 MYSQL_DATABASE=quotes_test
@@ -159,11 +159,11 @@ It will use the `.env.test` file for the environment variables and the used `doc
 
 <img class="center" loading="lazy" src="/images/docker-compose-environment-variables/05env-test-file.jpg" title="Docker compose environment variable substituted from test env file" alt="Docker compose environment variable substituted from test env file">
 
-If you don’t want to list your environment variables in the `docker-compose.yml` file with the `environment1 attribute, that is possible. For that, you will need to use an external file, which will be elaborated in the next section.
+If you don’t want to list your environment variables in the `docker-compose.yml` file with the `environment` attribute, that is possible. For that, you will need to use an external file, which will be elaborated in the next section.
 
-## Putting environment variable in an external file
+## Putting environment variables in an external file
 
-You can put all your environment variables in an external file like a `.env` file. You can use the same `.env` file from the above example that has the `MYSQL_DATABASE` and `MYSQL_ROOT_PASSWORD` variables. To use this file to feed in the environment variable for the running docker container you will use the `env_file` [attribute](https://docs.docker.com/compose/compose-file/05-services/#env_file). It is discussed in the next section.
+You can put all your environment variables in an external file like a `.env` file. You can use the same `.env` file from the above example that has the `MYSQL_DATABASE` and `MYSQL_ROOT_PASSWORD` variables. To use this file to feed in the environment variables for the running docker container you will use the `env_file` [attribute](https://docs.docker.com/compose/compose-file/05-services/#env_file). It is discussed in the next section.
 
 ### Use the env_file attribute
 
@@ -193,7 +193,7 @@ The file has been saved as `docker-compose-03-env-file-attr.yml` and you can che
 
 ## Docker compose environment variables precedence
 
-There are multiple ways to pass the environment variables in docker compose. So an order is needed to decide what method takes precedence over the other.  The priority is as follows:
+There are multiple ways to pass the environment variables in docker compose. So an order is needed to decide what method takes precedence over the other. The priority is as follows:
 
 1. Configured via docker compose run -e in the [command-line interface](https://docs.docker.com/compose/environment-variables/set-environment-variables/#set-environment-variables-with-docker-compose-run---env) (CLI).
 1. Substituted from your [shell](https://docs.docker.com/compose/environment-variables/set-environment-variables/#substitute-from-the-shell) environment variables.
@@ -211,7 +211,8 @@ All the examples of this post are in this [GitHub repository](https://github.com
 
 Below are some best practices for using environment variables in a docker-compose file:
 
-* Use environment variables to store sensitive data, such as passwords and API keys. This will help to keep your data secure and prevent it from being exposed. * Substitute them from the shell/OS environment variable on a docker-compose file.
+* Use environment variables to store sensitive data, such as passwords and API keys. This will help to keep your data secure and prevent it from being exposed.
+* Substitute them from the shell/OS environment variables in a docker-compose file.
 * Use a consistent naming convention for environment variables. This will make it easier to track and manage your environment variables.
 * Use a version control system to track changes to environment variables. This will help you to keep track of changes to your environment variables and identify any potential security vulnerabilities.
 * Use a secrets management tool to store sensitive data. This will help to keep your data secure and prevent it from being exposed.

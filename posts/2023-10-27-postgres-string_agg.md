@@ -11,7 +11,7 @@ pagetitle: How to use the string_agg function in Postgres with examples
 description: "Learn how to use Postgres string_agg function with examples of top 100 billionaires in the world, pretty fun!"
 keywords: postgres string_agg, string_agg postgres, mysql group_concat postgres
 ---
-Are you a software engineer who works with PostgreSQL? Do you often find yourself needing to manipulate and aggregate strings in your database? If so, you're in luck because PostgreSQL provides a powerful function called string_agg. In this blog post, you dive into what string_agg is, how it's related to MySQL's group_concat, and walk through a couple of examples using real data. By the end, you'll have a solid understanding of how to make the most string_agg in your PostgreSQL queries. Let’s get going!
+Are you a software engineer who works with PostgreSQL? Do you often find yourself needing to manipulate and aggregate strings in your database? If so, you're in luck because PostgreSQL provides a powerful function called string_agg. In this blog post, you dive into what string_agg is, how it's related to MySQL's group_concat, and walk through a couple of examples using real data. By the end, you'll have a solid understanding of how to make the most of string_agg in your PostgreSQL queries. Let’s get going!
 
 <!-- more -->
 
@@ -33,12 +33,12 @@ Postgres string_agg is an [aggregate function](https://www.postgresql.org/docs/9
 ```sql
 string_agg(expression, delimiter)
 ```
-The two parts are expression and delimeter:
+The two parts are expression and delimiter:
 
 * expression: The expression or column you want to concatenate.
 * delimiter: The separator that will be inserted between the concatenated values.
 
-For instance, you have customers in multiple countries, and for a campaign, you want to send emails to them. The need is to get all the customer emails grouped by country it can be done with a query that looks like the below:
+For instance, you have customers in multiple countries, and for a campaign, you want to send emails to them. The need is to get all the customer emails grouped by country. It can be done with a query that looks like the below:
 
 ```sql
 SELECT country.name, string_agg(customer.email, ‘, ’)
@@ -50,7 +50,7 @@ GROUP By country.name
 
 If you're familiar with MySQL, you might have used the [group_concat](https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_group-concat) function. string_agg in Postgres serves a similar purpose as group_concat in MySQL. They both allow you to aggregate and concatenate values from multiple rows into a single string. However, there are some syntax and implementation differences between the two.
 
-Below is an example of the usage of group_concat taken directly form the MySQL docs:
+Below is an example of the usage of group_concat taken directly from the MySQL docs:
 ```sql
 SELECT student_name,
          GROUP_CONCAT(DISTINCT test_score
@@ -105,11 +105,11 @@ INSERT INTO "billionaire" (
 (10,80700,'Steve Ballmer','M','Technology','United States','Hunts Point','Microsoft','Technology','United States','Los Angeles Clippers','Owner',1956);
 ```
 
-The above is not the full list of top 100 billionares in 2023, it is just the 10. You can get the full list of top 100 in this [gist](https://gist.github.com/geshan/b2495283109e19a8e19af837a5c8eb50#file-02billionarire-data-sql).
+The above is not the full list of top 100 billionaires in 2023, it is just the 10. You can get the full list of top 100 in this [gist](https://gist.github.com/geshan/b2495283109e19a8e19af837a5c8eb50#file-02billionarire-data-sql).
 
-You can run [Postgres with Docker](/blog/2021/12/docker-postgres/) and Docker Compose locally. Still, The easiest way for you to test this without needing to install Postgres locally will be to use ElephantSQL. Their [free plan](https://www.elephantsql.com/plans.html) will give you a database with a max of 20MB of data and 5 concurrent connections which is more than enough to try out this example. You can follow their official [getting started documentation](https://www.elephantsql.com/docs/index.html) to set up a database and insert the date using the above SQL statements.
+You can run [Postgres with Docker](/blog/2021/12/docker-postgres/) and Docker Compose locally. Still, the easiest way for you to test this without needing to install Postgres locally will be to use ElephantSQL. Their [free plan](https://www.elephantsql.com/plans.html) will give you a database with a max of 20MB of data and 5 concurrent connections which is more than enough to try out this example. You can follow their official [getting started documentation](https://www.elephantsql.com/docs/index.html) to set up a database and insert the data using the above SQL statements.
 
-Once you have the database set up with the 100 rows added. You can ask various questions as you will do in the next section.
+Once you have the database set up with the 100 rows added, you can ask various questions as you will do in the next section.
 
 ## List the billionaires by country and birth year with count per country
 
@@ -132,7 +132,7 @@ ORDER BY no_of_billionaires DESC;
 
 The output will look like the below:
 
-<img class="center" src="/images/postgres-string_agg/02postgres-string_agg-example.jpg" title="Top 100 Billionares with Birth year by country and count per country" alt="Top 100 Billionares with Birth year by country and count per country">
+<img class="center" src="/images/postgres-string_agg/02postgres-string_agg-example.jpg" title="Top 100 Billionaires with Birth year by country and count per country" alt="Top 100 Billionaires with Birth year by country and count per country">
 
 The output has been truncated with the top 10 rows but it will list all the 20 rows/countries if you run it on ElephantSQL Browser or any other CLI tool like [psql](https://www.postgresql.org/docs/current/app-psql.html) or a GUI like [DataGrip](https://www.jetbrains.com/datagrip/). You can already see the power of string_agg function in PostgreSQL. Let’s ask one more question in the next section and that will be all the examples.
 

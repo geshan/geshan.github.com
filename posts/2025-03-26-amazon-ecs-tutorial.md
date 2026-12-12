@@ -10,7 +10,7 @@ pagetitle: "How to deploy a container image to Amazon Elastic Container Service 
 description: "Learn how to deploy a container from a private Amazon ECR repository to ECS with Fargate step-by-step with screenshots."
 keywords: amazon ecs tutorial, amazon ecs
 ---
-Amazon Elastic Container Service (ECS) is a fully managed container orchestration service that simplifies the deployment, management, and scaling of containerized applications on AWS. It manages containers without the need to learn Kubernetes. With Fargate, resource management can also be serverless. In this post, you will learn how to deploy a built container image from Amazon Elastic Container Registry (ECR) to Amazon Elastic Container Service (ECS) provisioned with Fargate. The goal is to do the bare minimum to get a URL/IP from a container image on ECR (image built and pushed in [part 1](/blog/2025/03/amazon-ecr-push-image/) of this series), let’s get going!
+Amazon Elastic Container Service (ECS) is a fully managed container orchestration service that simplifies the deployment, management, and scaling of containerized applications on AWS. It manages containers without the need to learn Kubernetes. With Fargate, resource management can also be serverless. In this post, you will learn how to deploy a built container image from Amazon Elastic Container Registry (ECR) to Amazon Elastic Container Service (ECS) provisioned with Fargate. The goal is to do the bare minimum to get a URL/IP from a container image on ECR (image built and pushed in [part 1](/blog/2025/03/amazon-ecr-push-image/) of this series). Let’s get going!
 
 <!-- more -->
 
@@ -27,7 +27,7 @@ Amazon Elastic Container Service (ECS) is a fully managed container orchestratio
 
 ## What is Amazon Elastic Container Service (ECS)
 
-[Amazon ECS](https://aws.amazon.com/ecs/) is a fully managed container orchestration service that helps you more efficiently deploy, manage, and scale containerized applications. You can provision the underlying resource with Fargate or Elastic Compute 2 (EC2) instances. With [Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html), you can use Amazon ECS to run containers without having to manage servers or clusters of Amazon EC2 instances.
+[Amazon ECS](https://aws.amazon.com/ecs/) is a fully managed container orchestration service that helps you more efficiently deploy, manage, and scale containerized applications. You can provision the underlying resources with Fargate or Elastic Compute Cloud (EC2) instances. With [Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html), you can use Amazon ECS to run containers without having to manage servers or clusters of Amazon EC2 instances.
 
 Below is a diagram of how Amazon ECS with Fargate fits in the pipeline with AWS CodePipeline, ECR, and other services including Docker in the mix:
 
@@ -49,7 +49,7 @@ Then, in the form that loads, type in the cluster's name. I am using `dev-cluste
 
 <img class="center" src="/images/amazon-ecs-tutorial/05ecs-create-cluster-form.jpg" loading="lazy" title="AWS console showing ECS create cluster form with name and infrastructure section" alt="AWS console showing ECS create cluster form with name and infrastructure section">
 
-Don’t change any of the other optional settings and scroll to the bottom of the form, where you will see the `Create` button, click that:
+Don’t change any of the other optional settings and scroll to the bottom of the form, where you will see the `Create` button. Click that:
 
 <img class="center" src="/images/amazon-ecs-tutorial/06ecs-create-cluster-button.jpg" loading="lazy" title="AWS console showing ECS create cluster form's end section with Create button" alt="AWS console showing ECS create cluster form's end section with Create button">
 
@@ -63,23 +63,23 @@ Hurray! Your ECS Cluster with Fargate has been created. In the next section, you
 
 A task is your application's [blueprint](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html). It can be created from a JSON file or the AWS Web UI. There are many parameters for a task, but you will only focus on the important ones for the tutorial's scope.
 
-To create a task definition, click on `Task definitions` as seen in the previous screenshot, it will take you to the `Task definitions` listing page. Here, click on the `Create new task definition` orange button and select `Create new task definition` as seen below:
+To create a task definition, click on `Task definitions` as seen in the previous screenshot. It will take you to the `Task definitions` listing page. Here, click on the `Create new task definition` orange button and select `Create new task definition` as seen below:
 
-<img class="center" src="/images/amazon-ecs-tutorial/08ecs-create-task-link.jpg" loading="lazy" title="AWS console showing ECS Create new task definition link on the Task defintions page" alt="AWS console showing ECS Create new task definition link on the Task defintions page">
+<img class="center" src="/images/amazon-ecs-tutorial/08ecs-create-task-link.jpg" loading="lazy" title="AWS console showing ECS Create new task definition link on the Task definitions page" alt="AWS console showing ECS Create new task definition link on the Task definitions page">
 
 On the task definition form, put in the `Task definition family` as `nodejs-apps` and make sure you have `AWS Fargate` selected in the Launch type of `Infrastructure requirements`:
 
 <img class="center" src="/images/amazon-ecs-tutorial/09ecs-task-form.jpg" loading="lazy" title="AWS console showing ECS Create new task definition form with task definition family and infrastructure options" alt="AWS console showing ECS Create new task definition form with task definition family and infrastructure options">
 
-In the task size section, select CPU as `.5 vCPU` and Memory as `1 GB`. As we are running a simple Hello World Node.js application; these resources would be more than enough. Then, select the `Task role` and `Task execution role` as `ecsTaskExecutionRole`.
+In the task size section, select CPU as `.5 vCPU` and Memory as `1 GB`. As we are running a simple Hello World Node.js application, these resources would be more than enough. Then, select the `Task role` and `Task execution role` as `ecsTaskExecutionRole`.
 
 <img class="center" src="/images/amazon-ecs-tutorial/10ecs-task-size-role.jpg" loading="lazy" title="AWS console showing ECS Create new task definition form with task resources and roles" alt="AWS console showing ECS Create new task definition form with task resources and roles">
 
-Now scroll down to the `Container-1` section and name the app as `hello-world`, for the Image URL part, copy the image URI you pushed in [part 1](/blog/2025/03/amazon-ecr-push-image/) of this series from the container registry page as shown below:
+Now scroll down to the `Container-1` section and name the app as `hello-world`. For the Image URL part, copy the image URI you pushed in [part 1](/blog/2025/03/amazon-ecr-push-image/) of this series from the container registry page as shown below:
 
 <img class="center" src="/images/amazon-ecs-tutorial/11ecr-copy-image-uri.jpg" loading="lazy" title="AWS console showing ECR image page to copy the image URI for the built and pushed image" alt="AWS console showing ECR image page to copy the image URI for the built and pushed image">
 
-Then paste the URI in the `Image URI` field, as it is a single container task; this container will be `Essential Container` - Yes. In the port mapping section, expose port 3000 in the `Container port` field with the `Protocol` being TCP, name the port `nodejs-3000`, and keep `App Protocol` as HTTP as selected. It will look like the following:
+Then paste the URI in the `Image URI` field. As it is a single container task, this container will be `Essential Container` - Yes. In the port mapping section, expose port 3000 in the `Container port` field with the `Protocol` being TCP, name the port `nodejs-3000`, and keep `App Protocol` as HTTP as selected. It will look like the following:
 
 <img class="center" src="/images/amazon-ecs-tutorial/12ecs-task-container.jpg" loading="lazy" title="AWS console showing ECS Create new task definition form with task container settings like name, Image URI, port, protocol, etc" alt="AWS console showing ECS Create new task definition form with task container settings like name, Image URI, port, protocol, etc">
 
@@ -89,7 +89,7 @@ Scroll down to the `Environment variables` and add an environment variable calle
 
 After that, scroll to the bottom of the form and click the `Create` button:
 
-<img class="center" src="/images/amazon-ecs-tutorial/14ecs-task-create.jpg" loading="lazy" title="AWS console showing ECS Create new task definition form submisstion with Create button" alt="AWS console showing ECS Create new task definition form submisstion with Create button">
+<img class="center" src="/images/amazon-ecs-tutorial/14ecs-task-create.jpg" loading="lazy" title="AWS console showing ECS Create new task definition form submission with Create button" alt="AWS console showing ECS Create new task definition form submission with Create button">
 
 You will see the service definition has been created:
 
@@ -107,11 +107,11 @@ On the create service form, select the `Compute options` as `Launch type` with `
 
 <img class="center" src="/images/amazon-ecs-tutorial/17ecs-service-create-form.jpg" loading="lazy" title="AWS console showing ECS service create form with compute configuration" alt="AWS console showing ECS service create form with compute configuration">
 
-In the `Deployment Configuration` section, `Application type` would be pre-selected as `Service`. In the `Family` field, select in `nodejs-apps` and select the `Revision` to be `LATEST`. Then name the service `hello-world-service`, then leave the other settings as-is like `Replica` has `Desired tasks` of 1:
+In the `Deployment Configuration` section, `Application type` would be pre-selected as `Service`. In the `Family` field, select `nodejs-apps` and select the `Revision` to be `LATEST`. Then name the service `hello-world-service`, and leave the other settings as-is like `Replica` has `Desired tasks` of 1:
 
 <img class="center" src="/images/amazon-ecs-tutorial/18ecs-service-deployment-config.jpg" loading="lazy" title="AWS console showing ECS service create form with deployment configuration" alt="AWS console showing ECS service create form with deployment configuration">
 
-Then scroll down to the `Networking` section; this is the important part. Expand it, make sure the VPC is selected as is. In the `Subnets` section, click `Clear current selection` and from the drop-down, choose only one subnet that has `us-east-1a` .
+Then scroll down to the `Networking` section; this is the important part. Expand it and make sure the VPC is selected as is. In the `Subnets` section, click `Clear current selection` and from the drop-down, choose only one subnet that has `us-east-1a`.
 
 In the `Security group` section, choose `Create new security group`. In the `Security group name` field, type in `port-3000-open-from-anywhere`. Similarly, type in `Open port 3000 from anywhere` in the `Security group description` field.
 
@@ -123,7 +123,7 @@ After that, scroll to the bottom of the form and click `Create` to create the se
 
 <img class="center" src="/images/amazon-ecs-tutorial/20ecs-service-create-button.jpg" loading="lazy" title="AWS console showing ECS service create form with the Create button at the end" alt="AWS console showing ECS service create form with the Create button at the end">
 
-It will take some time for the service to come up, you can click on the service name `hello-world-service`:
+It will take some time for the service to come up. You can click on the service name `hello-world-service`:
 
 <img class="center" src="/images/amazon-ecs-tutorial/21ecs-service-creating.jpg" loading="lazy" title="AWS console showing ECS service created and service showing up in the Services tab" alt="AWS console showing ECS service created and service showing up in the Services tab">
 
@@ -135,7 +135,7 @@ On the task page, click on the `Networking` Tab and click the `open address` bes
 
 <img class="center" src="/images/amazon-ecs-tutorial/23ecs-service-task-networking.jpg" loading="lazy" title="AWS console showing ECS service task and the networking tab with the Public IP" alt="AWS console showing ECS service task and the networking tab with the Public IP">
 
-When the IP opens in a new tab browser (if it is Chrome, allow the tab to load it insecurely without HTTPS), then append `:3000` to the IP as the Hello World Node.js app is set to run on 3000 with the `PORT` environment variable, you should see the app run by printing `Hello World!` on the browser:
+When the IP opens in a new browser tab (if it is Chrome, allow the tab to load it insecurely without HTTPS), append `:3000` to the IP as the Hello World Node.js app is set to run on 3000 with the `PORT` environment variable. You should see the app run by printing `Hello World!` on the browser:
 
 <img class="center" src="/images/amazon-ecs-tutorial/24ecs-service-running-on-browser.jpg" loading="lazy" title="ECS Service and task accessible using the IP on a browser tab" alt="ECS Service and task accessible using the IP on a browser tab">
 

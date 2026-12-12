@@ -47,7 +47,7 @@ Google Cloud Shell Editor is a web-based code editor that's included with every 
 
 <img class="center" loading="lazy" src="/images/cloud-shell-editor/03open-editor.jpg" title="Open the Google Cloud Shell editor" alt="Open the Google Cloud Shell editor">
 
-At first, you will get the legacy editor, to use the latest editor click the `Try the new editor` button, as seen below:
+At first, you will get the legacy editor. To use the latest editor, click the `Try the new editor` button, as seen below:
 
 <img class="center" loading="lazy" src="/images/cloud-shell-editor/04try-new-editor.jpg" title="Use the new Google Cloud Shell Editor - not the legacy one" alt="Use the new Google Cloud Shell Editor - not the legacy one">
 
@@ -59,7 +59,7 @@ Hurray! You have a full-on VS Code-like editor inside your browser, which is gre
 
 ## Example code to pull in from GitHub
 
-For this tutorial, you will use an example that creates a fictional landing page for a podcast called the “Eventually Podcast”. You can give your email address and `Sign up` to know when the podcast is launched, pretty simple. You can read about how it is made in this blog post about [Next.js Express tutorial](/blog/2021/05/nodejs-express-tutorial/).
+For this tutorial, you will use an example that creates a fictional landing page for a podcast called the “Eventually Podcast”. You can give your email address and `Sign up` to know when the podcast is launched, pretty simple. You can read about how it is made in this blog post about [Node.js Express tutorial](/blog/2021/05/nodejs-express-tutorial/).
 
 To pull in the code on your Google Cloud Shell machine VM, you can run the following commands within the Google Cloud Shell Editor’s CLI. You can start a terminal window by clicking the hamburger menu, then going to `Terminal > New Terminal` or hitting the relevant shortcut for your operating system. 
 
@@ -76,9 +76,9 @@ mkdir projects && cd projects
 git clone --branch no-docker https://github.com/geshan/nodejs-express-tutorial.git
 ```
 
-The first line creates the `projects` folder and goes into it, the second line clones the repository needed for this example. There are a couple of things you should understand about the `git clone`. First is that it is cloning the `no-docker` branch, not the master branch, and the second is it is using the HTTPS URL, not the `git@github.com...` URL to make things simple and avoid authentication issues. When the commands are done, it will look like the below:
+The first line creates the `projects` folder and goes into it; the second line clones the repository needed for this example. There are a couple of things you should understand about the `git clone`. First is that it is cloning the `no-docker` branch, not the master branch, and the second is it is using the HTTPS URL, not the `git@github.com...` URL to make things simple and avoid authentication issues. When the commands are done, it will look like the below:
 
-<img class="center" loading="lazy" src="/images/cloud-shell-editor/08cloud-shell-git-clone.jpg" title="Create projects folder and clone the GitHub repository using HTTPs" alt="Create projects folder and clone the GitHub repository using HTTPs">
+<img class="center" loading="lazy" src="/images/cloud-shell-editor/08cloud-shell-git-clone.jpg" title="Create projects folder and clone the GitHub repository using HTTPS" alt="Create projects folder and clone the GitHub repository using HTTPS">
 
 Great! At this point, you have the code you need in your Google Cloud Shell VM. Next, you will make a small change to get a feel for using the Google Cloud Shell Editor.
 
@@ -134,7 +134,7 @@ When you open the given URL in your browser, you can see the app running on Goog
 
 <img class="center" loading="lazy" src="/images/cloud-shell-editor/15running-app.jpg" title="The eventually podcast app is running successfully on Google Cloud Run" alt="The eventually podcast app is running successfully on Google Cloud Run">
 
-You can verify it by going to your Cloud Run services list page or by clicking the `Cloud Code`  icon (the 6th icon on the left side) and then expanding `Cloud Run` in it as seen below:
+You can verify it by going to your Cloud Run services list page or by clicking the `Cloud Code` icon (the 6th icon on the left side) and then expanding `Cloud Run` in it as seen below:
 
 <img class="center" loading="lazy" src="/images/cloud-shell-editor/16check-editor-cloud-run.jpg" title="Quick check of the Cloud Run service in Cloud Code inside the Google Cloud Shell Editor" alt="Quick check of the Cloud Run service in Cloud Code inside the Google Cloud Shell Editor">
 

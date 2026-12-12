@@ -18,7 +18,7 @@ Finding and following great tech career advice can pave the way for your promoti
 
 <img class="center" loading="lazy" src="/images/tech-career-advice/01tech-career-advice.jpg" title="Tech career advice you should follow now" alt="Tech career advice you should follow now">
 
-More than once, I have found myself referring to similar content to people who come to me for tech career advice. The general questions are: I want to advance to the next level, my manager doesn’t push me enough, etc. My general response to these concerns are:
+More than once, I have found myself referring to similar content to people who come to me for tech career advice. The general questions are: I want to advance to the next level, my manager doesn’t push me enough, etc. My general response to these concerns is:
 
 > No one is more concerned about your promotion than yourself and no one is going to serve a promotion on a plate for you. You will need to work and earn that promotion.
 
@@ -39,19 +39,19 @@ So get ready to be directed towards great tech career advice by some awesome peo
 
 ## Must consume pieces of tech career advice
 
-Below are some of the amazing content available online on how you can get that coveted promotion. It will be especially helpful if you are a woman in tech, for instance, the glue code post is oriented towards female software engineers.
+Below is some of the amazing content available online on how you can get that coveted promotion. It will be especially helpful if you are a woman in tech, for instance, the glue code post is oriented towards female software engineers.
 
 ### Staff Engineering podcast - Will Larson
 
-In my opinion, Will Larson the current CTO of [calm](https://www.calm.com/) is the semi-god in the tech career advice arena. His [blog](https://lethain.com/) has lots of amazing pieces on [career advice](https://lethain.com/career-advice/). He has worked at companies like Stripe, Uber, and Digg to name a few. He surely knows how to share his experience about the tech career and advice people of all levels, specifically Seniors and above to climb up to the next milestone.
+In my opinion, Will Larson the current CTO of [calm](https://www.calm.com/) is the semi-god in the tech career advice arena. His [blog](https://lethain.com/) has lots of amazing pieces on [career advice](https://lethain.com/career-advice/). He has worked at companies like Stripe, Uber, and Digg to name a few. He surely knows how to share his experience about the tech career and advise people of all levels, specifically Seniors and above to climb up to the next milestone.
 
 > I would recommend anything Will writes or says on any podcasts.
 
-One of my favorite podcast episodes is, where Will was a guest on Career Chats titled [Staff Engineering](https://careerchats.transistor.fm/episodes/staff-engineering-ft-will-larson). The main takeaway from that podcast for me was find a mentor”.
+One of my favorite podcast episodes is, where Will was a guest on Career Chats titled [Staff Engineering](https://careerchats.transistor.fm/episodes/staff-engineering-ft-will-larson). The main takeaway from that podcast for me was “find a mentor”.
 
 <img class="center" loading="lazy" src="/images/tech-career-advice/02will-larson-podcast.jpg" title="Staff Engineering Podcast featuring Will Larson" alt="Staff Engineering Podcast featuring Will Larson">
 
-He has also written a book called [StaffEng](https://staffeng.com/book), the StaffEng website also has amazing [stories](https://staffeng.com/stories/) and [podcasts](https://podcast.staffeng.com/) of other Staff plus engineers. The baseline here is, if Will Larson is featured on any [podcast](https://www.listennotes.com/top-episodes/will-larson/),  make sure that you listen to it as it will surely have some great tech career advice you should not miss at any cost.
+He has also written a book called [StaffEng](https://staffeng.com/book), the StaffEng website also has amazing [stories](https://staffeng.com/stories/) and [podcasts](https://podcast.staffeng.com/) of other Staff plus engineers. The baseline here is, if Will Larson is featured on any [podcast](https://www.listennotes.com/top-episodes/will-larson/), make sure that you listen to it as it will surely have some great tech career advice you should not miss at any cost.
 
 Moving on to the next piece that has landed promotions to at least 2 people I shared the post with, it is none other than Brag doc.
 
@@ -73,7 +73,7 @@ Next up, we will discuss how there should be space where you can move up.
 
 ### Engineering Levels - Charity Majors
 
-Charity Majors is the CEO and co-founder of HoneyComb. She has worked at Facebook and Parse. She is also the co-author of Database Reliability Engineering” by O’Reilly. One of the best posts on her blog about tech career advice is on [Engineering Levels](https://charity.wtf/2020/09/14/useful-things-to-know-about-engineering-levels/).
+Charity Majors is the CEO and co-founder of HoneyComb. She has worked at Facebook and Parse. She is also the co-author of “Database Reliability Engineering” by O’Reilly. One of the best posts on her blog about tech career advice is on [Engineering Levels](https://charity.wtf/2020/09/14/useful-things-to-know-about-engineering-levels/).
 
 <img class="center" loading="lazy" src="/images/tech-career-advice/04charity-majors-engineering-levels.jpg" title="Engineering Levels by Charity Majors" alt="Engineering Levels by Charity Majors">
 
@@ -89,19 +89,19 @@ Consequently, we will dig into how to achieve career growth.
 
 [Damian Schenkelman](https://yenkel.dev/pages/about) the author of this influential article is a principal engineer at Auth0, before working there he used to work at Microsoft. This particular post about [how to achieve career growth](https://yenkel.dev/posts/how-to-achieve-career-growth-opportunities-skills-sponsors) is detailed and very helpful.
 
-<img class="center" loading="lazy" src="/images/tech-career-advice/05damian-career-growth.jpg" title="How to achieve career growth by Damain" alt="How to achieve career growth by Damain">
+<img class="center" loading="lazy" src="/images/tech-career-advice/05damian-career-growth.jpg" title="How to achieve career growth by Damian" alt="How to achieve career growth by Damian">
 
 One thing I clearly remember from this great piece is:
 
 > The biggest decisions about your career are often made when you’re not in the room
 
-The way he defines “sponsors”, finding the right ones, and making your skills visible to them is one of the best tech career advice I have read in the past couple of years. Like Charity’s post, he also mentioned available opportunities. He adds: “Available Opportunities are also contextual: they depend on your seniority, team, company’s financial situation, etc.” All in all, you should read this post as well to understand the dynamics between what you want, what your company needs, and how sponsors, including yourself, can bridge that gap to get you promoted.
+The way he defines “sponsors”, finding the right ones, and making your skills visible to them is one of the best pieces of tech career advice I have read in the past couple of years. Like Charity’s post, he also mentioned available opportunities. He adds: “Available Opportunities are also contextual: they depend on your seniority, team, company’s financial situation, etc.” All in all, you should read this post as well to understand the dynamics between what you want, what your company needs, and how sponsors, including yourself, can bridge that gap to get you promoted.
 
-Subsequently, we will discuss one of my favorite tech career advice by Tanya - Being Glue.
+Subsequently, we will discuss one of my favorite pieces of tech career advice by Tanya - Being Glue.
 
 ### Being Glue - Tanya Reilly
 
-[Tanya Rielly](https://noidea.dog/about) is a Principal software engineer at Squarespace working on infrastructure and site reliability. Before Squarespace, she has spent 12 years in Site Reliability Engineering at Google. If people like Tanya give a talk or have some tech career advice, I will be there all ears to soak up the advice. This particular blog post/talk [Being Glue](https://noidea.dog/glue) is not really direct tech career advice. It is more like how many companies tend to value “hard engineering skills” and undermine all the other technical and human skills involved in software engineering.
+[Tanya Reilly](https://noidea.dog/about) is a Principal software engineer at Squarespace working on infrastructure and site reliability. Before Squarespace, she spent 12 years in Site Reliability Engineering at Google. If people like Tanya give a talk or have some tech career advice, I will be there all ears to soak up the advice. This particular blog post/talk [Being Glue](https://noidea.dog/glue) is not really direct tech career advice. It is more like how many companies tend to value “hard engineering skills” and undermine all the other technical and human skills involved in software engineering.
 
 <img class="center" loading="lazy" src="/images/tech-career-advice/06tanya-reilly-being-glue.jpg" title="Being Glue by Tanya Reilly" alt="Being Glue by Tanya Reilly">
 
@@ -127,7 +127,7 @@ And adds:
 
 > there are a plethora of people out there whom you can lean on to find the variety of support you need.
 
-She also advocates the reader to find a coach and it really helps you. A quick rundown is available in the [Manager Voltron worksheet](https://larahogan.me/resources/Manager-Voltron-Bingo.pdf). Another great general resource I picked up from her in a [podcast](https://www.range.co/blog/lara-hogan-leading-in-pandemic) she was a guest in is [Defrag you calendar worksheet](https://docs.google.com/document/d/1qOXEOOYvxiA4LDgmEqK0hCYuJ44nf0Z8UM-j48kK4gw/edit). It is geared towards managers but surely doesn’t say others can’t use it :).
+She also advocates the reader to find a coach and it really helps you. A quick rundown is available in the [Manager Voltron worksheet](https://larahogan.me/resources/Manager-Voltron-Bingo.pdf). Another great general resource I picked up from her in a [podcast](https://www.range.co/blog/lara-hogan-leading-in-pandemic) she was a guest in is [Defrag your calendar worksheet](https://docs.google.com/document/d/1qOXEOOYvxiA4LDgmEqK0hCYuJ44nf0Z8UM-j48kK4gw/edit). It is geared towards managers but surely doesn’t say others can’t use it :).
 
 Next up is a podcast, to talk yourself up from the HBR idea cast.
 
@@ -153,11 +153,11 @@ In addition to the above amazing podcasts and blog posts, Learn in Public will b
 
 > If you are a junior dev the [From junior to senior](https://www.learninpublic.org/v1-careers-junior-to-senior.pdf) free chapter is a gold mine of great information.
 
-There are a couple of amazing weeklies I am subscribed to that feeds into my hunger each week for top-class tech career advice.
+There are a couple of amazing weeklies I am subscribed to that feed into my hunger each week for top-class tech career advice.
 
-> They are [Software Lead Weekly](https://softwareleadweekly.com/) and [Level Up](https://levelup.patkua.com/) by Patrick Kua are amazing.
+> [Software Lead Weekly](https://softwareleadweekly.com/) and [Level Up](https://levelup.patkua.com/) by Patrick Kua are amazing.
 
-Both of these are more geared towards Senior level engineers and above. Again, Senior and above is more of a mindset and if you can develop them soon enough that is a good thing. [Lead dev](https://leaddev.com/) is also a great resource for stand-out tech career advice.
+Both of these are more geared towards Senior level engineers and above. Again, Senior and above is more of a mindset and if you can develop it soon enough that is a good thing. [Lead dev](https://leaddev.com/) is also a great resource for stand-out tech career advice.
 
 ## Conclusion
 

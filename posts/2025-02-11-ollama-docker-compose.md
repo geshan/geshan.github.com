@@ -42,9 +42,9 @@ This part involves running [Ollama’s Docker image](https://hub.docker.com/r/ol
 
 Before you start running some Docker Compose commands, be informed of some of the software that needs to be running on your machine:
 
-1. You will need Docker running on your machine, for this example, I am using Docker 27.4.0 on Mac
-2. Make sure you have Docker Compose available as well (it used to be a different install when it was docker-compose in v1; from v2, it is coupled with the Docker Desktop installation). I am using Docker Compose version v2.31.0-desktop.2 on a Mac)
-1. It would be good to know about Docker volumes, docker ports, and basic [docker commands](/blog/2022/05/docker-commands/)
+1. You will need Docker running on your machine; for this example, I am using Docker 27.4.0 on Mac
+2. Make sure you have Docker Compose available as well (it used to be a different install when it was docker-compose in v1; from v2, it is coupled with the Docker Desktop installation). I am using Docker Compose version v2.31.0-desktop.2 on a Mac
+3. It would be good to know about Docker volumes, docker ports, and basic [docker commands](/blog/2022/05/docker-commands/)
 
 You can read the [Docker for beginners](/blog/2024/04/docker-for-beginners/) tutorial for a refresher on Docker. Please read this [docker compose tutorial](/blog/2024/04/docker-compose-tutorial/) to learn more about Docker Compose. 
 
@@ -120,7 +120,7 @@ Services is the main section where you define your application's different parts
 * `container_name: open-webui`: Gives the container a specific name.
 * `volumes: - open-webui:/app/backend/data`: Similar to Ollama, this creates persistent storage for Open WebUI's data. `/app/backend/data` is where Open WebUI stores its data. `open-webui:` is another named volume. This keeps your Open WebUI settings and data safe.
 * `depends_on: - ollama`: This is crucial. It tells Docker Compose that the Open WebUI service depends on the Ollama service. Docker Compose will start Ollama before starting Open WebUI. This is essential because Open WebUI needs Ollama to run and function. It's like saying, "Don't start the dashboard until the engine runs". Read more about [Docker compose depends on](/blog/2024/02/docker-compose-depends-on/).
-* `ports: - 3000:8080` This maps port 3000 on your host machine to port 8080 inside the Open WebUI container. Open WebUI runs on port 8080. This means you'll access the Open WebUI interface by going to http://localhost:3000 in your web browser.
+* `ports: - 3000:8080`: This maps port 3000 on your host machine to port 8080 inside the Open WebUI container. Open WebUI runs on port 8080. This means you'll access the Open WebUI interface by going to http://localhost:3000 in your web browser.
 * `environment`: This sets environment variables inside the Open WebUI container. These are configuration settings.
 
 * `OLLAMA_BASE_URL=http://ollama:11434`: This tells Open WebUI where to find Ollama. Notice it's using the service name `ollama` (not localhost). Docker Compose sets up internal networking so services can communicate using their service names. This is how Open WebUI knows how to connect to the Ollama "engine."
@@ -167,7 +167,7 @@ After you fill out the form, you will reach the Open WebUI Dashboard with an ann
 
 Click on `Ok, let’s go` to see the Open WebUI main screen. As no models are downloaded, you will download the `smollm2:135m` model using the UI. This can also be done from the CLI with `docker compose exec ollama ollama pull smollm2:135m`, but you will use the UI for now.
 
-To pull/download the model onto your local Ollama instance, click the `Select a model` drop down and type in `smollm2:135m` then click on `Pull smollm2:135m from Ollama.com` to download the model as shown below:
+To pull/download the model onto your local Ollama instance, click the `Select a model` dropdown and type in `smollm2:135m`, then click on `Pull smollm2:135m from Ollama.com` to download the model as shown below:
 
 <img class="center" src="/images/ollama-docker-compose/07open-webui-download-smollm2.jpg" loading="lazy" title="Download the Smollm2:135m model from the Open WebUI interface" alt="Download the Smollm2:135m model from the Open WebUI interface">
 
@@ -183,7 +183,7 @@ The model will reply. You can also configure the models by clicking the `setting
 
 <img class="center" src="/images/ollama-docker-compose/10open-webui-ollama-configs.jpg" loading="lazy" title="You can change Ollama configs on Open WebUI interface" alt="You can change Ollama configs on Open WebUI interface">
 
-You now have your mini chatGPT running locally. Since it is Ollama and the model has been downloaded, it can run even without the internet on a plane. Depending on the resources available, such as disk space, CPU/GPU, and memory, you can download other models, such as Llama, Microsoft Phi, Gemma 2, or DeepSeek, from Ollama’s [model registry](https://ollama.com/search).
+You now have your mini ChatGPT running locally. Since it is Ollama and the model has been downloaded, it can run even without the internet on a plane. Depending on the resources available, such as disk space, CPU/GPU, and memory, you can download other models, such as Llama, Microsoft Phi, Gemma 2, or DeepSeek, from Ollama’s [model registry](https://ollama.com/search).
 
 If you frequently travel or work in places with limited internet connectivity, Atomic Chat is another option for running [offline AI](https://atomic.chat/offline-ai) on your laptop. It allows you to interact with locally downloaded language models through a desktop interface without having to configure Docker containers.
 

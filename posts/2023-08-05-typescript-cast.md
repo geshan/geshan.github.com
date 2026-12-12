@@ -22,7 +22,7 @@ TypeScript, known as a superset of JavaScript, is a powerful programming languag
 ## Table of contents
 
 * [TypeScript Intro](#typescript-intro)
-* [Popularity of Typescript](#popularity-of-typescript)
+* [Popularity of TypeScript](#popularity-of-typescript)
 * [Type Casting in TypeScript](#type-casting-in-typescript)
 * [TypeScript Implicit Types](#typescript-implicit-types)
 * [Implicit Type in Function Return Types](#implicit-type-in-function-return-types)
@@ -40,7 +40,7 @@ TypeScript is an open-source programming language developed by Microsoft that ex
 
 By providing a way to specify types for variables, functions, and objects, TypeScript enhances code predictability and enables better tooling support. The TypeScript compiler checks the code for type correctness and offers better tooling support, making it easier to maintain and scale projects. In the next section, you will learn about the popularity of TypeScript over the years.
 
-## Popularity of Typescript
+## Popularity of TypeScript
 
 TypeScript has gained a lot of popularity in the past 10 years due to its many benefits over JavaScript. TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. This means that you can use all of the features of JavaScript in TypeScript, but with the added benefits of type safety.
 
@@ -87,7 +87,7 @@ Type Safety and Type Guards: In cases where you want to narrow down a union type
 
 Working with Specific Types: When dealing with third-party libraries or external APIs, the returned values may not be typed correctly. Type casting enables developers to assert the correct types for these values.
 
-In the following section, you will learn about how to use type casitng in TypeScript.
+In the following section, you will learn about how to use type casting in TypeScript.
 
 ## How to Use TypeScript Cast
 
@@ -95,7 +95,7 @@ TypeScript provides two primary methods for type casting: using the `as` keyword
 
 ### Example with as
 
-Consider a scenario where a function returns a value as a string, but you need to treat it as a number for further calculations. The example might seem a bit force so you can focus on the syntax rather than the semantics. Here's how you can use as for type casting:
+Consider a scenario where a function returns a value as a string, but you need to treat it as a number for further calculations. The example might seem a bit forced so you can focus on the syntax rather than the semantics. Here's how you can use as for type casting:
 
 ```ts
 function multiply(num1: number, num2: number): string {
@@ -148,9 +148,9 @@ console.log(castedPerson); // { age: 32 }
 
 In the above example, you can see a custom type called `Person` being defined with `name` as a string and `age` as a number. The first function `getPerson` sends back a full person type. You could have also made the age parameter a [TypeScript optional parameter](/blog/2022/06/typescript-optional-parameters/) with a default value of like 30.
 
-The second example `getPartialPerson` sends only a partial type removing the name attribute from the `Person` type. The TypeScript [Partial](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype) utility type is also very useful in uniti testing scenario when you use a fixture which as a type. You can also utilize the `as unknown as Person` or your own type in the testing scenario to refrain from defining all the attributes for a type with a lot of attributes. Similar example can also be seen for [partial array and object types with Jest](/blog/2022/07/jest-tohavebeencalledwith/#jest-tohavebeencalledwith-partial-array-and-object).
+The second example `getPartialPerson` sends only a partial type removing the name attribute from the `Person` type. The TypeScript [Partial](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype) utility type is also very useful in a unit testing scenario when you use a fixture which has a type. You can also utilize the `as unknown as Person` or your own type in the testing scenario to refrain from defining all the attributes for a type with a lot of attributes. A similar example can also be seen for [partial array and object types with Jest](/blog/2022/07/jest-tohavebeencalledwith/#jest-tohavebeencalledwith-partial-array-and-object).
 
-The last example named `getCastedPerson` supposedly sends back a Person type but as it is force cast the name is omitted and sends back an object with just the age. This is a forced type cast that does not comply with the defined type.
+The last example named `getCastedPerson` supposedly sends back a Person type, but as it is force cast, the name is omitted and it sends back an object with just the age. This is a forced type cast that does not comply with the defined type.
 
 ### Example using Angle Brackets
 
@@ -166,7 +166,7 @@ const convertedResult = <number>result;
 console.log(convertedResult); // Output: 50 not ‘50’
 ```
 
-Both methods achieve the same result, but using as is recommended for better compatibility and consistency in TypeScript code. Next, you wll know when to choose the `as` keyword vs. the angle brackets syntax.
+Both methods achieve the same result, but using as is recommended for better compatibility and consistency in TypeScript code. Next, you will know when to choose the `as` keyword vs. the angle brackets syntax.
 
 ### When to Choose as vs. Angle Brackets
 
@@ -184,7 +184,7 @@ While type casting is a powerful tool, it should be used with caution to avoid p
 * Type Guarding: Whenever possible, use type guards to narrow down the type of a value before resorting to type casting. Type guards enhance code safety and reduce the risk of errors.
 * Compiler Warnings: Be mindful of the TypeScript compiler warnings related to type casting. These warnings can help catch potential issues early on and improve code quality.
 
-Every tool comes with its one pros and cons and it applies to Type casting as well. Know the tradeoffs and don’t overuse type casting to the point that the whole Type system of TypeScript can feel dysfunctional. Use it optiamally and in the right ways.
+Every tool comes with its own pros and cons and it applies to Type casting as well. Know the tradeoffs and don’t overuse type casting to the point that the whole Type system of TypeScript can feel dysfunctional. Use it optimally and in the right ways.
 
 ## Conclusion
 

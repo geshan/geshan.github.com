@@ -8,14 +8,14 @@ tags:
 - Node.js
 cover: "/images/nodejs-logging-libraries/01nodejs-logging-library.jpg"
 pagetitle: 5 Node.js Logging libraries compared for you to make the optimal choice
-description: 5 Node.js logging libraries Wiston, bunyan, pino, loglevel, and npmlog
-  contrasted in this post to help you make the right decision for the optimal node.js
+description: 5 Node.js logging libraries Winston, bunyan, pino, loglevel, and npmlog
+  contrasted in this post to help you make the right decision for the optimal Node.js
   logging library.
 keywords: nodejs logging library, node.js logging library, node js logging library,
   node.js logging, nodejs logging, node js logging, winston nodejs, bunyan nodejs
 
 ---
-The optimally correct logging Node.js logging library can give you unprecedented insights into how your application is working. Having proper logging is equivalent to having a powerful telescope in a space with all your applications. Do you want to be able to see how your application behaves under load in production? In this post, we are going to analyze 5 popular Node.js logging libraries that can easily do the job for you.
+The optimally correct Node.js logging library can give you unprecedented insights into how your application is working. Having proper logging is equivalent to having a powerful telescope in a space with all your applications. Do you want to be able to see how your application behaves under load in production? In this post, we are going to analyze 5 popular Node.js logging libraries that can easily do the job for you.
 
 <!-- more -->
 
@@ -38,7 +38,7 @@ The optimally correct logging Node.js logging library can give you unprecedented
 1. You are familiar with how Node.js works and can run node locally
 1. You can install npm libraries and have basic knowledge of package.json and npm CLI
 
-We will use Express.js as an example app to see code examples writing log to the console for all of the Node.js logging libraries in this post.
+We will use Express.js as an example app to see code examples writing logs to the console for all of the Node.js logging libraries in this post.
 
 ## Node.js logging libraries to evaluate
 
@@ -48,7 +48,7 @@ For this post, we will evaluate 5 of the popular Node.js logging libraries avail
 
 [Winston](https://www.npmjs.com/package/winston) is a popular logging library. It is designed to be simple and enables universal logging with support for multiple `transports`. Winston defines itself as “A logger for just about everything”.
 
-With Winston, we can route your logs to other services like [AWS cloud watch](https://www.npmjs.com/package/winston-cloudwatch), [graylog2](https://www.npmjs.com/package/@eximius/winston-graylog2), [logz.io](https://www.npmjs.com/package/winston-logzio), or even [Sematext Logsene](https://www.npmjs.com/package/winston-logsene). We can even add the express middleware to make [logging with Express](https://www.npmjs.com/package/express-winston) better with Winston.
+With Winston, we can route your logs to other services like [AWS CloudWatch](https://www.npmjs.com/package/winston-cloudwatch), [graylog2](https://www.npmjs.com/package/@eximius/winston-graylog2), [logz.io](https://www.npmjs.com/package/winston-logzio), or even [Sematext Logsene](https://www.npmjs.com/package/winston-logsene). We can even add the express middleware to make [logging with Express](https://www.npmjs.com/package/express-winston) better with Winston.
 
 Below is a code example of Winston with Express using [express-winston middleware](https://github.com/bithavoc/express-winston):
 
@@ -137,7 +137,7 @@ app.listen(port, () => {
 });
 ```
 
-It will show an output similar as follows when we execute the code with `node bunyan.js` and hit `http://localhost:3002/test/api` on the browser:
+It will show an output similar to the following when we execute the code with `node bunyan.js` and hit `http://localhost:3002/test/api` on the browser:
 
 ``` bash
 Example app listening at http://localhost:3002
@@ -152,7 +152,7 @@ The above code is also available as a [pull request](https://github.com/geshan/n
 
 [Pino](https://www.npmjs.com/package/pino) is a relatively popular Node.js logging library that marks itself as a “very low overhead Node.js logger”. It attributes [asynchronous logging](https://github.com/pinojs/pino/blob/HEAD/docs/asynchronous.md) to its fast performance. Pino claims to be over 5x faster than alternatives in many cases in its [benchmarks](https://github.com/pinojs/pino/blob/master/docs/benchmarks.md).
 
-Other features include [child loggers](https://github.com/pinojs/pino/blob/master/docs/child-loggers.md) and [support for multiple web frameworks](https://github.com/pinojs/pino/blob/master/docs/web.md). It has multiple core and community modules which helps to form a thriving [ecosystem](https://github.com/pinojs/pino/blob/master/docs/ecosystem.md). With Pino, you can send the logs to many services by using proper transports like [MySQL](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-mysql), [Datadog](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-datadog), [AWS cloud watch](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-cloudwatch), or [log flare](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-logflare).
+Other features include [child loggers](https://github.com/pinojs/pino/blob/master/docs/child-loggers.md) and [support for multiple web frameworks](https://github.com/pinojs/pino/blob/master/docs/web.md). It has multiple core and community modules which help to form a thriving [ecosystem](https://github.com/pinojs/pino/blob/master/docs/ecosystem.md). With Pino, you can send the logs to many services by using proper transports like [MySQL](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-mysql), [Datadog](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-datadog), [AWS CloudWatch](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-cloudwatch), or [Logflare](https://github.com/pinojs/pino/blob/master/docs/transports.md#pino-logflare).
 
 Below is an example of Pino with Express using [Express Pino logger](https://github.com/pinojs/express-pino-logger):
 
@@ -221,7 +221,7 @@ app.listen(port, () => {
 });
 ```
 
-It will show output as follows when we run the execute the above code with `node loglevel.js` and hit `http://localhost:3004/test/api` on the browser:
+It will show output as follows when we execute the above code with `node loglevel.js` and hit `http://localhost:3004/test/api` on the browser:
 
 ``` bash
 Example app listening at http://localhost:3004
@@ -269,19 +269,19 @@ Example app listening at http://localhost:3005
 WARN From Npmlog Npmlog is simple too {"message":"test"}
 ```
 
-Similar to Loglevel, for npmlog the output was simple and we did not use any Express js middleware too.
+Similar to Loglevel, for npmlog the output was simple and we did not use any Express js middleware either.
 
 The above code is available as a [pull request](https://github.com/geshan/nodejs-logging/pull/6/files) too.
 
 ## Quick comparison of Node.js logging libraries
 
-Below is a quick comparison of the Node.js logging libraries we have discussed till now, all data is collected on the last week of Jan-2021:
+Below is a quick comparison of the Node.js logging libraries we have discussed till now. All data is collected in the last week of Jan-2021:
 
-|                   Feature/Service                  | Downloads/week |                  Github Stars                 | Github Forks | First Release                                                                 |
+|                   Feature/Service                  | Downloads/week |                  GitHub Stars                 | GitHub Forks | First Release                                                                 |
 |:--------------------------------------------------:|:--------------:|:---------------------------------------------:|--------------|-------------------------------------------------------------------------------|
 |  [Winston](https://www.npmjs.com/package/winston)  |  5.05 million  | [16.7K](https://github.com/winstonjs/winston) | 1.5K         | [0.1.0](https://github.com/winstonjs/winston/tags?after=0.1.3) on 19-Jan-2011 |
 |   [Bunyan](https://www.npmjs.com/package/bunyan)   |  1.23 million  | [6.5K](https://github.com/trentm/node-bunyan) | 513          | [0.1.0](https://github.com/trentm/node-bunyan/tags?after=0.5.0) on 3-Feb-2012 |
-|     [Pino](https://www.npmjs.com/package/pino)     |   1.28 millon  |     [6.6K](https://github.com/pinojs/pino)    | 439          | [0.2.0](https://github.com/pinojs/pino/tags?after=v0.4.2) on 6-Mar-2016       |
+|     [Pino](https://www.npmjs.com/package/pino)     |   1.28 million  |     [6.6K](https://github.com/pinojs/pino)    | 439          | [0.2.0](https://github.com/pinojs/pino/tags?after=v0.4.2) on 6-Mar-2016       |
 | [LogLevel](https://www.npmjs.com/package/loglevel) | 9.12 million   | [1.9K](https://github.com/pimterry/loglevel)  | 154          | [0.1.0](https://github.com/pimterry/loglevel/tags?after=1.0.0) on 2-Apr-2013  |
 | [npmlog](https://www.npmjs.com/package/npmlog)     | 10.71 million  | [346](https://github.com/npm/npmlog)          | 53           | [0.1.0](https://github.com/npm/npmlog/tags?after=v1.0.0) on 6-Jun-2012        |
 
@@ -291,7 +291,7 @@ If we look at the download trends, [NPM trends](https://www.npmtrends.com/winsto
 
 Even though npmlog has only 346 stars and 53 forks, it is reportedly downloaded more than 10 million times each week. In terms of GitHub stars, Winston has 3 times as many stars compared to the second one Bunyan with 513 stars. Winston is also the oldest library created on 30-Dec-2010 with the first release on 19-Jan-2011.
 
-As per [npmcompare](https://npmcompare.com/compare/bunyan,loglevel,npmlog,pino,winston), Npmlog has the most points with 25.5 million points and Buyan has the least points with 2.9 million points.
+As per [npmcompare](https://npmcompare.com/compare/bunyan,loglevel,npmlog,pino,winston), Npmlog has the most points with 25.5 million points and Bunyan has the least points with 2.9 million points.
 
 ## Conclusion
 

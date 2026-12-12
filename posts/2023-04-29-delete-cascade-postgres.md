@@ -11,7 +11,7 @@ pagetitle: How to use ON DELETE CASCADE in Postgres with an example
 description: In this tutorial you will learn how to set up and use ON DELETE CASCADE in Postgres with a working example of Author and Quotes.
 keywords: delete cascade postgres, postgres delete cascade, postgresql delete cascade, delete cascade postgresql
 ---
-Postgres is one of the most [popular](https://db-engines.com/en/system/PostgreSQL) open-source relational database systems in use today. One of the useful features of PostgreSQL is on delete cascade that simplifies the code in your application. In this guide, you will learn how to set up and use `ON DELETE CASCADE` in foreign keys in Postgres, let’s get going!
+Postgres is one of the most [popular](https://db-engines.com/en/system/PostgreSQL) open-source relational database systems in use today. One of the useful features of PostgreSQL is on delete cascade that simplifies the code in your application. In this guide, you will learn how to set up and use `ON DELETE CASCADE` in foreign keys in Postgres. Let’s get going!
 
 <!-- more -->
 
@@ -35,7 +35,7 @@ Postgres is one of the most [popular](https://db-engines.com/en/system/PostgreSQ
 Before diving into the SQL code, below are some prerequisites for this tutorial:
 
 1. You should have a working Postgres server instance to test your code. You can use a local [Postgres Docker](/blog/2021/12/docker-postgres/) instance or simply use a free database on [Elephant SQL](https://www.elephantsql.com/plans.html) or [Neon.tech](https://neon.tech/)
-1. Prior experience with any relations database management system (RDBMS) would be helpful.
+1. Prior experience with any relational database management system (RDBMS) would be helpful.
 1. Previous understanding of how foreign keys work in RDBMS will be advantageous
 1. Being able to read Entity Relationship (ER) diagrams will make it easier for you to understand the context.
 
@@ -66,11 +66,11 @@ CREATE TABLE quote (
 );
 ```
 
-There are two entities (tables) `author` and `quote`. The author table has 4 columns; id, name, created_at, and udpated_at. `ID` is a serial which is an integer autoincremented by 1 and the primary key of the table. The `name` column is a varying character that can be up to 255 characters and cannot be null, it holds the author's name. The `created_at` and `updated_at` columns are timestamp columns by default have the current timestamp.
+There are two entities (tables) `author` and `quote`. The author table has 4 columns: id, name, created_at, and updated_at. `ID` is a serial which is an integer autoincremented by 1 and the primary key of the table. The `name` column is a varying character that can be up to 255 characters and cannot be null, it holds the author's name. The `created_at` and `updated_at` columns are timestamp columns that by default have the current timestamp.
 
-The `quote` entity (table) also has an integer serial primary key similar to the `author` table. Then, it has a `quote` column that can hold up to 255 characters and always needs a value. The interesting column is the foreign key to the `author` table called `author_id` as highlighed above. 
+The `quote` entity (table) also has an integer serial primary key similar to the `author` table. Then, it has a `quote` column that can hold up to 255 characters and always needs a value. The interesting column is the foreign key to the `author` table called `author_id` as highlighted above. 
 
-The `auhtor_id` foreign key column is an integer and refers to the `id` column on the author. The main point here is it has `ON DELETE CASCADE` which means when an author is deleted all the related quotes will also be deleted. This is like a domino effect when the parent row is deleted all its child rows are deleted too. 
+The `auhtor_id` foreign key column is an integer and refers to the `id` column on the author. The main point here is it has `ON DELETE CASCADE` which means when an author is deleted all the related quotes will also be deleted. This is like a domino effect: when the parent row is deleted, all its child rows are deleted too. 
 
 Depending on how `ON DELETE CASCADE` is added on relational databases like Postgres, deleting one row on table A can delete related rows on table B, similarly deleting one row on table B can delete related rows on table C. This creates a ripple effect that can delete many related children and children of children rows. So you have to be careful about how to set up on delete cascade.
 
@@ -87,21 +87,21 @@ When you create records with relationships you must create the parent first then
 <img class="center" loading="lazy" src="/images/delete-cascade-postgres/03create-delete.jpg" title="How to create and delete records in a one to many parent child relationship" alt="How to create and delete records in a one to many parent child relationship">
 
 
-Depending on how much data there is on the database and which database engine (if any) the database server uses, sometimes it might be wiser to not have strict foreign keys. If you want to add a column to a table with a million rows that have a child table with billion rows, things would get complicated quite quickly when the foreign keys are strict and could block both the tables while running the `ALTER TABLE` script.
+Depending on how much data there is on the database and which database engine (if any) the database server uses, sometimes it might be wiser to not have strict foreign keys. If you want to add a column to a table with a million rows that has a child table with a billion rows, things would get complicated quite quickly when the foreign keys are strict and could block both the tables while running the `ALTER TABLE` script.
 
 In the next section, you will see how to create the above tables and insert some data. Then delete one parent row and see that its child rows are automatically deleted due to the ON DELETE CASCADE instruction on the foreign key.
 
 ### Create tables on ElephantSQL
 
-For this example, you will use ElephantSQL, you can follow their [documentation](https://www.elephantsql.com/docs/index.html) to create an empty database for free. Create a new free database named something like `quotes-author-01` and go to the “Browser” section and run the above create table statements using the blue "Execute" button as seen below:
+For this example, you will use ElephantSQL. You can follow their [documentation](https://www.elephantsql.com/docs/index.html) to create an empty database for free. Create a new free database named something like `quotes-author-01` and go to the “Browser” section and run the above create table statements using the blue "Execute" button as seen below:
 
-<img class="center" loading="lazy" src="/images/delete-cascade-postgres/04create-tables.jpg" title="Create tables author and quote with in a one to many parent child relationship" alt="reate tables author and quote with in a one to many parent child relationship">
+<img class="center" loading="lazy" src="/images/delete-cascade-postgres/04create-tables.jpg" title="Create tables author and quote within a one to many parent child relationship" alt="Create tables author and quote within a one to many parent child relationship">
 
-The above SQL statements will create two tables author and quotes. The main point to focus on here is the `author_id INTEGER REFERENCES author(id) ON DELETE CASCADE,` which sets up the ON DELETE CASCADE mechanism. So, whenever any author row is deleted, any related quote rows will also be deleted. Let’s see how that happens in the next section.
+The above SQL statements will create two tables, author and quote. The main point to focus on here is the `author_id INTEGER REFERENCES author(id) ON DELETE CASCADE,` which sets up the ON DELETE CASCADE mechanism. So, whenever any author row is deleted, any related quote rows will also be deleted. Let’s see how that happens in the next section.
 
 ### Insert data in created tables
 
-To delete data you will need to add some data to the two tables. To add data in the `author` and `quote` table created in the previous section, please run the following on the same “Browser” screen on ElephantSQL (you can run them on your local Postgres instance too).
+To delete data you will need to add some data to the two tables. To add data in the `author` and `quote` tables created in the previous section, please run the following on the same “Browser” screen on ElephantSQL (you can run them on your local Postgres instance too).
 
 ```sql
 INSERT INTO author(name) VALUES 
@@ -121,22 +121,22 @@ It will look like the below when the insert statements are executed successfully
 
 <img class="center" loading="lazy" src="/images/delete-cascade-postgres/05insert-data.jpg" title="Insert data on tables author and quote" alt="Insert data on tables author and quote">
 
-To make sure that the insert statements have worked correctly, you can run the following SELECT statement and see all the relevant data joining both the author and quote table:
+To make sure that the insert statements have worked correctly, you can run the following SELECT statement and see all the relevant data joining both the author and quote tables:
 
 ```sql
 SELECT q.id, q.quote, a.name, a.id as author_id, q.created_at 
 FROM quote q INNER JOIN author a on a.id = q.author_id;
 ```
 
-It is a simple inner join between the `author` and `quote` table using the `author_id` foreign key. The output of the above SELECT statement will look as follows:
+It is a simple inner join between the `author` and `quote` tables using the `author_id` foreign key. The output of the above SELECT statement will look as follows:
 
 <img class="center" loading="lazy" src="/images/delete-cascade-postgres/06select-data-before-delete.jpg" title="Select data before ON CASCADE DELETE with 5 rows" alt="Select data before ON CASCADE DELETE with 5 rows">
 
-Now given the test data is inserted into both tables, In the next section, you will delete an author row and see that it deletes the related quote rows as well.
+Now given the test data is inserted into both tables, in the next section, you will delete an author row and see that it deletes the related quote rows as well.
 
 ### Delete an author row
 
-Now, it is time to test the `ON DELETE CASCADE` in action. To verify that the cascade deleting works as expected and will delete the quotes related to the author you will delete the author with id 2 which is Bjarne Stourstrup. This DELETE statement will delete one row in the `author` table and also delete 2 more rows in the `quote` table. It will happen because you have set up the `ON DELETE CASCADE` on the foreign key from the `quote` table to the `author` table. To delete the row with id 2 on the author, you can run the following statement on the “Browser” screen on ElephantSQL:
+Now, it is time to test the `ON DELETE CASCADE` in action. To verify that the cascade deleting works as expected and will delete the quotes related to the author you will delete the author with id 2 which is Bjarne Stroustrup. This DELETE statement will delete one row in the `author` table and also delete 2 more rows in the `quote` table. It will happen because you have set up the `ON DELETE CASCADE` on the foreign key from the `quote` table to the `author` table. To delete the row with id 2 on the author, you can run the following statement on the “Browser” screen on ElephantSQL:
 
 ```sql
 DELETE from author WHERE id = 2; # Bjarne Stroustrup
@@ -159,7 +159,7 @@ FROM quote q INNER JOIN author a on a.id = q.author_id;
 
 After deleting the author with id 2 (Bjarne Stroustrup) due to the ON DELETE CASCADE in place it would delete the two quotes too as seen in the output below:
 
-<img class="center" loading="lazy" src="/images/delete-cascade-postgres/08after-delete.jpg" title="After ON DELETE CASCADE related quotes of the author id 2 is deleted too" alt="After ON DELETE CASCADE related quotes of the author id 2 is deleted too">
+<img class="center" loading="lazy" src="/images/delete-cascade-postgres/08after-delete.jpg" title="After ON DELETE CASCADE related quotes of the author id 2 are deleted too" alt="After ON DELETE CASCADE related quotes of the author id 2 are deleted too">
 
 Congrats! Now you understand how the domino effect of ON DELETE CASCADE works in Postgres. It is a similar concept in other relational database systems like MySQL.
 
@@ -167,4 +167,4 @@ Congrats! Now you understand how the domino effect of ON DELETE CASCADE works in
 
 In this tutorial, you learned how to set up an ON DELETE CASCADE with a foreign key in Postgres using the example of one Author having multiple Quotes schema. After that, you added some example data and then deleted an author to see the effect of ON DELETE CASCADE. In effect, it deleted the related quotes for the deleted author from the database server level without adding any more application-level code.
 
-I hope you learned how ON DELETE CASCADE works on Postgres, it is a similar approach in other relations databases too.
+I hope you learned how ON DELETE CASCADE works on Postgres; it is a similar approach in other relational databases too.

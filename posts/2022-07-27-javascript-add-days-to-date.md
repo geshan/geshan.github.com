@@ -23,20 +23,20 @@ There are several use cases to add days to a date in JavaScript. For instance to
 * [JavaScript date object](#javascript-date-object)
 * [Add date with setDate](#add-date-with-setdate)
 * [Add days in JavaScript date with date-fns](#add-days-in-javascript-date-with-date-fns)
-* [Popular Javascript date-related packages](#popular-javascript-date-related-packages)
+* [Popular JavaScript date-related packages](#popular-javascript-date-related-packages)
 * [Conclusion](#conclusion)
 
 ## JavaScript date object
 
 JavaScript has a [Date object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date). It represents a single moment in time in a platform-independent format. This is achieved by representing the date in the object containing a number that has the milliseconds since 1-Jan-1970 UTC.
 
-JavaScript date object has many functions to get a lot of things done. Still, like other parts of the language the date-related functions also have their own quirks like [getDay](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay) returns 0-6 for Sunday - Saturday. 
+The JavaScript date object has many functions to get a lot of things done. Still, like other parts of the language the date-related functions also have their own quirks like [getDay](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay) returns 0-6 for Sunday - Saturday. 
 
 In the next section, you will learn how to add days to a date in JavaScript using the `setDate` method.
 
 ## Add date with setDate
 
-To add days to date with JavaScript you can use the [setDate](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate) method adding the number of days to the date (or current date). Below are two examples of adding 7 days to today and a date in the past:
+To add days to a date with JavaScript, you can use the [setDate](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate) method adding the number of days to the date (or current date). Below are two examples of adding 7 days to today and a date in the past:
 
 ```js
 const aWeekLater = new Date();
@@ -57,13 +57,13 @@ Date after a week is Tue Aug 02 2022
 Date after a week of 2022-01-01 is Sat Jan 08 2022
 ```
 
-Below is how it looks in the browser’s console, it has been run on Chrome:
+Below is how it looks in the browser’s console. It has been run on Chrome:
 
 <img class="center" loading="lazy" src="/images/javascript-add-days-to-date/02add-days-to-date-chrome-console.jpg" title="Running code to add days to date with JavaScript in Chrome console" alt="Running code to add days to date with JavaScript in Chrome console">
 
-The above script is also available on [JS Fiddle](https://jsfiddle.net/geshan/1apbhygn/1/) for your reference. Make sure you have the console turned on on JS fiddle.
+The above script is also available on [JS Fiddle](https://jsfiddle.net/geshan/1apbhygn/1/) for your reference. Make sure you have the console turned on in JS Fiddle.
 
-You can do the same thing with an NPM package, there are multiple packages to manipulate date in JavaScript. In the next section, the `date-fns` package will be used to add days to a date.
+You can do the same thing with an NPM package. There are multiple packages to manipulate dates in JavaScript. In the next section, the `date-fns` package will be used to add days to a date.
 
 ## Add days in JavaScript date with date-fns
 
@@ -92,11 +92,11 @@ You can play around with the above script on [JS Fiddle](https://jsfiddle.net/ge
 
 Both the above examples are also available in this open-source [GitHub repository](https://github.com/geshan/javascript-add-days-to-date) for your reference.
 
-Please check this post if you are interested in learning some [Javascript array functions](/blog/2021/03/javascript-array-functions/). Also, read about [JavaScirpt promise all](/blog/2022/07/javascript-promise-all/), in case you want to learn more about concurrent promises which can be handy to use with multiple date scenarios. In the next section, you will learn about popular date-related NPM packages.
+Please check this post if you are interested in learning some [JavaScript array functions](/blog/2021/03/javascript-array-functions/). Also, read about [JavaScript promise all](/blog/2022/07/javascript-promise-all/), in case you want to learn more about concurrent promises which can be handy to use with multiple date scenarios. In the next section, you will learn about popular date-related NPM packages.
 
-## Popular Javascript date-related packages
+## Popular JavaScript date-related packages
 
-There are other popular NPM packages to manipulate and format date in JavaScript. In addition to adding days to a date, you can do many other things like subtract days, format dates as needed, deal with timezones, etc. Below is a quick list and comparison of some popular date-related NPM packages:
+There are other popular NPM packages to manipulate and format dates in JavaScript. In addition to adding days to a date, you can do many other things like subtract days, format dates as needed, deal with timezones, etc. Below is a quick list and comparison of some popular date-related NPM packages:
 
 1. [Moment.js](https://momentjs.com/) - the most popular date-related library. Probably one of the most feature-rich too. It was created 11 years ago and had more than 19.5 million downloads in the week ending 10-Jul-2022.
 1. [Date-fns](https://date-fns.org/) - The package you used in the above example. It was created 8 years ago and had 13.6 million downloads for the week ending 10-Jul-2022.
@@ -105,13 +105,13 @@ There are other popular NPM packages to manipulate and format date in JavaScript
 
 All the above data is taken from [NPM Trends](https://npmtrends.com/@date-io/core-vs-date-fns-vs-dayjs-vs-luxon-vs-moment) and below is a quick snapshot of the popularity of these libraries:
 
-<img class="center" loading="lazy" src="/images/javascript-add-days-to-date/03compare-npm-date-libs.jpg" title="Comparision of date related NPM packages 2022 H1" alt="Comparision of date related NPM packages 2022 H1">
+<img class="center" loading="lazy" src="/images/javascript-add-days-to-date/03compare-npm-date-libs.jpg" title="Comparison of date related NPM packages 2022 H1" alt="Comparison of date related NPM packages 2022 H1">
 
 
-Generally, the native JavaScript Date object and its method would suffice your need for date formatting and manipulation. If you have a complex use case then it would be better to pick one of the above libraries to make the more compldex parts easier. 
+Generally, the native JavaScript Date object and its methods would suffice your need for date formatting and manipulation. If you have a complex use case then it would be better to pick one of the above libraries to make the more complex parts easier. 
 
-Which one to choose is up to you, here is a comparison between the two most popular ones [Moment.js and Date-fns](https://blog.bitsrc.io/date-fns-vs-momentjs-9833f7463751).
+Which one to choose is up to you. Here is a comparison between the two most popular ones: [Moment.js and Date-fns](https://blog.bitsrc.io/date-fns-vs-momentjs-9833f7463751).
 
 ## Conclusion
 
-This quick guide taught you how to add days to a date in JavaScript. First, you added the days with `setDate` native function and then used `date-fns` to do the same things. There was a quick popularity contest of some well-liked date-related NPM packages to give you a better idea of what's available. I hope you have learned something useful from this.
+This quick guide taught you how to add days to a date in JavaScript. First, you added the days with the `setDate` native function and then used `date-fns` to do the same thing. There was a quick popularity contest of some well-liked date-related NPM packages to give you a better idea of what's available. I hope you have learned something useful from this.

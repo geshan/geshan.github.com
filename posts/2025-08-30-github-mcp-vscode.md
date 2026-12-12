@@ -9,7 +9,7 @@ tags:
 - Gen AI
 cover: "/images/github-mcp-vscode/01github-mcp-vscode.jpg"
 pagetitle: "How to use the remote GitHub MCP server with Copilot on VS Code: a step-by-step guide"
-description: "Learn how to use the remote GitHub MCP server with GitHub Copilot on VS Code editor in this step-by-step tutorial"
+description: "Learn how to use the remote GitHub MCP server with GitHub Copilot on the VS Code editor in this step-by-step tutorial"
 keywords: github mcp server, github mcp, remote github mcp server
 ---
 Imagine being able to open a pull request or close an issue without leaving your IDE/Editor. This is made possible by the GitHub Model Context Protocol (MCP) server. In this post, you will learn how to use the remote GitHub MCP server with GitHub Copilot on VS Code. Let's get started!
@@ -35,7 +35,7 @@ Imagine being able to open a pull request or close an issue without leaving your
 
 ## What is MCP
 
-It is hard to believe that the Model Context Protocol (MCP) was announced less than a year ago in [November 2024](https://www.anthropic.com/news/model-context-protocol), and it has achieved so much [popularity](https://trends.google.com/trends/explore?date=2024-11-01%202025-08-30&q=%2Fg%2F11x5hnm0vb,mcp,mcp%20server&hl=en). But then what is MCP? MCP stands for Model Context Protocol. Think of it as a universal translator or a "[USB-C port for AI applications](https://modelcontextprotocol.io/docs/getting-started/intro)”. Just as a USB-C cable allows you to connect various devices to your computer seamlessly, MCP provides a standardized way for Large Language Models (LLMs), such as GitHub Copilot, to communicate with external data sources and tools.
+It is hard to believe that the Model Context Protocol (MCP) was announced less than a year ago in [November 2024](https://www.anthropic.com/news/model-context-protocol), and it has achieved so much [popularity](https://trends.google.com/trends/explore?date=2024-11-01%202025-08-30&q=%2Fg%2F11x5hnm0vb,mcp,mcp%20server&hl=en). But then what is MCP? MCP stands for Model Context Protocol. Think of it as a universal translator or a "[USB-C port for AI applications](https://modelcontextprotocol.io/docs/getting-started/intro)". Just as a USB-C cable allows you to connect various devices to your computer seamlessly, MCP provides a standardized way for Large Language Models (LLMs), such as GitHub Copilot, to communicate with external data sources and tools.
 
 In essence, as per the [specification](https://modelcontextprotocol.io/specification/2025-06-18), MCP standardizes how applications share contextual information with LLMs and how AI systems can expose and utilize external tools and capabilities. This means that instead of an AI model operating in a vacuum, it can tap into the rich, real-world context of your development environment. This protocol is open, meaning anyone can implement and use it, fostering a vibrant ecosystem of integrations.
 
@@ -63,11 +63,11 @@ While running the GitHub MCP server locally gives you control, it often comes wi
 
 ### Remote GitHub MCP server
 
-For most teams and individual developers, the remote GitHub MCP server offers a significantly more streamlined and hassle-free experience. This version is hosted and managed directly by GitHub, eliminating the need for you to worry about Docker containers, manual updates, or [infrastructure maintenance](https://github.blog/ai-and-ml/generative-ai/a-practical-guide-on-how-to-use-the-github-mcp-server/). On top of that, as you are using the OAuth authentication and not a personal access token, it is a better alternative from a security point of view as well.
+For most teams and individual developers, the remote GitHub MCP server offers a significantly more streamlined and hassle-free experience. This version is hosted and managed directly by GitHub, eliminating the need for you to worry about Docker containers, manual updates, or [infrastructure maintenance](https://github.blog/ai-and-ml/generative-ai/a-practical-guide-on-how-to-use-the-github-mcp-server/). On top of that, as you are using OAuth authentication and not a personal access token, it is a better alternative from a security point of view as well.
 
 There are multiple advantages to using the remote GitHub MCP server, which GitHub manages. There is no infrastructure overhead for you; getting started is much easier (just add a URL, authenticate, and you are good to go). As you are using a remote server, it will work on any device, including a remote machine/Cloud Shell running on a VM on a remote server. 
 
- The remote GitHub MCP server is currently in [Public Preview](https://github.com/github/github-mcp-server?tab=readme-ov-file#install-in-other-mcp-hosts). While access may be gated depending on the authentication type, it's the recommended path for most users due to its ease of use and reduced management burden. It allows you to focus on what you do best: writing code and building amazing things, not running an extra Docker container on your machine. 
+The remote GitHub MCP server is currently in [Public Preview](https://github.com/github/github-mcp-server?tab=readme-ov-file#install-in-other-mcp-hosts). While access may be gated depending on the authentication type, it's the recommended path for most users due to its ease of use and reduced management burden. It allows you to focus on what you do best: writing code and building amazing things, not running an extra Docker container on your machine. 
 
 ## Remote GitHub MCP server on VS Code with Copilot
 
@@ -75,7 +75,7 @@ This is where the magic truly happens. Integrating the remote GitHub MCP server 
 
 When you use Copilot in VS Code with the GitHub MCP server configured, Copilot Chat's "Agent Mode" can perform complex tasks by invoking specialized tools exposed by the MCP server. This means you can interact with your GitHub repositories using natural language prompts, and Copilot will translate those into actions via the MCP server.
 
-For example, instead of manually navigating GitHub to create an issue, you could simply prompt Copilot: "Create a new issue on this repository for fixing a bug with the submit button style.". The agent would then use the MCP server to interact with GitHub's APIs, creating the issue on your behalf. Similarly, you can ask it to create a pull request, list the last run GitHub action, and do many other things. 
+For example, instead of manually navigating GitHub to create an issue, you could simply prompt Copilot: "Create a new issue on this repository for fixing a bug with the submit button style." The agent would then use the MCP server to interact with GitHub's APIs, creating the issue on your behalf. Similarly, you can ask it to create a pull request, list the last run GitHub action, and do many other things. 
 
 ### Step-by-step guide to connect VS Code to the remote GitHub MCP server
 
@@ -90,7 +90,7 @@ To install a new MCP server on VS Code:
 3. For the Server URL, put `https://api.githubcopilot.com/mcp/` and hit Enter to confirm
 4. Then, name the server `github-remote-mcp-server` or something you feel is appropriate and hit Enter
 5. After that, select `Global` or `Workspace`. In my case, I selected `Global` so that it runs on all projects
-6. Then it will ask you to allow the extension, click on “Allow”
+6. Then it will ask you to allow the extension. Click on “Allow”
 7. After that, it will ask for authentication. For that, select your GitHub account, which was `geshan` in my case
 8. This will take you to the GitHub auth page to give the correct permissions.
 9. To test if it is connected, run this curl `curl -I https://api.githubcopilot.com/mcp/_ping`. You will see an output like below (and your VS Code will look similar):
@@ -98,7 +98,7 @@ To install a new MCP server on VS Code:
 
 <img class="center" src="/images/github-mcp-vscode/02github-remote-mcp-running.jpg" loading="lazy" title="Remote GitHub MCP server connected, authenticated and running on VS Code" alt="Remote GitHub MCP server connected, authenticated and running on VS Code">
 
-Great! You have successfully connected the remote GitHub MCP server with our VS Code. If you want to give only read-only access, add the following, below the URL in the `mcp.json` file:
+Great! You have successfully connected the remote GitHub MCP server with your VS Code. If you want to give only read-only access, add the following below the URL in the `mcp.json` file:
 
 ```json
 "headers": {
@@ -110,7 +110,7 @@ Next, you will list pull requests for a repo.
 
 #### List the pull requests for a repo
 
-To list pull requests, you can type `#list_pull_requests` in your GitHub Copilot `Agent` mode, it will figure out the GitHub repo and try to list the open pull requests if any. If there are none, type in `list last three merged pull requests` in a new GitHub Copilot chat, it should list them as below:
+To list pull requests, you can type `#list_pull_requests` in your GitHub Copilot `Agent` mode. It will figure out the GitHub repo and try to list the open pull requests if any. If there are none, type in `list last three merged pull requests` in a new GitHub Copilot chat, and it should list them as below:
 
 <img class="center" src="/images/github-mcp-vscode/03github-mcp-list-pull-requests.jpg" loading="lazy" title="Listing pull requests on VS Code with GitHub Copilot Agent Mode on the current project" alt="Listing pull requests on VS Code with GitHub Copilot Agent Mode on the current project">
 

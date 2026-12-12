@@ -7,7 +7,7 @@ tags:
 - AWS
 cover: "/images/amazon-ecr-push-image/01amazon-ecr-push-image.jpg"
 pagetitle: "How to create an Amazon Elastic Container Registry (ECR) and push a docker image to it"
-description: "Learn how create a private Amazon Elastic Container Registry (ECR), then build and push a Node.js Hello World app's Docker image to it."
+description: "Learn how to create a private Amazon Elastic Container Registry (ECR), then build and push a Node.js Hello World app's Docker image to it."
 keywords: amazon ecr push image, amazon ecr, private amazon ecr
 ---
 Amazon Elastic Container Registry (ECR) is a fully managed container registry that can store (Docker) container images, making it easy to pull, share, and deploy container images. This post will teach you how to create a private Amazon ECR and push Docker container images of a simple Node.js Hello World app with Express. Let’s get started!
@@ -26,7 +26,7 @@ Amazon Elastic Container Registry (ECR) is a fully managed container registry th
 
 ## What is Amazon ECR
 
-Amazon Elastic Container Registry (ECR) is an Amazon Web Service (AWS) service that stores and manages Docker images, making it easy to pull and deploy them to services like Elastic Container Service (ECS), Elastic Kubernetes Service (EKS), and/or AWS Lambda functions. Below is a quick overview of how it works from the [official website](https://aws.amazon.com/ecr/).
+Amazon Elastic Container Registry (ECR) is an Amazon Web Services (AWS) service that stores and manages Docker images, making it easy to pull and deploy them to services like Elastic Container Service (ECS), Elastic Kubernetes Service (EKS), and/or AWS Lambda functions. Below is a quick overview of how it works from the [official website](https://aws.amazon.com/ecr/).
 
 <img class="center" src="/images/amazon-ecr-push-image/02amazon-ecr-works.jpg" loading="lazy" title="How Amazon ECR fits in the pipeline" alt="How Amazon ECR fits in the pipeline">
 
@@ -89,9 +89,9 @@ EXPOSE 80
 CMD ["node", "index.js"]
 ```
 
-It is a Dockerfile using [Docker multi-stage build](/blog/2019/11/how-to-use-docker-multi-stage-build/) to create the build and the production stage.
+It is a Dockerfile using [Docker multi-stage build](/blog/2019/11/how-to-use-docker-multi-stage-build/) to create the build and the production stages.
 
-The easiest way to get started is to clone this repository in your AWS Cloud Shell and build the image there. Before that, you will first create the private Amazon ECR.
+The easiest way to get started is to clone this repository in your AWS CloudShell and build the image there. Before that, you will first create the private Amazon ECR.
 
 ## Create private Amazon ECR
 
@@ -160,11 +160,11 @@ docker tag nodejs/hello-world:latest <long-id-here>.dkr.ecr.us-east-1.amazonaws.
 docker push <long-id-here>.dkr.ecr.us-east-1.amazonaws.com/nodejs/hello-world:latest
 ```
 
-Then, run them individually on your console, maintaining the order. After the first command, you will see `Login Succeeded`. That command is used to log in to the Elastic container registry.
+Then, run them individually on your console, maintaining the order. After the first command, you will see `Login Succeeded`. That command is used to log in to the Elastic Container Registry.
 
 <img class="center" src="/images/amazon-ecr-push-image/11aws-cloudshell-ecr-login.jpg" loading="lazy" title="AWS Console UI showing AWS CloudShell with ECR login command output" alt="AWS Console UI showing AWS CloudShell with ECR login command output">
 
-The `docker build` command will take up to 5 minutes, wait for it.  After the build is done, it will look something like the below:
+The `docker build` command will take up to 5 minutes. Wait for it.  After the build is done, it will look something like the below:
 
 <img class="center" src="/images/amazon-ecr-push-image/12aws-cloudshell-docker-build.jpg" loading="lazy" title="AWS Console UI showing AWS CloudShell with Docker build command output" alt="AWS Console UI showing AWS CloudShell with Docker build command output">
 
@@ -172,7 +172,7 @@ The third command tags the built container with `nodejs/hello-world:latest`, whi
 
 <img class="center" src="/images/amazon-ecr-push-image/13aws-cloudshell-docker-tag-push-image.jpg" loading="lazy" title="AWS Console UI showing AWS CloudShell with Docker tag and push command output" alt="AWS Console UI showing AWS CloudShell with Docker tag and push command output">
 
-After that, close the cloud shell and refresh the `Images` page of the private Amazon ECR. You will see the pushed Docker image in the registry as follows:
+After that, close CloudShell and refresh the `Images` page of the private Amazon ECR. You will see the pushed Docker image in the registry as follows:
 
 <img class="center" src="/images/amazon-ecr-push-image/14amazon-ecr-with-pushed-image.jpg" loading="lazy" title="AWS Console UI showing Amazon ECR with the pushed Docker image of a Node.js Express Hello World App" alt="AWS Console UI showing Amazon ECR with the pushed Docker image of a Node.js Express Hello World App">
 
@@ -180,10 +180,10 @@ You can see the image’s details by clicking the `latest` link, which will show
 
 <img class="center" src="/images/amazon-ecr-push-image/14amazon-ecr-with-pushed-image.jpg" loading="lazy" title="AWS Console UI showing Amazon ECR with the pushed Docker image details" alt="AWS Console UI showing Amazon ECR with the pushed Docker image details">
 
-You can deploy the image's URL as a container in ECS, EKS, or even a Lambda function. The [next part](/blog/2025/03/amazon-ecs-tutorial/) of this blog post series, you will deploy the built and pushed container to Amazon Elastic Container Service (ECS).
+You can deploy the image's URL as a container in ECS, EKS, or even a Lambda function. In the [next part](/blog/2025/03/amazon-ecs-tutorial/) of this blog post series, you will deploy the built and pushed container to Amazon Elastic Container Service (ECS).
 
 ## Conclusion
 
 In this post, you learned about Amazon Elastic Container Registry (ECR), a service in Amazon Web Services (AWS). Then, you built a simple Hello World Node.js app with Express 5.x. After that, using the AWS interface, you created a private AWS ECR Docker image registry. Consequently, using the commands provided, you used AWS CloudShell to build and push the Hello World Node.js app image after cloning the repository from GitHub.
 
-I hope you learned the basics of Amazon ECR, in the next part, you will deploy the container on Amazon Elastic Container Service (ECS) using Fargate for serverless resource provisioning. Keep learning!
+I hope you learned the basics of Amazon ECR. In the next part, you will deploy the container on Amazon Elastic Container Service (ECS) using Fargate for serverless resource provisioning. Keep learning!

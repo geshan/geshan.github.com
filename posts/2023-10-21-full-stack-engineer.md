@@ -9,7 +9,7 @@ tags:
 - Misc
 cover: "/images/full-stack-engineer/01full-stack-engineer.jpg"
 pagetitle: There are like nine actual full-stack engineers in the world, and you are NOT one of them
-description: "Real full-stack engineers do not exist. In this post, you can learn how to become a valueable T-shaped product-minded engineer though."
+description: "Real full-stack engineers do not exist. In this post, you can learn how to become a valuable T-shaped product-minded engineer though."
 keywords: full stack engineer, fullstack engineer, full-stack engineer
 ---
 The term “full-stack engineer” is often thrown around in the software industry, particularly in web development. Let me break the news to you, a real full-stack engineer is a mythical unicorn. In this post, you will learn about how and why there are ~nine actual full-stack engineers in this world, and you are not one of them. Still, you can be very successful in your software engineering career, carry on reading to know how.
@@ -35,11 +35,11 @@ A full-stack engineer is a software engineer who can work on both the frontend a
 
 ## How are there like nine full-stack engineers, really
 
-As per this post about [Shift left vs shift down](https://cloud.google.com/blog/products/application-development/richard-seroter-on-shifting-down-vs-shifting-left) by [Richard Seroter](https://seroter.com/about/). He is the Director of Developer Relations and Outbound Product Management at Google Cloud and has multiple courses on Plural Sight, some of them being about Devops, Java, and Serverless. So he surely knows what he is talking about. Let me pull a quote from that post:
+As per this post about [Shift left vs shift down](https://cloud.google.com/blog/products/application-development/richard-seroter-on-shifting-down-vs-shifting-left) by [Richard Seroter](https://seroter.com/about/). He is the Director of Developer Relations and Outbound Product Management at Google Cloud and has multiple courses on Pluralsight, some of them being about DevOps, Java, and Serverless. So he surely knows what he is talking about. Let me pull a quote from that post:
 
 > There are like nine actual “full stack engineers” on planet Earth. Virtually nobody writes a frontend in React, sets up Kubernetes, configures a RabbitMQ instance, provisions space on the SAN, and lights up the top-of-rack switch.
 
-When someone advertises for a real “full-stack” engineer they really mean is we have a budget for a person but that person should work as a team of 2-4 people.
+When someone advertises for a real “full-stack” engineer, what they really mean is we have a budget for a person but that person should work as a team of 2-4 people.
 
 > So a full stack engineer supposedly can do at least both backend and frontend work equally well.
 
@@ -61,7 +61,7 @@ In the next section, you will learn more about the backend software work, one of
 
 ## Backend is diversified in languages
 
-The backend side of web development is a multifaceted landscape. I have discussed [backend development](https://geshan.com.np/blog/2020/02/difference-between-backend-frontend/#backend-development) work in the past too. Backend development work will involve working with at least one backend language like PHP, NodeJs, Ruby, Python, Java, etc which can communicate with a database/datastore. As you can see, there are diverse programming languages and technologies involved. 
+The backend side of web development is a multifaceted landscape. I have discussed [backend development](https://geshan.com.np/blog/2020/02/difference-between-backend-frontend/#backend-development) work in the past too. Backend development work will involve working with at least one backend language like PHP, Node.js, Ruby, Python, Java, etc which can communicate with a database/datastore. As you can see, there are diverse programming languages and technologies involved. 
 
 Learning one takes time and to master one you will need to invest years of your life. To master all of these languages and their respective ecosystems is a close to impossible task. Not only does each language require time to learn, but keeping up with updates and best practices can be a lot more than a full-time job.
 
@@ -73,13 +73,13 @@ Now you see how rigorous, difficult, and time-consuming being a great backend en
 
 ## Frontend varies on the framework aspect
 
-Frontend development is equally varied, marked by a multitude of frameworks and libraries. Frontend development work encompasses the ability to change how things look and how users interact with the website or web/mobile application. It includes wrangling with HTML, CSS, and our favorite JavaScript. Frontend JavaScirpt is if I can use the word “fragmented” in frameworks.
+Frontend development is equally varied, marked by a multitude of frameworks and libraries. Frontend development work encompasses the ability to change how things look and how users interact with the website or web/mobile application. It includes wrangling with HTML, CSS, and our favorite JavaScript. Frontend JavaScript is if I can use the word “fragmented” in frameworks.
 
-Angular, React, Vue.js, Svelte, and many others are part of the landscape. React is the most [popular one](https://docs.google.com/spreadsheets/d/1kODyUrTPWvz5n0fpUovRdxfXsSikVHz6T3h9Kspuk8g/edit#gid=81955775) (check the other sheets too). Each of these frameworks has its unique syntax, structure, and set of conventions. Staying proficient in all of them is near impossible, especially given the rapid pace of change in the world of web development. And then a new JavaScirpt framework pops up every other week, and then you hear terms like [JavaScript Fatigue](https://www.freecodecamp.org/news/the-cure-to-js-fatigue/). And then you end up asking [why is frontend stack so complicated](https://matt-rickard.com/why-is-the-frontend-stack-so-complicated) and [hard](https://alexkondov.com/the-hard-things-about-front-end-development/). On top of that [language and frameworks](/blog/2022/09/software-engineering-realities/#languages-and-frameworks) have popularity cycles, so because React is the most popular now does not mean in 5 years it will still be the most popular.
+Angular, React, Vue.js, Svelte, and many others are part of the landscape. React is the most [popular one](https://docs.google.com/spreadsheets/d/1kODyUrTPWvz5n0fpUovRdxfXsSikVHz6T3h9Kspuk8g/edit#gid=81955775) (check the other sheets too). Each of these frameworks has its unique syntax, structure, and set of conventions. Staying proficient in all of them is near impossible, especially given the rapid pace of change in the world of web development. And then a new JavaScript framework pops up every other week, and then you hear terms like [JavaScript Fatigue](https://www.freecodecamp.org/news/the-cure-to-js-fatigue/). And then you end up asking [why is frontend stack so complicated](https://matt-rickard.com/why-is-the-frontend-stack-so-complicated) and [hard](https://alexkondov.com/the-hard-things-about-front-end-development/). On top of that [language and frameworks](/blog/2022/09/software-engineering-realities/#languages-and-frameworks) have popularity cycles, so because React is the most popular now does not mean in 5 years it will still be the most popular.
 
 There has been a slow use of [Web Assembly](https://webassembly.org/) - Wasm. WebAssembly is an exciting development in the world of web technology. It's a binary instruction format that enables high-performance execution of code on web browsers. With WebAssembly, you can write code in languages like C, C++, and Rust and run it in web applications. But it is far from mainstream as of 2023. Thereby:
 
-> Being a great frontend engineer (from a technical point of view), requires years of learning JavaScript and understanding its ever-changing eco-system of build tools, bundlers etc. Then on top of it knowing at least one framework very well. All this equates to, again a decade or more of time investment.
+> Being a great frontend engineer (from a technical point of view), requires years of learning JavaScript and understanding its ever-changing ecosystem of build tools, bundlers etc. Then on top of it knowing at least one framework very well. All this equates to, again a decade or more of time investment.
 
 So now that you are clear a full-stack engineer is an illusion created by companies who want to replace a team of 2-3 people with one person who is supposed to do all the work. Unless it is a company that has a revenue of less than 6 figures, it would be an impossible task to even attempt. So in the next section, you will learn about the practical path of being a software engineer with focus.
 
@@ -109,9 +109,9 @@ The advantage of being a T-shaped engineer is that you can become an expert in o
 
 <img class="center" src="/images/full-stack-engineer/02t-shaped-eng.jpg" title="An example T-shaped engineer with a focus on backend development" alt="An example T-shaped engineer with a focus on backend development">
 
-A T-Shaped [product-minded engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/) would be a great software engineer. Product-minded engineers are developers with a lots of interest in the product itself. They want to understand why decisions are made, and how people use the product, and love to be involved in making product decisions. Product-minded engineers are curious, proactive, and have strong communication skills. They are also able to see the big picture and understand the business goals.
+A T-Shaped [product-minded engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/) would be a great software engineer. Product-minded engineers are developers with a lot of interest in the product itself. They want to understand why decisions are made, and how people use the product, and love to be involved in making product decisions. Product-minded engineers are curious, proactive, and have strong communication skills. They are also able to see the big picture and understand the business goals.
 
-> To sum it up, specialize in one domain (be it backend or frontend or something else) but have a border knowledge of the technology landscape then have the business acumen and know about the who, why, and how of the product you are building.
+> To sum it up, specialize in one domain (be it backend or frontend or something else) but have a broader knowledge of the technology landscape then have the business acumen and know about the who, why, and how of the product you are building.
 
 Don’t try to become something impossible to exist and keep up with. Have realistic expectations and become a valuable team member and someone who adds a lot of value to the organization you work for.
 

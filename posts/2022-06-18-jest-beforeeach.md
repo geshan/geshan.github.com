@@ -11,7 +11,7 @@ tags:
 cover: "/images/jest-beforeeach/01jest-beforeeach.jpg"
 pagetitle: How to use Jest beforeEach to write better unit tests with example code
 description: Learn how to use Jest beforeEach to write better unit tests looking at
-  given practial code example
+  the given practical code example
 keywords: jest beforeeach, beforeeach jest
 
 ---
@@ -40,9 +40,9 @@ Jest brands itself as a delightful JavaScript Testing Framework with a focus on 
 
 BeforeEach in Jest is part of the [setup and teardown](https://jestjs.io/docs/setup-teardown) process. As the name suggests, if we want to run a function or some other code repeatedly “before each” test that code can be put in the beforeEach function.
 
-Similarly, jest also has `afterEach` function that will run a piece of code every time a test has completed running a.k.a tear down. If we want to run some code only once before all the tests run, Jest has `beforeAll` function for that purpose.
+Similarly, Jest also has an `afterEach` function that will run a piece of code every time a test has completed running a.k.a tear down. If we want to run some code only once before all the tests run, Jest has a `beforeAll` function for that purpose.
 
-If you are wondering about how to scope multiple levels of beforeEach and the sequence of execution, the official [docs](https://jestjs.io/docs/setup-teardown#scoping) do a great job of explaining it. The example of `beforeEach` on the official docs with loading the database doesn’t seem the cut the chase for explaining its usage well.
+If you are wondering about how to scope multiple levels of beforeEach and the sequence of execution, the official [docs](https://jestjs.io/docs/setup-teardown#scoping) do a great job of explaining it. The example of `beforeEach` on the official docs with loading the database doesn’t seem to cut to the chase for explaining its usage well.
 
 Next up, we will look at a practical example of getting the latest stories from HackerNews and writing tests for it using jest beforeEach after getting through the prerequisites.
 
@@ -50,16 +50,16 @@ Next up, we will look at a practical example of getting the latest stories from 
 
 To understand the example given below better for this tutorial, it would be best to know the following things:
 
-1. Having general knowledge how of Node.js and NPM work will be helpful
+1. Having general knowledge of how Node.js and NPM work will be helpful
 1. Have basic knowledge of how Jest works in general and write simple tests with Jest
-1. Knowing how Github works will be useful to navigate through the code example on Github
+1. Knowing how GitHub works will be useful to navigate through the code example on GitHub
 1. A general understanding of promises and async-await will be beneficial but not required
 
 It's time to dabble with some code now :).
 
 ## Example of jest beforeEach
 
-For this guide, we will use an example of getting the latest stories from the unofficial HackerNews API provided by Algolia. Below is our Hacker news client that uses [Axios](https://github.com/axios/axios) to get the latest story on Hackernews for any given keyword, if no keyword is provided it will fetch all the latest stories:
+For this guide, we will use an example of getting the latest stories from the unofficial HackerNews API provided by Algolia. Below is our Hacker News client that uses [Axios](https://github.com/axios/axios) to get the latest story on Hacker News for any given keyword, if no keyword is provided it will fetch all the latest stories:
 
 
 ### Simple Hacker News API client 
@@ -87,13 +87,13 @@ The above client is written as a Class and exported to be used by any other file
 
 Next up, there is a `getLatestStories` method which is async and takes in a parameter called `keyword`. This method makes a `get` call to the `search_by_date` endpoint on the unofficial hacker news API set as the base URL in the constructor. It also passes the query and tags parameters for the API endpoint as stated in their [docs](https://hn.algolia.com/api).
 
-If the `response.data` is received and it has the `hits` property that will be returned which is an array of stores else and empty array `[]` is returned to the caller.
+If the `response.data` is received and it has the `hits` property that will be returned which is an array of stories, else an empty array `[]` is returned to the caller.
 
 Furthermore, to make the method resilient to any failure calling the Algolia HackerNews (HN) API if any error occurs, it will land in the catch block and log the error then return an empty array. In the next section, we will see how to execute the above class to see sample output.
 
 ### Run the Hacker News API Client example 
 
-The above code an be quickly seen in action by executing the following:
+The above code can be quickly seen in action by executing the following:
 
 ```js
 const HnClient = require('./src/hnClient');
@@ -112,7 +112,7 @@ const keyword = process.argv[2];
 })();
 ```
 
-It can be run with `node index.js javascript` given the file is named as such and the `HnClient` class is saved in the `src` folder. The index.js uses an IIFE to call instantiate the `HnClient` class with an Axios instance and logs the title and author of the story as a table in the console which looks like the below:
+It can be run with `node index.js javascript` given the file is named as such and the `HnClient` class is saved in the `src` folder. The index.js uses an IIFE to instantiate the `HnClient` class with an Axios instance and logs the title and author of the story as a table in the console which looks like the below:
 
 <img class="center" loading="lazy" src="/images/jest-beforeeach/02jest-beforeeach-run.jpg" title="Example output for Jest BeforeEach test run" alt="Jest before each with code example">
 
@@ -171,13 +171,13 @@ describe('HnClient', () => {
   });
 });
 ```
-We have written only one test for the `getLatestStories` method the happy path of getting data back from the HN Algolia API. [Jest spyOn](https://meticulous.ai/blog/how-to-use-jest-spyon/) has been used to spy on the log so that logs will be supressed and not visible on the console. You can also learn about [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/) to understand it better.
+We have written only one test for the `getLatestStories` method, the happy path of getting data back from the HN Algolia API. [Jest spyOn](https://meticulous.ai/blog/how-to-use-jest-spyon/) has been used to spy on the log so that logs will be suppressed and not visible on the console. You can also learn about [Jest toHaveBeenCalledWith](/blog/2022/07/jest-tohavebeencalledwith/) to understand it better.
 
 We have instantiated the system under test (SUT) here as `hnClient` and used it later in the test. Doing it in the before each doesn’t really help us till now.
 
 Some assertions like `toBe` are pretty similar to [PHPUnit assertions](/blog/2021/01/phpunit-assertions/#some-phpunit-assertions-you-must-start-using-today) if you are familiar with them.
 
-Lets add another test to see the milage we get from jest beforeEach:
+Let’s add another test to see the mileage we get from jest beforeEach:
 
 ```js
 it('should return an empty array if no stories are found', async () => {
@@ -190,13 +190,13 @@ it('should return an empty array if no stories are found', async () => {
  });
 ```
 
-In this test, we are testing the case of, if no data is returned from the API it should still return an empty array. Now as we can see, we are reusing the `hnClient` defined in the `beforeEach` if it was not instantiated in the before each then we would need to do it here for this test case again. 
+In this test, we are testing the case of, if no data is returned from the API it should still return an empty array. Now as we can see, we are reusing the `hnClient` defined in the `beforeEach`. If it was not instantiated in the before each then we would need to do it here for this test case again. 
 
-> Image if `hnClient` has 5 dependencies instead of 1, that would be a fair amount of setup and no. of lines to code to repeat in each test. 
+> Imagine if `hnClient` has 5 dependencies instead of 1, that would be a fair amount of setup and no. of lines of code to repeat in each test. 
 
-This is where `beforeEach` shines if there is a need to execute some set lines of code before each test execution it can be put in the beforeEach section and done.
+This is where `beforeEach` shines. If there is a need to execute some set lines of code before each test execution it can be put in the beforeEach section and done.
 
-We can add another test case to test the scenario when the API throws and error and the execution lands in the catch part of the code as follows:
+We can add another test case to test the scenario when the API throws an error and the execution lands in the catch part of the code as follows:
 
 ```js
 it('should handle any error and return empty stories array', async () => {
@@ -217,7 +217,7 @@ With the above 3 tests, we will have 100% code coverage that can be seen by runn
 npm run test:cov
 ```
 
-The above common is mapped to `jest –coverage`. You can even [run single jest test](/blog/2022/07/jest-run-single-test/) if that makes it easier. Jest has a built-in code coverage, so it gives the following output:
+The above command is mapped to `jest –coverage`. You can even [run single jest test](/blog/2022/07/jest-run-single-test/) if that makes it easier. Jest has a built-in code coverage, so it gives the following output:
 
 <img class="center" loading="lazy" src="/images/jest-beforeeach/03jest-beforeeach-code-cov.jpg" title="Example output for Jest BeforeEach test code coverage" alt="Jest before each code coverage">
 
@@ -226,8 +226,8 @@ You can find the full code of this project in this [GitHub repository](https://g
 
 ## Conclusion
 
-We have learned how to use jest BeforeEach in this tutorial to make the JavaScipt tests better and easier to write with optimal code reuses in tests.
+We have learned how to use jest BeforeEach in this tutorial to make the JavaScript tests better and easier to write with optimal code reuse in tests.
 
-> I hope this helps you write even better tests with JavaSciprt be it for Node.js (Backend) or other frontend frameworks/libraries like React, Vue, or any other.
+> I hope this helps you write even better tests with JavaScript be it for Node.js (Backend) or other frontend frameworks/libraries like React, Vue, or any other.
 
 Keep writing headache-saving tests :).

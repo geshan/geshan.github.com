@@ -12,7 +12,7 @@ pagetitle: How to use class names NPM package to add multiple class names to a R
 description: In this tutorial you will learn how to use NPM classnames to add multiple class names to React.js components declaratively.
 keywords: npm classnames, classnames npm, react multiple classenames, multiple classnames react
 ---
-React.js is undoubtedly one of the [most popular](/blog/2022/10/react-search-bar/#popularity-of-react) front-end libraries. There are multiple ways to add multiple class names to a div in a React Component, using class names NPM package makes it very easy. In this post, you will learn how to use [class names NPM package](https://www.npmjs.com/package/classnames) in a React.js application. Let’s get going!
+React.js is undoubtedly one of the [most popular](/blog/2022/10/react-search-bar/#popularity-of-react) front-end libraries. There are multiple ways to add multiple class names to a div in a React Component, and using the class names NPM package makes it very easy. In this post, you will learn how to use [class names NPM package](https://www.npmjs.com/package/classnames) in a React.js application. Let’s get going!
 
 <!-- more -->
 
@@ -33,13 +33,13 @@ React.js is undoubtedly one of the [most popular](/blog/2022/10/react-search-bar
 
 ## Prerequisites
 
-Before you get your hands dirty with the code, below are some requisites:
+Before you get your hands dirty with the code, below are some prerequisites:
 
 * Prior experience with Git and GitHub will be necessary
 * Any prior knowledge of React will be helpful
 * A general understanding of how APIs work and are called from React.js would be needed.
 
-Given those are mentioned, now you can learn about the example app that will be used in this guide, the app will guess the nationalities of a provided name as discussed next.
+Given those are mentioned, now you can learn about the example app that will be used in this guide. The app will guess the nationalities of a provided name as discussed next.
 
 ## Example app - Name to Nationalities guesser
 
@@ -49,7 +49,7 @@ You can see the app in action below for the name `chris`:
 
 <img class="center" loading="lazy" src="/images/npm-classnames/02name-nationalities.jpg" title="Name to nationalities guessing App working without NPM classnames" alt="Name to nationalities guessing App working without NPM classnames">
 
-The app’s code is open source on [GitHub](https://github.com/geshan/name-nationality) and you can see the app running without class names on [Netlify](https://deploy-preview-9--name-nationality.netlify.app/). Notice that there are not styles on the text `5 guess(es) found`.
+The app’s code is open source on [GitHub](https://github.com/geshan/name-nationality) and you can see the app running without class names on [Netlify](https://deploy-preview-9--name-nationality.netlify.app/). Notice that there are no styles on the text `5 guess(es) found`.
 
 ### Get the app running locally
 
@@ -63,13 +63,13 @@ After that you can install the needed NPM dependencies by running `npm install`,
 
 <img class="center" loading="lazy" src="/images/npm-classnames/03name-nationaliities-app.jpg" title="Name to nationalities guessing App working locally" alt="Name to nationalities guessing App working locally">
 
-Great! Your Name guessing app is running you can play around with it.
+Great! Your Name guessing app is running; you can play around with it.
 
 ## Task on hand - conditionally add a CSS class
 
-Now you can look at the code by opening the project in the IDE of your choice. The app calls the [Nationalize API](https://nationalize.io/). As it is a third-party service so it can be down or too slow. Like any other HTTP request, there is no guarantee that it will work all the time. This is already handled in the code, in case of an error a message `Could not fetch nationalities, try again later.` is shown. The task is to add a `success` or `error` class to the div with the class `message` in the `App.js` main component. 
+Now you can look at the code by opening the project in the IDE of your choice. The app calls the [Nationalize API](https://nationalize.io/). As it is a third-party service, it can be down or too slow. Like any other HTTP request, there is no guarantee that it will work all the time. This is already handled in the code, in case of an error a message `Could not fetch nationalities, try again later.` is shown. The task is to add a `success` or `error` class to the div with the class `message` in the `App.js` main component. 
 
-For this, you can add the following CSS styles in the `App.css` files for the `success` and the `error` classes as follows:
+For this, you can add the following CSS styles in the `App.css` file for the `success` and the `error` classes as follows:
 
 ```css
 .error {
@@ -85,13 +85,13 @@ For this, you can add the following CSS styles in the `App.css` files for the `s
 }
 ```
 
-The CSS code is self-explanatory, if the `error` class is added, it will show a pink background and maroon text. For the success case, it displays a light green background with dark green text. In the next section, you will add the success and error class to the div that shows the message with simple string concatenation.
+The CSS code is self-explanatory: if the `error` class is added, it will show a pink background and maroon text. For the success case, it displays a light green background with dark green text. In the next section, you will add the success and error classes to the div that shows the message with simple string concatenation.
 
 ## Add classes with simple string concat
 
-The task is straightforward if the API call is successful the div with the `message` class will have a `success` class appended to it, in case of any error the `error` class will be added after the `message` class. 
+The task is straightforward: if the API call is successful, the div with the `message` class will have a `success` class appended to it; in case of any error, the `error` class will be added after the `message` class. 
 
-This work can be done in multiple ways, one of those is to do it with a variable that will have an initial value of the string `message`. If the HTTP call to Nationalize API is successful you will append ` success` to the variable. In case of an error is encountered while calling the API you will append ` error` to the variable. This can be seen in the code below:
+This work can be done in multiple ways, one of those is to do it with a variable that will have an initial value of the string `message`. If the HTTP call to Nationalize API is successful you will append ` success` to the variable. In case an error is encountered while calling the API you will append ` error` to the variable. This can be seen in the code below:
 
 ```js/8,11,19-20,25-26,55
 {% raw %}
@@ -173,9 +173,9 @@ export default App;
 
 The above `App.js` is a modified version of the [same file before](https://github.com/geshan/name-nationality/blob/before-classnames/src/App.js) adding the logic to include the `success` and `error` classes to the div with the `message` class. The main changes in this version as highlighted above in yellow are:
 
-*  A state variable named `messageClassNames` is initialized on line 8 with an empty string.
+* A state variable named `messageClassNames` is initialized on line 8 with an empty string.
 * On line no. 11, another variable named `msgClassNames` is initialized with the string `message`.
-* Later on 19-20, as the API call is successful the string ` success` is added to the `msgClassNames` and the value for `messageClassNames` is updated with the value of `msgClassNames`. The variable `msgClassNames` at this stage has the ` success` appended to it.
+* Later on lines 19-20, as the API call is successful the string ` success` is added to the `msgClassNames` and the value for `messageClassNames` is updated with the value of `msgClassNames`. The variable `msgClassNames` at this stage has the ` success` appended to it.
 * In case of error, on lines 25-26, the `msgClassNames` variable has ` error` appended to it and is set to the `messageClassNames` state variable.
 * The final change is on line 55, where the `message` string has been replaced with the `{messageClassNames}` which has the dynamic class names depending on the result of the API call.
 
@@ -183,7 +183,7 @@ After this change, if you test the Name to nationalities guessing app with `chir
 
 <img class="center" loading="lazy" src="/images/npm-classnames/04npm-classnames-success.jpg" title="Name to nationalities guessing App in success mode" alt="Name to nationalities guessing App in success mode">
 
-Notice that the `5 guess(es) found` text has the styling of the success class applied to it. To test the error scenario, on Chrome you can in the “dev tool” go to the “Network” tab and choose “Offline” and then try the request again it will fail. It will show an output like the one below:
+Notice that the `5 guess(es) found` text has the styling of the success class applied to it. To test the error scenario, on Chrome you can go to the “Network” tab in “DevTools”, choose “Offline”, and then try the request again; it will fail. It will show an output like the one below:
 
 <img class="center" loading="lazy" src="/images/npm-classnames/05npm-classnames-error.jpg" title="Name to nationalities guessing App in error mode" alt="Name to nationalities guessing App in error mode">
 
@@ -193,7 +193,7 @@ You have seen an imperative way to add the `success` or `error` depending on the
 
 As you have seen above, imperatively adding multiple class names in React with string concatenation is not easy. The code is convoluted and prone to errors if there are more than 2 classes to be added to the same HTML element. The solution to this issue is the Classnames NPM package. 
 
-Meet [Classnames](https://github.com/JedWatson/classnames), A simple JavaScript utility for conditionally joining classNames together. If you term it a “smart” string concatenator you will not be wrong. Interestingly, the official [React docs](https://react.dev/reference/react-dom/components/common#applying-css-styles) also mentions `classnames` in the “How to apply multiple CSS classes conditionally” section. In the next part, you will find out how to install the `classnames` package.
+Meet [Classnames](https://github.com/JedWatson/classnames), a simple JavaScript utility for conditionally joining classNames together. If you term it a “smart” string concatenator you will not be wrong. Interestingly, the official [React docs](https://react.dev/reference/react-dom/components/common#applying-css-styles) also mention `classnames` in the “How to apply multiple CSS classes conditionally” section. In the next part, you will find out how to install the `classnames` package.
 
 ### Install classnames
 
@@ -300,9 +300,9 @@ As seen above, the main code changes have been again highlighted in yellow. Thes
 * On line 12, a new variable called `errorInFetch` is introduced and initialized with the value `false`.
 * After that, at line 23 in the catch section, the `errorInFetch` variable is set to true. So in case of the happy case of no errors from the API call to Nationalize.io, this variable will still stay `false`.
 * Then, in lines 28-32 the main usage can be seen, where the `classnames` function is called with an object which instructs to always add the class name `message` but adding either `success` or `error` classname depends on the value of the `errorInFetch` variable.
-* As the `messageClassNames` is already used for the class name of the div showing message it will pick up the new dynamic class names automatically.
+* As the `messageClassNames` is already used for the class name of the div showing the message it will pick up the new dynamic class names automatically.
 
-For your reference, you can also view the above changes as a [pull request](https://github.com/geshan/name-nationality/pull/12). Running the code will give the same output as above when done imperatively with string concatenation. A better and easier way to show sucess/error messages with better UI can be with [React Toastify](/blog/2023/05/react-toastify/), without the need to meddle with the class names.
+For your reference, you can also view the above changes as a [pull request](https://github.com/geshan/name-nationality/pull/12). Running the code will give the same output as above when done imperatively with string concatenation. A better and easier way to show success/error messages with better UI can be with [React Toastify](/blog/2023/05/react-toastify/), without the need to meddle with the class names.
 
 ## Conclusion
 

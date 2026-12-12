@@ -1,13 +1,13 @@
 ---
 layout: post
-title: How to use MySQL with Docker and Docker compose a beginners guide
+title: How to use MySQL with Docker and Docker compose a beginner's guide
 date: 2022-02-19T22:27:55.000+11:00
 comments: true
 tags:
 - Software Engineering
 - Docker
 cover: "/images/mysql-docker-compose/01mysql-docker-compose.jpg"
-pagetitle: How to use MySQL with Docker and Docker compose a beginners guide
+pagetitle: How to use MySQL with Docker and Docker compose a beginner's guide
 description: Learn how to set up and run MySQL with docker and docker-compose in this
   step-by-step tutorial. It also shows how to add MySQL to an existing project.
 keywords: docker mysql, mysql docker, docker compose mysql, mysql docker compose
@@ -25,7 +25,7 @@ MySQL is one of the [most popular](https://db-engines.com/en/system/MySQL) relat
   * [Prerequisites](#prerequisites)
   * [Run MySQL with Docker](#run-mysql-with-docker)
   * [Running MySQL with docker-compose](#running-mysql-with-docker-compose)
-  * [Adding MySQL to and existing Node.js app using docker-compose](#adding-mysql-to-and-existing-node.js-app-using-docker-compose)
+  * [Adding MySQL to an existing Node.js app using docker-compose](#adding-mysql-to-an-existing-node.js-app-using-docker-compose)
   * [Conclusion](#conclusion)
 
 ## Why use MySQL with Docker for local development
@@ -70,7 +70,7 @@ Let’s analyze the command we just ran to run MySQL with docker. First, we crea
 * `-p 3306:3306` maps host port 3306 to container port 3306, the port 3306 is MySQL’s default port.
 * ` -it mysql:8.0` - -it will show all logs and we are using the official MySQL image version 8.0 which will run the Debian flavor.
  
-It will show and output simialr to below:
+It will show an output similar to below:
 
 ```bash
 2022-02-19 10:31:54+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.27-1debian10 started.
@@ -129,7 +129,7 @@ It will look like the below:
 
 We can stop the container with `docker stop basic-mysql`. 
 
-Even though that wasn’t too hard I would not consider it easy as well as the command’s parameters were not simple to remember. Another aspect is we ran MySQL in isolation, there is no link between the Quotes API Node.js application and the MySQL container.  This is where the declarative nature of docker-compose comes in very handy as we will see in the next section.
+Even though that wasn’t too hard I would not consider it easy as well as the command’s parameters were not simple to remember. Another aspect is we ran MySQL in isolation, there is no link between the Quotes API Node.js application and the MySQL container. This is where the declarative nature of docker-compose comes in very handy as we will see in the next section.
 
 ## Running MySQL with docker-compose
 
@@ -159,13 +159,13 @@ volumes:
 The above docker-compose file has the following things to comprehend:
 
 1. It uses the docker-compose file [version 3.8](https://docs.docker.com/compose/compose-file/compose-file-v3/), one of the latest ones.
-1. Consequently, we define` db` as a service, each [service](https://docs.docker.com/compose/compose-file/compose-file-v3/#service-configuration-reference) will be equivalent to a new [docker run command](/blog/2022/05/docker-commands/#docker-run)
+1. Consequently, we define `db` as a service, each [service](https://docs.docker.com/compose/compose-file/compose-file-v3/#service-configuration-reference) will be equivalent to a new [docker run command](/blog/2022/05/docker-commands/#docker-run).
 1. Subsequently, we point docker-compose to use the official MySQL 8.0 image for this DB service.
 1. The `cap_add` set to `SYS_NICE` [suppresses](https://stackoverflow.com/a/55706057) some not useful error messages.
 1. Next up we ask docker-compose to always restart this container if it fails.
 1. After that we add 2 environment variables for the MySQL database and the root user’s password. As per need, we can add another user to give it less privilege with other env vars.
 1. Then, we map the host port `3306` to the container port `3306` as the MySQL server is running on container port `3306`. Depending on the preference the host port may be changed.
-1. Then we add 2 volumes, first one is the DB volume mapped to the below volumes `db`. Which basically tells docker and docker-compose to manage the volume for us. Next, we add an `init.sql` script which will [initialize](https://github.com/docker-library/docs/tree/master/mysql#initializing-a-fresh-instance) our `quotes` database with the given SQL file.
+1. Then we add 2 volumes, first one is the DB volume mapped to the below volumes `db`, which basically tells docker and docker-compose to manage the volume for us. Next, we add an `init.sql` script which will [initialize](https://github.com/docker-library/docs/tree/master/mysql#initializing-a-fresh-instance) our `quotes` database with the given SQL file.
 
 
 We can start the MySQL container this time with docker-compose using:
@@ -200,7 +200,7 @@ The output is similar but this time being declarative with docker-compose, runni
 For your reference, the [PR](https://github.com/geshan/nodejs-mysql/pull/10/files) to add this file is also available. Next up we will link up the MySQL container with our existing Node.js app.
 
 
-## Adding MySQL to and existing Node.js app using docker-compose
+## Adding MySQL to an existing Node.js app using docker-compose
 
 At this point, we have run MySQL with just docker and then with docker-compose which was much easier than the previous long command. Still, one piece of the puzzle is missing, the piece to link the MySQL container with an application. In our case, it will be the Node.js MySQL API for Quotes.
 
@@ -253,7 +253,7 @@ Adding the API service which uses the `Dockerfile` included in the project. We w
 
 Next up, we indicate to docker-compose that the API depends on the DB container. After that, we map the host port `3000` to the container port `3000` as the Express.js app with Node.js runs on port `3000`.
 
-Subsequently, we set all the needed environment variables to that the Node.js app connects to to the MySQL database running inside the container without problems. After that, we map the local file in `./` to `./src` in the container so that all the file changes are reflected inside the container. Next, we link both containers so that the API container can communicate with the DB container.
+Subsequently, we set all the needed environment variables so that the Node.js app connects to the MySQL database running inside the container without problems. After that, we map the local files in `./` to `./src` in the container so that all the file changes are reflected inside the container. Next, we link both containers so that the API container can communicate with the DB container.
 
 This `docker-compose.yml` file is available as a [pull request](https://github.com/geshan/nodejs-mysql/pull/12/files#diff-e45e45baeda1c1e73482975a664062aa56f20c03dd9d64a827aba57775bed0d3) for your reference.
 

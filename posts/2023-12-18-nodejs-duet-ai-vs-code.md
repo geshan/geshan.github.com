@@ -32,7 +32,7 @@ As developers, we constantly dance between writing code, managing infrastructure
 
 ## Install Duet AI on VS Code
 
-You can install the Google Cloud Code (Duet AI) extension to [VS Code](https://code.visualstudio.com/) or IntelliJ/[JetBrains](https://www.jetbrains.com/) IDE. For this blog post, you will use VS Code. You can follow the [official guide](https://cloud.google.com/code/docs/vscode/install) to install the Code Cloud extension on your VS Code. Make sure you have linked the right Google Cloud Project where you have enabled Duet AI. After the installation, your VS Code should look like the following:
+You can install the Google Cloud Code (Duet AI) extension to [VS Code](https://code.visualstudio.com/) or IntelliJ/[JetBrains](https://www.jetbrains.com/) IDE. For this blog post, you will use VS Code. You can follow the [official guide](https://cloud.google.com/code/docs/vscode/install) to install the Cloud Code extension on your VS Code. Make sure you have linked the right Google Cloud Project where you have enabled Duet AI. After the installation, your VS Code should look like the following:
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/02duet-ai-installed.jpg" title="Duet AI (Cloud Code) installed on VS Code" alt="Duet AI (Cloud Code) installed on VS Code">
 
@@ -78,13 +78,13 @@ It came back with good instructions but not that great as the `dependencies` par
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/06duet-ai-express.jpg" title="Duet AI (Cloud Code) on VS Code helping to add Express.js to a Node.js project" alt="Duet AI (Cloud Code) on VS Code helping to add Express.js to a Node.js project">
 
-Even though the suggestion was good but not right for the scenario. So you can run `npm install --save express` to install express as well as add it to the `package.json` file, as seen in the above screenshot.
+Even though the suggestion was good, it was not right for the scenario. So you can run `npm install --save express` to install express as well as add it to the `package.json` file, as seen in the above screenshot.
 
-One thing to notice here (which will be true for most/all AI assistants) is, that they can give you a first draft (v1) which kind of works.
+One thing to notice here (which will be true for most/all AI assistants) is that they can give you a first draft (v1) which kind of works.
 
 > You as the software engineer will need to improvise on the given solution to make it work. Then you will also have to optimize it for performance and scalability.
 
-You can also follow this [Node.js Express](/blog/2021/05/nodejs-express-tutorial/) step-by-step tutorial if you like to create a 1 page Node.js Express application. I also created a `index.js` file with a basic Node.js Express server running on port 8080 copying and changing the code given by Duet AI. The `index.js` looks like the below:
+You can also follow this [Node.js Express](/blog/2021/05/nodejs-express-tutorial/) step-by-step tutorial if you like to create a 1 page Node.js Express application. I also created an `index.js` file with a basic Node.js Express server running on port 8080 copying and changing the code given by Duet AI. The `index.js` looks like the below:
 
 ```js
 const express = require('express');
@@ -103,7 +103,7 @@ At this point, you want to add an "OK" route to your Node.js Express application
 how do I add an ok route to express.js?
 ```
 
-It replied with the following which is useable this time, I added it as seen below:
+It replied with the following which is usable this time, I added it as seen below:
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/07duet-ai-express-route.jpg" title="Duet AI (Cloud Code) on VS Code helping to add Express.js route" alt="Duet AI (Cloud Code) on VS Code helping to add Express.js route">
 
@@ -164,7 +164,7 @@ CMD [ "npm", "start" ]
 
 This `dockerfile` can be made better by implementing multiple things like using Node version 20 the latest LTS as well as using a [multi-stage build](/blog/2019/11/how-to-use-docker-multi-stage-build/). But for now we are going to use this dockerfile with just one line added `EXPOSE 8080` to make it work with Google Cloud Run. 
 
-You can test the Dockerfile by running `docker build -t node-app .` but we will deploy this to Google Cloud Run next. Duet AI as Google Cloud Run support built into it, you can read more about [serverless containers](/blog/2023/04/serverless-containers/) if you like.
+You can test the Dockerfile by running `docker build -t node-app .` but we will deploy this to Google Cloud Run next. Duet AI has Google Cloud Run support built into it, you can read more about [serverless containers](/blog/2023/04/serverless-containers/) if you like.
 
 If you open your VS Code command palette and type `cloud run`, you will see:
 
@@ -186,11 +186,11 @@ After that at the end, you will find the `Deploy` button to deploy your service 
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/16duet-ai-cloud-run-settings-03.jpg" title="Duet AI integrated with Cloud Run service settings for using Dockerfile" alt="Duet AI integrated with Cloud Run service settings for using Dockerfile">
 
-The settings selected here for using Docker and dockerfile are correct. You could also use `cloudbuild.yaml` file but that is out of scope for this post. Next, you can click "Deploy" to deploy your service to Google Cloud Run. That will lead to:
+The settings selected here for using Docker and dockerfile are correct. You could also use a `cloudbuild.yaml` file but that is out of scope for this post. Next, you can click "Deploy" to deploy your service to Google Cloud Run. That will lead to:
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/17duet-ai-cloud-run-deploying.jpg" title="Duet AI deploying Node.js service to Cloud Run" alt="Duet AI deploying Node.js service to Cloud Run">
 
-You can view detailed logs by clicing `Show detailed logs`, which will show you something like:
+You can view detailed logs by clicking `Show detailed logs`, which will show you something like:
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/18duet-ai-cloud-run-logs.jpg" title="Duet AI deploying Node.js service to Cloud Run logs" alt="Duet AI deploying Node.js service to Cloud Run logs">
 
@@ -198,7 +198,7 @@ As you had selected the build to run on Cloud Build, you can see the process run
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/19cloud-build.jpg" title="Docker build and push on Cloud Build from Duet AI" alt="Docker build and push on Cloud Build from Duet AI">
 
-It will take some minutes for the whole process to finish, if all of it goes fine you will see a URL where your service will be running on Google Cloud run as follows:
+It will take some minutes for the whole process to finish, if all of it goes fine you will see a URL where your service will be running on Google Cloud Run as follows:
 
 <img class="center" loading="lazy" src="/images/nodejs-duet-ai-vs-code/20cloud-run-deployed.jpg" title="App deployed on Cloud Run with Duet AI" alt="App deployed on Cloud Run with Duet AI">
 
@@ -220,4 +220,4 @@ In this post, you learned the basics of Duet AI to create your Node.js API and d
 
 So, go ahead, give Duet AI a try, and let your AI teammate take care of the heavy lifting while you code with confidence!
 
-Duet AI also offers additional features like code explanations, refactoring suggestions, and security recommendations. Explore these functionalities to unlock even more potential from your sidekick, Keep exploring!
+Duet AI also offers additional features like code explanations, refactoring suggestions, and security recommendations. Explore these functionalities to unlock even more potential from your sidekick. Keep exploring!

@@ -46,11 +46,11 @@ Background Photo by [Harley-Davidson](https://unsplash.com/@harleydavidson) on [
 
 ## Web application security
 
-Web application security is a pretty vast topic, people have [written](https://www.oreilly.com/library/view/web-application-security/9781492053101/) [books](https://leanpub.com/wasec) about it. For example, OWASP comes up with a yearly [top 10 web application security risks](https://owasp.org/www-project-top-ten/) where Injection (like SQL injection) and Cross-Site Scripting (XSS) usually make it into the top 10 list.
+Web application security is a pretty vast topic. People have [written](https://www.oreilly.com/library/view/web-application-security/9781492053101/) [books](https://leanpub.com/wasec) about it. For example, OWASP comes up with a yearly [top 10 web application security risks](https://owasp.org/www-project-top-ten/) where Injection (like SQL injection) and Cross-Site Scripting (XSS) usually make it into the top 10 list.
 
 > For example, with [Node.js and MySQL](/blog/2020/11/nodejs-mysql-tutorial/) you would want to use the [MySQL2](https://github.com/sidorares/node-mysql2) library vs [MySQL](https://github.com/mysqljs/mysql) library because it supports [prepared statements](https://github.com/sidorares/node-mysql2#using-prepared-statements) which can tackle SQL injection from the database level.
 
-There would be a lot of other security things you would want to learn about depending on how sensitive your public-facing application and its related data is.
+There would be a lot of other security things you would want to learn about depending on how sensitive your public-facing application and its related data are.
 
 ### Handy OWASP cheat sheets
 
@@ -58,7 +58,7 @@ If you want to get your hands dirty with some Security stuff they have a long li
 
 ### Node.js Web application security
 
-Focusing on a web application built with Node.js and Express. A library like Helmet can help on setting the right response headers which are great for a more secure application. As Node.js has a built-in web server it is easier for controlling the HTTP response headers from Node.js itself than another web server like Apache or Nginx.
+Focusing on a web application built with Node.js and Express, a library like Helmet can help with setting the right response headers which are great for a more secure application. As Node.js has a built-in web server it is easier to control the HTTP response headers from Node.js itself than another web server like Apache or Nginx.
 
 If you are using Koa you can use [Koa Helmet](https://github.com/venables/koa-helmet) to add important response headers.
 
@@ -70,7 +70,7 @@ For instance, there is a [Secure Headers](https://github.com/BePsvPT/secure-head
 
 In this walkthrough, we will use the Currency API application which is [open source](https://github.com/geshan/currency-api/). It is a simple currency converter proxy API that gives the exchange rate from one currency to the other for a given date.
 
-I have used it for other examples too like the [faster docker builds](/blog/2020/10/docker-build-example-faster-docker-build/) one. I have also used the same application for [docker multi-stage build](/blog/2019/11/how-to-use-docker-multi-stage-build/) post. It is a simple API, let’s analyze the headers and security risks it poses without Helmet.
+I have used it for other examples too like the [faster docker builds](/blog/2020/10/docker-build-example-faster-docker-build/) one. I have also used the same application for the [docker multi-stage build](/blog/2019/11/how-to-use-docker-multi-stage-build/) post. It is a simple API. Let’s analyze the headers and security risks it poses without Helmet.
 
 ## Express without Helmet Js
 
@@ -115,15 +115,15 @@ You can view the changes as a [pull request](https://github.com/geshan/currency-
 
 As seen in the above code change, we have just used helmet with `app.use(helmet());` without any extra configs added. The good thing about Express Helmet is that it automatically adds 11 sub middlewares with sane default configs.
 
-> This may be one of the reasons that even the Express.js security best practices for production [recommends](https://expressjs.com/en/advanced/best-practice-security.html#use-helmet) to use helmet js.
+> This may be one of the reasons that even the Express.js security best practices for production [recommend](https://expressjs.com/en/advanced/best-practice-security.html#use-helmet) to use helmet js.
 
 In addition to using Helmet, it also mentions [securing cookies](https://expressjs.com/en/advanced/best-practice-security.html#use-cookies-securely) and other things.
 
-Looking further, it's time to see what new response headers has Helmet added with the default configuration:
+Looking further, it's time to see what new response headers Helmet has added with the default configuration:
 
 <img class="center" loading="lazy" src="/images/express-helmet/03express-with-helmet.jpg" title="Express with helmet has many needed security HTTP Response Headers" alt="Express with helmet has many needed security HTTP Response Headers">
 
-I had done a similar request last time but this time the `x-powered-by` response header is missing, thanks to Express Helmet. On the contrary, Helmet has added some new hearers which are very useful from a security point of view. We will see further, what these headers are and analyze 4 of the main ones.
+I had done a similar request last time but this time the `x-powered-by` response header is missing, thanks to Express Helmet. On the contrary, Helmet has added some new headers which are very useful from a security point of view. We will see further, what these headers are and analyze 4 of the main ones.
 
 ### Response headers for security
 
@@ -138,9 +138,9 @@ Let’s discuss these 4 in a bit more detail:
 
 #### Content Security Policy
 
-This header adds a layer of security by declaring which dynamic resources are allowed to load. It helps to mitigate Cross Site Scripting (XSS) and some forms of Click jacking too. You can read more about [CSP](https://content-security-policy.com/).
+This header adds a layer of security by declaring which dynamic resources are allowed to load. It helps to mitigate Cross Site Scripting (XSS) and some forms of Clickjacking too. You can read more about [CSP](https://content-security-policy.com/).
 
-For instance, with a strict CSP you can block images from other websites Following is the value of the Header given by Helmet as default:
+For instance, with a strict CSP you can block images from other websites. Following is the value of the Header given by Helmet as default:
 
 ```html
 content-security-policy: default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
@@ -160,7 +160,7 @@ In simple terms, referrer policy defines what data should be picked up from the 
 
 #### Strict Transport Security
 
-This response header tells the browser that the website needs to be accessed using HTTPS not HTTP. It has `max-age` and `includeSubdomain` directives. Max-age tells the browser the time in seconds the browser should remember that the website should only be accessed using HTTPS. The `includeSubdomain` directive which is optional, tells this rule applies to the site’s subdomains as well. Helmet adds the following:
+This response header tells the browser that the website needs to be accessed using HTTPS not HTTP. It has `max-age` and `includeSubdomain` directives. Max-age tells the browser the time in seconds the browser should remember that the website should only be accessed using HTTPS. The `includeSubdomain` directive, which is optional, tells the browser that this rule applies to the site’s subdomains as well. Helmet adds the following:
 
 ```html
 strict-transport-security: max-age=15552000; includeSubDomains
@@ -168,27 +168,27 @@ strict-transport-security: max-age=15552000; includeSubDomains
 
 So it says that the website needs to be accessed via HTTPS for 180 days with its subdomains.
 
-There are other headers added by Helmet like `x-permitted-cross-domain-policies`, `X-Content-Type-Options`, etc, they are a bit less important than the 4 mentioned above.
+There are other headers added by Helmet like `x-permitted-cross-domain-policies`, `X-Content-Type-Options`, etc. They are a bit less important than the 4 mentioned above.
 
 ## Quick scan
 
-You can do a quick scan of your website’s security headers on [SecurityHeaders.com](https://securityheaders.com/). Below is the before and after results of the Currency API Express application:
+You can do a quick scan of your website’s security headers on [SecurityHeaders.com](https://securityheaders.com/). Below are the before and after results of the Currency API Express application:
 
 ### Before Express Helmet
 
-<img class="center" loading="lazy" src="/images/express-helmet/04express-before-helmet.jpg" title="Express before adding helmet got a D on SecurityHeader.com" alt="Express before adding helmet got a D on SecurityHeader.com">
+<img class="center" loading="lazy" src="/images/express-helmet/04express-before-helmet.jpg" title="Express before adding helmet got a D on SecurityHeaders.com" alt="Express before adding helmet got a D on SecurityHeaders.com">
 
 As seen above, without the use of Express helmet it is missing important HTTP response headers like Content-Security-Policy, Referrer-Policy, and others. The score for the website at this point is a "D".
 
 ### After Express Helmet
 
-<img class="center" loading="lazy" src="/images/express-helmet/05express-after-helmet.jpg" title="Express after adding helmet got an amazing A on SecurityHeader.com" alt="Express after adding helmet got an amazing A SecurityHeader.com">
+<img class="center" loading="lazy" src="/images/express-helmet/05express-after-helmet.jpg" title="Express after adding helmet got an amazing A on SecurityHeaders.com" alt="Express after adding helmet got an amazing A on SecurityHeaders.com">
 
-So from a poor "D" before Express Helmet, it jumped to a great "A" on Security Headers website.
+So from a poor "D" before Express Helmet, it jumped to a great "A" on the Security Headers website.
 
 > This means Helmet is a must for every Node.js Express application for better security response headers.
 
-If you are building an Express js application and thinking of putting it on production make adding Helmet js part of your go-to production checklist.
+If you are building an Express js application and thinking of putting it in production make adding Helmet js part of your go-to production checklist.
 
 ## Conclusion
 

@@ -39,7 +39,7 @@ Git rebase is also useful when you want to fix a mistake in a commit. Let's say 
 
 A better way to fix a mistake is to use git rebase. With git rebase, you can edit the commit that you made a mistake in. This will create a new commit with the changes that you want to make. The old commit will still be there, but it will be marked as "rewritten."
 
-Git rebase is a powerful tool that can help you to keep your Git history clean and organized. It's a good idea to learn how to use it if you're working with git regularly. But sometimes you will need to undo a rebase, you will know about some cases to undo a Git rebase in the next section.
+Git rebase is a powerful tool that can help you to keep your Git history clean and organized. It's a good idea to learn how to use it if you're working with git regularly. But sometimes you will need to undo a rebase; you will know about some cases to undo a Git rebase in the next section.
 
 ## When You Would Need to Undo a Rebase
 
@@ -71,14 +71,14 @@ git reset --hard ORIG_HEAD
 
 It is always advisable to make a backup of your branch before you do such commands with `git checkout -b <branch-name>-backup` to be safe if things do not go as expected. A more detailed way of doing it will be by using [git reflog](https://www.atlassian.com/git/tutorials/rewriting-history/git-reflog). 
 
-Let's walk through the process in a bit more detail :
+Let's walk through the process in a bit more detail:
 
-You can check out the `readme` branch after cloning the repository with `git checkout -b readme origin/readme`. The `readme` branch in this Nextjs weather app [repo](https://github.com/geshan/nextjs-weather-geo) is behind the master branch. You can see the following view with [gitk](https://www.atlassian.com/git/tutorials/git) or git log too.
+You can check out the `readme` branch after cloning the repository with `git checkout -b readme origin/readme`. The `readme` branch in this Next.js weather app [repo](https://github.com/geshan/nextjs-weather-geo) is behind the master branch. You can see the following view with [gitk](https://www.atlassian.com/git/tutorials/git) or git log too.
 
 <img class="center" loading="lazy" src="/images/undo-git-rebase/02before-git-rebase.jpg" title="Readme branch before the git rebase" alt="Readme branch before the git rebase">
 
 Now to rebase with the master branch you will run `git rebate master` on the `readme` branch.
-It will show the following output
+It will show the following output:
 
 ```bash
 git rebase master
@@ -89,7 +89,7 @@ Now if you look at the commit history with `gitk`, it will show the following:
 
 <img class="center" loading="lazy" src="/images/undo-git-rebase/03after-git-rebase.jpg" title="Readme branch after the git rebase with the master branch" alt="Readme branch after the git rebase with the master branch">
 
-The `readme` branch has been rebased with the `master` branch, if you want to undo the rebase you should run:
+The `readme` branch has been rebased with the `master` branch. If you want to undo the rebase you should run:
 
 ```bash
 git reset --hard ORIG_HEAD

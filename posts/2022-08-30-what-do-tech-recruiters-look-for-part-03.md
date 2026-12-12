@@ -17,11 +17,11 @@ keywords: what tech recruiters look for, tech recruiters
 ---
 Have you applied to 10s of tech jobs and never heard back from anyone? Are you sure that your resume does its main job of getting that first call from the recruiter? Do you want to know what tech recruiters look for in the initial call? If any of your answers were yes, you must read this post. 
 
-In this piece, you will hear from three amazing tech recruiters from Sydney’s popular companies reveal the secrets behind a great resume and acing that initial call with the recruiter. Stay tuned!
+In this piece, you will hear three amazing tech recruiters from Sydney’s popular companies reveal the secrets behind a great resume and acing that initial call with the recruiter. Stay tuned!
 
 <!-- more -->
 
-<img class="center" loading="lazy" src="/images/tech-recruiters/01tech-recruiters.jpg" title="Impress the tech recruiter with your killer resume and ace the inittial interview" alt="Impress the tech recruiter with your killer resume and ace the inittial interview">
+<img class="center" loading="lazy" src="/images/tech-recruiters/01tech-recruiters.jpg" title="Impress the tech recruiter with your killer resume and ace the initial interview" alt="Impress the tech recruiter with your killer resume and ace the initial interview">
 
 ## Table of contents
 
@@ -50,11 +50,11 @@ This time the three tech recruiters are from Atlassian, Harrison, and Squiz. Sur
 
 Eli Gündüz has been working as a tech recruiter for almost 10 years now. He has been working for Atlassian for the past 7 months. Atlassian is the only publicly listed tech unicorn from Sydney and if you don’t know Atlassian you surely love to hate Jira :).
 
-Eli has helped over 400 people find tech jobs that are not just better paying but also well-balanced and fulfilling as per his [LinkedIn](https://au.linkedin.com/in/eligunduz) profile. Fun fact from his Linkedin page, he did kickboxing for 9 years.
+Eli has helped over 400 people find tech jobs that are not just better paying but also well-balanced and fulfilling as per his [LinkedIn](https://au.linkedin.com/in/eligunduz) profile. Fun fact from his LinkedIn page, he did kickboxing for 9 years.
 
 > At the time of writing Atlassian has more than 90 [openings](https://www.atlassian.com/company/careers/all-jobs?team=&location=Australia&search=) in Sydney/Australia and 40+ of them are Engineering, IT, PM and SRE roles.
 
-Eli voiced his opinions about the above question in the following way:
+Eli voiced his opinions about the above questions in the following way:
 
 #### How many resumes/candidate profiles do you go through in a day usually? 
 
@@ -72,7 +72,7 @@ Candidates who have worked in cross-functional teams are a plus for us. They don
 
 In the first interview I look for:
 
-* What is their main reason after looking for a new role? This is very important to me because I’d like to know if we can offer them what they are missing right now. 
+* What is their main reason for looking for a new role? This is very important to me because I’d like to know if we can offer them what they are missing right now. 
 
 * How they communicate and explain their experience as well as projects. I look for concise and detailed answers depending on the question and context.
 
@@ -84,24 +84,24 @@ And a bonus one:
 
 #### What would be your most important tip to job seekers while we are going through this difficult macroeconomic situation in 2022? 
 
-My main tip would be to never stop applying. Continue to upskill yourself. You can also engage with me via [Careersycoaching.com](https://www.careersycoaching.com/) if you want extra support on your career. I can  help you with writing a resume that will stand out and improve your interviewing muscle,  so when the time comes you can put your best foot forward.
+My main tip would be to never stop applying. Continue to upskill yourself. You can also engage with me via [Careersycoaching.com](https://www.careersycoaching.com/) if you want extra support on your career. I can help you with writing a resume that will stand out and improve your interviewing muscle, so when the time comes you can put your best foot forward.
 
 > Learn what the high-in-demand skills are and most importantly, network using LinkedIn. 
 
 Connect with your peers and potential hiring managers. Invest time in your LinkedIn profile. If you have a job, don't quit. You never know when there is a role available.
 
-The thoughts above are mine and don't represent the policies or opinions of Atlassian. If you like to read more about our engineering interview process please visit our [candidate resource hub](https://www.atlassian.com/company/careers/resources/interviewing/how-to-nail-your-engineering-interview). 
+The thoughts above are mine and don't represent the policies or opinions of Atlassian. If you would like to read more about our engineering interview process please visit our [candidate resource hub](https://www.atlassian.com/company/careers/resources/interviewing/how-to-nail-your-engineering-interview). 
 
 *****
 
-Those were some excellent advice and tips from Eli, next, we have Pam from Harrison.
+Those were some excellent tips and advice from Eli. Next, we have Pam from Harrison.
 
 
 ### Pam (Harrison.ai) focuses on the previous workplaces and tech stacks used
 
 <img class="center" loading="lazy" src="/images/tech-recruiters/03pam02.jpg" title="Pam from Harrison focuses on the previous workplaces and tech stacks used" alt="Pam from Harrison focuses on the previous workplaces and tech stacks used">
 
-Pam Stevenson has 10 years of recruiting experience working across agencies and in-house Talent teams for the likes of Google and Commonwealth Bank. After joining scale-up world 2.5 years ago as Head of Talent at Harrison.ai, Pam is loving the fast-paced change and opportunity to do impactful work in AI Healthcare. She cares deeply about people and mentions her love of connecting talent with meaningful career opportunities in her [LinkedIn profile](https://au.linkedin.com/in/pamela-stevenson-32070028). 
+Pam Stevenson has 10 years of recruiting experience working across agencies and in-house Talent teams for the likes of Google and Commonwealth Bank. After joining the scale-up world 2.5 years ago as Head of Talent at Harrison.ai, Pam is loving the fast-paced change and opportunity to do impactful work in AI Healthcare. She cares deeply about people and mentions her love of connecting talent with meaningful career opportunities in her [LinkedIn profile](https://au.linkedin.com/in/pamela-stevenson-32070028). 
 
 From my personal experience, I can say she is one of the best tech recruiters out there. She explains the things she looks for in candidates in this [video](https://www.youtube.com/watch?v=8wKmMh_-6eQ) as well.
 
@@ -137,20 +137,20 @@ We also hope to get a glimpse of someone’s personality from their CV. We love 
 
 These are all great things to list on your CV.
 
-And finally, we like to see an upwards career trajectory in CVs, evidenced by promotions, awards, etc.  Any experience working at a start-up/scaleup or an entrepreneurial flare is awesome. Of course, we pay attention to what role a candidate says they are looking for next. We do not assume that someone will necessarily want to do what they’ve always done. In fact, most people don’t, that is why we love to see a little detail around this in a “career profile” summary at the beginning of a CV.
+And finally, we like to see an upwards career trajectory in CVs, evidenced by promotions, awards, etc. Any experience working at a start-up/scaleup or an entrepreneurial flair is awesome. Of course, we pay attention to what role a candidate says they are looking for next. We do not assume that someone will necessarily want to do what they’ve always done. In fact, most people don’t, that is why we love to see a little detail around this in a “career profile” summary at the beginning of a CV.
 
 
 #### What are the top 3 things you evaluate in a candidate when conducting the first interview? 
 
-1. Cultural and team add:  This is number 1 for us! We know we can teach skills, but we cannot teach things like personality and motivation. 
+1. Cultural and team add: This is number 1 for us! We know we can teach skills, but we cannot teach things like personality and motivation. 
 
 > We highly value our collaborative and supportive team culture, and so this aspect naturally becomes the first thing we try to get a good sense of as early as possible.
 
-2. Motivation: this is super important to understand. We like to know why a candidate is open to leaving their current role. What are they ideally looking for next role? Why this role and why our company, in particular? From these questions, we’ll be able to see how well aligned this role is to the candidate and how well we can support their career aspirations. As well as understand how much research a candidate has done about us and how much they’re truly passionate about what we’re up to.
+2. Motivation: this is super important to understand. We like to know why a candidate is open to leaving their current role. What are they ideally looking for in their next role? Why this role and why our company, in particular? From these questions, we’ll be able to see how well aligned this role is to the candidate and how well we can support their career aspirations. As well as understand how much research a candidate has done about us and how much they’re truly passionate about what we’re up to.
 
 > Because any role in a scale-up requires a certain amount of tenacity and resilience. 
 
-These parts come with all the other amazing aspects of being able to have greater impact, wider scope, and role autonomy. First and foremost, we do look for people who are well motivated.  They will be more likely to adapt to the peaks and troughs of what it’s like working in a fast-paced and dynamic environment.
+These parts come with all the other amazing aspects of being able to have greater impact, wider scope, and role autonomy. First and foremost, we do look for people who are well motivated. They will be more likely to adapt to the peaks and troughs of what it’s like working in a fast-paced and dynamic environment.
 
 3. Role-related knowledge: We’ll be checking to make sure there is sufficient role-related knowledge and technical skills at the first interview stage. Of course, it’s hard to proceed without covering this first. 
 
@@ -168,7 +168,7 @@ Which is often even better than the previous one!
 
 *****
 
-Those were some very detailed and useful answers by Pam. They were really helpful and insightful. It was easy to see what goes in the mind of the recruiters and how as a candidate you can make their job simpler. Next, we have Adam from Squiz answer the same set of questions.
+Those were some very detailed and useful answers by Pam. They were really helpful and insightful. It was easy to see what goes on in the mind of the recruiters and how as a candidate you can make their job simpler. Next, we have Adam from Squiz answer the same set of questions.
 
 
 ### Adam (Squiz) seeks passion and confidence
@@ -176,7 +176,7 @@ Those were some very detailed and useful answers by Pam. They were really helpfu
 
 <img class="center" loading="lazy" src="/images/tech-recruiters/04adam.jpg" title="Adam from Squiz seeks passion and confidence" alt="Adam from Squiz seeks passion and confidence">
 
-Adam Cicchetti is a talent acquisition business partner at Squiz for the past 2 months. [Squiz](https://www.squiz.net/about) is a 20+ years old multinational company that provides both SaaS products and services to build enterprise-grade websites, portals, intranets, and digital apps. Adam has been involved in talent acquisition and recruitment since 2004 as per his [Linkedin profile](https://www.linkedin.com/in/adamsydneyitrec/).
+Adam Cicchetti has been a talent acquisition business partner at Squiz for the past 2 months. [Squiz](https://www.squiz.net/about) is a 20+ year old multinational company that provides both SaaS products and services to build enterprise-grade websites, portals, intranets, and digital apps. Adam has been involved in talent acquisition and recruitment since 2004 as per his [LinkedIn profile](https://www.linkedin.com/in/adamsydneyitrec/).
 
 Adam is good at creating a buzz by selling the organisation and role. With the wealth of experience of being in the field for more than 17 years, he surely knows the nooks and corners of recruitment.
 
@@ -206,7 +206,7 @@ I do a quick scan for the technology, i.e. React or Node. I want to be clear abo
 
 Coupled with this, scanning the tenure of the various roles, did you jump roles a lot? The last few years have made this area more flexible due to Covid and the changing economic climate.
 
-For the role itself that you were in, does the resume explain in a quick summary what you actually did? When describing the role and the tasks responsible for, is it clear. I would further look for the purpose of the role, and the type of company - such as product vs services.
+For the role itself that you were in, does the resume explain in a quick summary what you actually did? When describing the role and the tasks responsible for, is it clear? I would further look for the purpose of the role, and the type of company - such as product vs services.
 
 > Make the resume easy for the reviewer to understand. I don't have time to go off and Google things or even look at other team members' profiles.
 
@@ -218,9 +218,9 @@ At the same time, I'm looking at how it's worded with a focus on spelling and gr
 
 > Not everyone is loud and outspoken. But you still pick up how they will work with your team and company based on the conversation. This is key.
 
-The rest would want to be exceptionally good if this is off. There is so much about not hiring for culture fit if you want diversity. This isn’t about hiring the same type of person over and over again, this about whether I can see you working with the team and broader company in ‘your way’. Bring yourself as you are but still be a fit to a certain degree. Different opinions, different styles and ways of working are welcomed. The main analysis here is will the way you work and communicate work with our team/company? 
+The rest would want to be exceptionally good if this is off. There is so much about not hiring for culture fit if you want diversity. This isn’t about hiring the same type of person over and over again, this is about whether I can see you working with the team and broader company in ‘your way’. Bring yourself as you are but still be a fit to a certain degree. Different opinions, different styles and ways of working are welcomed. The main analysis here is will the way you work and communicate work with our team/company? 
 
-2. The tech - I will notice the way the candidate tells me about what they did. How do they define their role in the team and what was the purpose of their role and the team. How does that align with us, and is it transferable or aligned to what we do? It's not about 100% fit.
+2. The tech - I will notice the way the candidate tells me about what they did. How do they define their role in the team and what was the purpose of their role and the team? How does that align with us, and is it transferable or aligned to what we do? It's not about 100% fit.
 
 3. Being clear on what you are looking for next - Knowing what you want to do next and why you want to do that is crucial. What does it look like, the tech, responsibilities, type of company, etc is very important for the candidate to be happy if hired. It is again about the passion and motivation for the craft and the role. This can also give insight into if we can offer that career path and possible longevity.
 
@@ -241,7 +241,7 @@ It's easy to get caught up in watching all this content, office parties, holiday
 
 > They do a great job at selling themselves, no doubt this will change and have to readjust. 
 
-Look at the housing market, it's not sustainable. Again do your research, if it sounds too good to be true, well think about it. Also consider how long will the company last if it is burning a lot of cash.
+Look at the housing market, it's not sustainable. Again do your research, if it sounds too good to be true, well think about it. Also consider how long the company will last if it is burning a lot of cash.
 
 *****
 
@@ -249,12 +249,12 @@ Those were some helpful answers by Adam. If you are applying for your next role,
 
 ## Conclusion
 
-There you have it, you have read all the juicy detail of how tech recruiters look at resumes and seek for in the first interview. 
+There you have it, you have read all the juicy details of how tech recruiters look at resumes and what they seek in the first interview. 
 
 > I would like to heartily thank all of the three recruiters for being generous with their time and answering all the questions so well.
 
 I should indicate that being ghosted by some recruiters while trying to compile this was not fun. Still, I understand that the economic climate is not congenial, many companies are in hiring freeze mode and some had to execute unfortunate layoffs too. 
 
-If you have read this far, you would also be intrested in [Part 1](/blog/2019/01/things-tech-recruiters-look-for/) from 2019 and [Part 2](/blog/2020/08/things-tech-recruiters-look-for-in-your-resume-first-interview-part-02/) from 2020 of this converations where I interviewed internal tech recruiters from Safety Culture, Site Minder, Domain and Canva.
+If you have read this far, you would also be interested in [Part 1](/blog/2019/01/things-tech-recruiters-look-for/) from 2019 and [Part 2](/blog/2020/08/things-tech-recruiters-look-for-in-your-resume-first-interview-part-02/) from 2020 of these conversations where I interviewed internal tech recruiters from Safety Culture, Site Minder, Domain and Canva.
 
-With all the useful insider information about the ins and outs of tech recruitment, I hope you can make your job search journey a bit easier. Get ahead on the applying and Application Tracking System (ATS) filters and queues. Best of luck!
+With all the useful insider information about the ins and outs of tech recruitment, I hope you can make your job search journey a bit easier. Get ahead on applying and Application Tracking System (ATS) filters and queues. Best of luck!

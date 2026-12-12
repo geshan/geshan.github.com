@@ -172,7 +172,7 @@ There is also the `service_completed_successfully` option. This option specifies
 
 When you run `docker compose up`, Docker Compose will start the `db` service first, followed by the `api` service. This ensures that the PostgreSQL database runs before your Node.js application attempts to connect to it.
 
-<img class="center" loading="lazy" src="/images/docker-compose-depends-on/03docker-compose-depends-on-healthy.jpg" title="With Docker compose depends_on and condition service_healthy you cannot specify the startup order of the services and the dependency" alt="With Docker compose depends_on and condition service_healthy you cannot specify the startup order of the services and the dependency">
+<img class="center" loading="lazy" src="/images/docker-compose-depends-on/03docker-compose-depends-on-healthy.jpg" title="With Docker compose depends_on and condition service_healthy you can specify the startup order of the services and the dependency" alt="With Docker compose depends_on and condition service_healthy you can specify the startup order of the services and the dependency">
 
 As seen above, the Node.js API this time only started after the Postgres database had started and was deemed healthy by the `pg_isready` tool that tried to connect using the `postgres` user. So once you see this log, you can go to `http://localhost/quotes` and you will see the output from the database. This takes us to the end of this beginner's guide.
 

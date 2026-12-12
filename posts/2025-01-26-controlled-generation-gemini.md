@@ -13,7 +13,7 @@ pagetitle: "How to use Gemini over Vertex AI to summarize and categorize job lis
 description: "Learn how to use controlled generation in Gemini over Vertex AI for the output to adhere to a given schema with a real life job listings example."
 keywords: controlled generation, controlled generation gemini, controlled generation gemini vertex ai
 ---
-LLMs generally reply in a nondeterministic format; it does not always comply with the formatting instructions given. This is where controlled generation (structured output) comes into play, where you ask an LLM to reply to comply with a given schema. In this post, you will learn how to use Gemini over Vertex AI and controlled generation to get structured output that follows a schema on job listings to summarize and categorize them. Let's get going!
+LLMs generally reply in a nondeterministic format; they do not always comply with the formatting instructions given. This is where controlled generation (structured output) comes into play, where you ask an LLM to comply with a given schema. In this post, you will learn how to use Gemini over Vertex AI and controlled generation to get structured output that follows a schema on job listings to summarize and categorize them. Let's get going!
 
 <!-- more -->
 
@@ -34,9 +34,9 @@ LLMs generally reply in a nondeterministic format; it does not always comply wit
 
 ## The solution to enhance
 
-This is a real-life scenario where one of our side projects - [AU Tech Jobs](https://app.autechjobs.com) which aggregates jobs from multiple (like 60+) company job listing pages. If interested, you can read the [story of ATJ](/blog/2021/06/life-changing-side-project/). Currently, the job details page has two useful features on the job detail page, built by calling two different APIs.
+This is a real-life scenario where one of our side projects, [AU Tech Jobs](https://app.autechjobs.com), aggregates jobs from multiple (like 60+) company job listing pages. If interested, you can read the [story of ATJ](/blog/2021/06/life-changing-side-project/). Currently, the job details page has two useful features, built by calling two different APIs.
 
-The first one is if the “computer percent” for a particular job is less than a given threshold, it shows a message `Our machine learning algorithm suggests this might not be a pure tech job` to let the user know it might not be a tech job, for example, an “Account Executive” role is not a tech or software engineering/tech job. Currently, this classification is done using the [uclassify API](https://uclassify.com/browse/uclassify/topics?input=Text). It does an “ok” job, but sometimes does not give back a good `computer_percent` classification.
+The first one is if the “computer percent” for a particular job is less than a given threshold, it shows a message `Our machine learning algorithm suggests this might not be a pure tech job` to let the user know it might not be a tech job; for example, an “Account Executive” role is not a tech or software engineering/tech job. Currently, this classification is done using the [uclassify API](https://uclassify.com/browse/uclassify/topics?input=Text). It does an “ok” job, but sometimes does not give back a good `computer_percent` classification.
 
 The second feature is a summary of the job description. Currently, this feature is done using [Bert Extractive summarizer](https://github.com/geshan/bert-extractive-summarizer) – you can [try it](https://smrzr.io/) out. [BERT](https://www.nvidia.com/en-au/glossary/bert/) by Google is like the previous version before the transformer models. It does the summarization task but is not as versatile as a Large Language Model (LLM). We call another API to get the summary of the job description.
 
@@ -44,13 +44,13 @@ Both the features look as follows in action:
 
 <img class="center" src="/images/controlled-generation-gemini/02au-tech-jobs-features.jpg" loading="lazy" title="AU Tech Jobs job detail page features of summary and tech job categorization and percent" alt="AU Tech Jobs job detail page features of summary and tech job categorization and percent">
 
-The enhancement we want to make is to get both the summary and the categorization (tech percentage, in this case) using an LLM and a prompt in a single call. If it is an LLM call, other features could be easily added. The next section will see how this can be done with a working proof of concept.
+The enhancement we want to make is to get both the summary and the categorization (tech percentage, in this case) using an LLM and a prompt in a single call. If it is an LLM call, other features could be easily added. The next section will show how this can be done with a working proof of concept.
 
 ## Summarize and classify using Gemini over Vertex AI
 
-Now, if we were to modernize the summary generation and `computer` of `software engineering` percent of the given job description with the current powerful LLMs, it can be done with a single call (or prompt). Let’s look at how you can do a proof of concept on Vertex AI using Gemini 2.0 Flash.
+Now, if we were to modernize the summary generation and `computer` or `software engineering` percent of the given job description with the current powerful LLMs, it can be done with a single call (or prompt). Let’s look at how you can do a proof of concept on Vertex AI using Gemini 2.0 Flash.
 
-To do this, you will need a Google Cloud Account (with some credits on it), then you can follow along next:
+To do this, you will need a Google Cloud Account (with some credits on it); then you can follow along next:
 
 ### Vertex AI Freeform
 
@@ -190,9 +190,9 @@ You can generate a response now, but it will be a bit random. That is where sett
 
 ### Using better settings
 
-You will change the settings for a more optimized output for the summarization and categorization task. You can set the `Temperature` at `0.2` and the  `Output token limit` at 4096. The `Temperature` is the creativity or randomness you want the LLM to have in the output, and the `Output token limit` is the output length where roughly one token is one word.
+You will change the settings for a more optimized output for the summarization and categorization task. You can set the `Temperature` at `0.2` and the `Output token limit` at 4096. The `Temperature` is the creativity or randomness you want the LLM to have in the output, and the `Output token limit` is the output length where roughly one token is one word.
 
-As you want the LLM to be more predictable, the `Temperature` is set to a low `0.2`. You can even set the `Output token limit` to 512, and it would work, but you are setting it higher just in case the LLM sends out long output. Your setting will look like the following:
+As you want the LLM to be more predictable, the `Temperature` is set to a low `0.2`. You can even set the `Output token limit` to 512, and it would work, but you are setting it higher just in case the LLM sends out long output. Your settings will look like the following:
 
 <img class="center" src="/images/controlled-generation-gemini/08temp-output-limit.jpg" loading="lazy" title="Set the temperature to 0.2 and the output limit to 4096" alt="Set the temperature to 0.2 and the output limit to 4096">
 
@@ -226,7 +226,7 @@ After that, you will click `Edit` beside the select box where `JSON` is already 
 
 After that, you can click apply as shown below:
 
-<img class="center" src="/images/controlled-generation-gemini/10set-structured-schema-controlled-generation.jpg" loading="lazy" title="Add the given schema to customize structure output with the controlled generation types" alt="Add the given schema to customize structure output with the controlled generation types">
+<img class="center" src="/images/controlled-generation-gemini/10set-structured-schema-controlled-generation.jpg" loading="lazy" title="Add the given schema to customize structured output with the controlled generation types" alt="Add the given schema to customize structured output with the controlled generation types">
 
 Before proceeding further, let’s analyze what the schema means:
 
@@ -256,7 +256,7 @@ As you can see, it works well, and the output adheres to the given schema. The o
 }
 ```
 
-To ensure it works fine with non-tech jobs, I tested it with a `Sales` job description and ran the generation. It rightly guessed that it was only 10% of technical/software engineering-related:
+To ensure it works fine with non-tech jobs, I tested it with a `Sales` job description and ran the generation. It rightly guessed that it was only 10% technical/software engineering-related:
 
 <img class="center" src="/images/controlled-generation-gemini/12test-output-sales.jpg" loading="lazy" title="Test the summary and categorization for a sales executive job description" alt="Test the summary and categorization for a sales executive job description">
 
@@ -272,21 +272,21 @@ You can use a different model like the `gemini-1.5-pro-002` to overcome this err
 
 ### Generate code
 
-To generate a code for what you have done, click the `Get Code` link on the right sidebar beside the `Save` button:
+To generate code for what you have done, click the `Get Code` link on the right sidebar beside the `Save` button:
 
 <img class="center" src="/images/controlled-generation-gemini/13get-code-link.jpg" loading="lazy" title="The link to get code beside the Save button" alt="The link to get code beside the Save button">
 
-It will show a working Python code as follows:
+It will show working Python code as follows:
 
 <img class="center" src="/images/controlled-generation-gemini/14generated-python-code.jpg" loading="lazy" title="You can get generated python code that you can try out with Google Cloud Shell and Cloud Shell editor or on your local machine" alt="You can get generated python code that you can try out with Google Cloud Shell and Cloud Shell editor or on your local machine">
 
 Click 'Close' to close the overlay. When the call is finished, you can analyze the code's `response_schema` parameter, which will have the schema you defined in the previous step.
 
-You can copy and run the generated Python code on Google Cloud Shell, editing the file in [Cloud Shell editor](/blog/2024/01/cloud-shell-editor/), there is an example of that in this [tutorial](https://geshan.com.np/blog/2024/04/gemini-ecommerce-product-description-generator/#run-generated-python-code). You can also run it as a [Google Colab Notebook](https://colab.google/notebooks/) by clicking the `Open Notebook` button.
+You can copy and run the generated Python code on Google Cloud Shell, editing the file in [Cloud Shell editor](/blog/2024/01/cloud-shell-editor/); there is an example of that in this [tutorial](https://geshan.com.np/blog/2024/04/gemini-ecommerce-product-description-generator/#run-generated-python-code). You can also run it as a [Google Colab Notebook](https://colab.google/notebooks/) by clicking the `Open Notebook` button.
 
 As this tutorial is focused on `controlled generation,` we will not explore running the code further. However, you can add other layers to the generated code as needed. For example, you can create an API with [FastAPI](https://fastapi.tiangolo.com/) or have a running app with a helpful UI using [Streamlit](https://streamlit.io/) or Google’s [Mesop](https://google.github.io/mesop/).
 
-Coming back to the use case, I would have directly called the Gemini API for each or multiple job posts in the single call as Gemini 2.0 Flash Exp has a 1 million tokens context window and got the summary in batches of 100 or 200 jobs. In the above example, each job took 900-1000 tokens, which would work well. I would also consider the cost associated with it.
+Coming back to the use case, I would have directly called the Gemini API for each or multiple job posts in a single call as Gemini 2.0 Flash Exp has a 1 million token context window and got the summary in batches of 100 or 200 jobs. In the above example, each job took 900-1000 tokens, which would work well. I would also consider the cost associated with it.
 
 Nothing will change visually for the user; however, this enhancement will significantly improve the output quality.
 
@@ -300,7 +300,7 @@ Controlled generation is helpful as the LLM will reply in `JSON,` which is much 
 
 Also, the output does not sway in other directions; as you saw in the above example, the `tech_percent` value was rightly guessed at 95% for the backend software engineer, and it came down to 10% for a sales role’s job description.
 
-It will not reduce the hallucination or the non-deterministic nature of LLM’s output, but it can add the needed structure to the output, making it much easier for machines or API clients to read it.
+It will not reduce the hallucination or the non-deterministic nature of an LLM’s output, but it can add the needed structure to the output, making it much easier for machines or API clients to read it.
 
 ## Conclusion
 

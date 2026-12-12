@@ -11,7 +11,7 @@ pagetitle: "How to use Nginx with Docker Compose effectively with examples"
 description: "Learn how to use Nginx and Docker Compose properly with a simple and multi-container example with reverse proxy settings"
 keywords: nginx docker compose, docker compose nginx
 ---
-Nginx, a free, open-source, high-performance web server and reverse proxy, has become a cornerstone of modern web applications. Its versatility, efficiency, and ability to handle high-traffic loads make it a popular choice among developers and organizations alike. In this post, you are going to learn how to use Nginx with Docker and Docker Compose with a simple example and another that is closer to a real-life scenario, let’s get started!
+Nginx, a free, open-source, high-performance web server and reverse proxy, has become a cornerstone of modern web applications. Its versatility, efficiency, and ability to handle high-traffic loads make it a popular choice among developers and organizations alike. In this post, you are going to learn how to use Nginx with Docker and Docker Compose with a simple example and another that is closer to a real-life scenario. Let’s get started!
 
 <!-- more -->
 
@@ -28,7 +28,7 @@ Nginx, a free, open-source, high-performance web server and reverse proxy, has b
 
 ## Nginx and Docker Compose
 
-On top of being a great web server, Nginx has other useful features too like [load balancing](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/),  [content caching](https://docs.nginx.com/nginx/admin-guide/content-cache/content-caching/), and [mail proxy](https://docs.nginx.com/nginx/admin-guide/mail-proxy/mail-proxy/). You can even set up [JWT authentication](https://github.com/kjdev/nginx-auth-jwt) with Nginx. That speaks volumes about how versatile Nginx is.
+On top of being a great web server, Nginx has other useful features too like [load balancing](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/), [content caching](https://docs.nginx.com/nginx/admin-guide/content-cache/content-caching/), and [mail proxy](https://docs.nginx.com/nginx/admin-guide/mail-proxy/mail-proxy/). You can even set up [JWT authentication](https://github.com/kjdev/nginx-auth-jwt) with Nginx. That speaks volumes about how versatile Nginx is.
 
 In the realm of containerization, Docker has become the de facto standard for packaging and deploying applications. Docker Compose, a companion tool, simplifies the management of multi-container applications by allowing you to define and run them using a single YAML file.
 
@@ -77,13 +77,13 @@ Let's break down this Docker Compose file:
 
 * **version:** Specifies the Docker Compose file format version, in this case, 3.8. 
 * **services:** Defines the services that make up our application. In this case, it is only Nginx.
-* **image:** Uses the `nginx:1-alpine` image from Docker Hub. Which is the smaller Alpine version, not the default Debian one.
-* **ports:** Maps the host's port 8089 to the container's port 80, allowing access to the web server running in the container from the host machine with `http://localhost:8089`
+* **image:** Uses the `nginx:1-alpine` image from Docker Hub, which is the smaller Alpine version, not the default Debian one.
+* **ports:** Maps the host's port 8089 to the container's port 80, allowing access to the web server running in the container from the host machine with `http://localhost:8089`.
 * **volumes:** You have mounted the local `./html5up-stellar` to `/usr/share/nginx/html`, the default document root for Nginx.
 
 This could have also been done with a `Dockerfile`, but it is easier with this configuration and much easier to build as well as change any configuration.
 
-Now, to run the simple version of the Nginx with the above Docker Compose config, you can execute the following command:
+Now, to run the simple version of Nginx with the above Docker Compose config, you can execute the following command:
 
 ```bash
 docker compose -f basic.yaml up
@@ -93,13 +93,13 @@ It will show the following output on the command line:
 
 <img class="center" loading="lazy" src="/images/nginx-docker-compose/02nginx-docker-compose-simple.jpg" title="Running a simple Nginx Docker compose example with single container" alt="Running a simple Nginx Docker compose example with single container">
 
-To check the running app, open your favorite browser and point the tab to `http://localhost:8089`, you will see something like the below:
+To check the running app, open your favorite browser and point the tab to `http://localhost:8089`. You will see something like the below:
 
 <img class="center" loading="lazy" src="/images/nginx-docker-compose/03summrzer.jpg" title="Summarizer static site running a simple Nginx Docker compose example with single container" alt="Summarizer static site running a simple Nginx Docker compose example with single container">
 
-Hurray! You have run a simple version of Nginx that can serve static files like HTML, JavaScript, CSS, and images. You can add more things to the configuration like [Cache-Control headers with Nginx](https://webdock.io/en/docs/webdock-control-panel/optimizing-performance/setting-cache-control-headers-common-content-types-nginx-and-apache), that can be a topic for another blog post.
+Hurray! You have run a simple version of Nginx that can serve static files like HTML, JavaScript, CSS, and images. You can add more things to the configuration like [Cache-Control headers with Nginx](https://webdock.io/en/docs/webdock-control-panel/optimizing-performance/setting-cache-control-headers-common-content-types-nginx-and-apache). That can be a topic for another blog post.
 
-You can stop the command by pressing `Ctrl+C`.  In the next part, you will learn how to run multiple containers with Nginx using a Docker Compose configuration file.
+You can stop the command by pressing `Ctrl+C`. In the next part, you will learn how to run multiple containers with Nginx using a Docker Compose configuration file.
 
 ## Multi-container example with Nginx and Docker Compose
 
@@ -126,7 +126,7 @@ services:
       - node
 ```
 
-The file looks similar to the above one, still, let’s discuss the newly added things:
+The file looks similar to the above one. Still, let’s discuss the newly added things:
 
 * **Services**: In this configuration, there are two services: `node` which runs a simple Node.js app, and `nginx` which sits in front of the Node.js app as a reverse proxy. Nginx will forward all requests to the `/api` path to the Node.js app. The Node.js app is in the `./api` folder and has its own [Dockerfile](https://github.com/geshan/nginx-docker-compose/blob/master/api/Dockerfile). You can learn more about [Node.js with Docker](/blog/2020/11/nodejs-with-docker/) too.
 * **Nginx Volumes:** There are two volumes this time; the first is similar to the one above. The second is the key to this configuration, holding the definition of what the `/` and `/api` paths should do. You will learn about this later.
@@ -183,7 +183,7 @@ COPY . /src
 CMD ["nodemon", "index.js"]
 ```
 
-The other component is the Nginx container, which has a configuration loaded to it in addition to the static files. The Nginx configuration placed in `./nginx/default.conf` looks as follows:
+The other component is the Nginx container, which has a configuration loaded into it in addition to the static files. The Nginx configuration placed in `./nginx/default.conf` looks as follows:
 
 ```bash
 server {
@@ -225,7 +225,7 @@ There you have it: you have successfully run two examples with Nginx and Docker 
 
 ### Conclusion
 
-Using Nginx with Docker Compose provides a powerful and efficient way to deploy and manage web applications. Docker Compose simplifies the process of running multiple containers, including your Nginx web server and any backend services your application might rely on. This combination offers advantages such as simplified configuration portability, scalability, and isolation.
+Using Nginx with Docker Compose provides a powerful and efficient way to deploy and manage web applications. Docker Compose simplifies the process of running multiple containers, including your Nginx web server and any backend services your application might rely on. This combination offers advantages such as simplified configuration, portability, scalability, and isolation.
 
 Through the two examples presented in this post, you've learned how to use Nginx with Docker Compose to host static files and act as a reverse proxy for a Node.js API. These examples demonstrate the basic principles of using Nginx with Docker Compose, and you can build upon them to create more complex and sophisticated deployments with extra features like caching and load balancing.
 

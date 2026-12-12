@@ -35,7 +35,7 @@ Ollama is an open-source tool that helps you run open LLMs on your machine or a 
 
 This blog post is part 2 of the Ollama series. In the [first part](/blog/2025/02/what-is-ollama/), you covered topics like [what is Ollama](/blog/2025/02/what-is-ollama/#what-is-ollama), its [features](/blog/2025/02/what-is-ollama/#ollama-features) and [how to run Ollama](/blog/2025/02/what-is-ollama/#how-to-run-ollama-locally) with examples of Smollm2 and DeepSeek R1 models.
 
-In this part, you will learn about some useful Ollama commands like serve, run, and ps. Before diving deeper into code mode, please ensure you have Ollama installed and working in your system by reading [part 1](/blog/2025/02/what-is-ollama/). Part 1 also covers the installation of Ollama and running the Smollm2 135 million parameter model and DeepSeek R1 8 billion parameter model.
+In this part, you will learn about some useful Ollama commands like serve, run, and ps. Before diving deeper into code mode, please ensure you have Ollama installed and working on your system by reading [part 1](/blog/2025/02/what-is-ollama/). Part 1 also covers the installation of Ollama and running the Smollm2 135 million parameter model and DeepSeek R1 8 billion parameter model.
 
 Part 3 of this Ollama series covers the [Ollama APIs](/blog/2025/02/ollama-api/), which are used by the CLI and can be used by other systems to interact with the LLMs.
 
@@ -53,7 +53,7 @@ It will give you the following output:
 
 <img class="center" src="/images/ollama-commands/02ollama-help.jpg" loading="lazy" title="Output of ollama --help showing all available Ollama commands" alt="Output of ollama --help showing all available Ollama commands">
 
-You can also run `ollama --version` to check the version of Ollama when writing, the version of Ollama is `0.5.7`. If you want help with a specific sub-command, you can add `--help` after the sub-command; for example: `ollama run --help` will give you the following output:
+You can also run `ollama --version` to check the version of Ollama. When writing, the version of Ollama is `0.5.7`. If you want help with a specific sub-command, you can add `--help` after the sub-command; for example: `ollama run --help` will give you the following output:
 
 <img class="center" src="/images/ollama-commands/03ollama-run-help.jpg" loading="lazy" title="Output of ollama run --help showing available flags and environment variables" alt="Output of ollama run --help showing available flags and environment variables">
 
@@ -75,7 +75,7 @@ Given that the server is running, you will run a model next with `ollama run`.
 
 The Ollama `run` command runs an open model available in the Ollama models [page](https://ollama.com/search). It will pull (download) the model to your machine and then run it, exposing it via the API started with `ollama serve`. Like the previous part, you will run the Smollm2 135 million parameter model because it will run on most machines with even less memory (like 512 MB), as the model is 271 MB.
 
-To run Smollm2 135M parameters model, you can execute: 
+To run the Smollm2 135M parameter model, you can execute: 
 
 ```bash
 ollama run smollm2:135m
@@ -112,7 +112,7 @@ You can also try `/show info`, and it will show you the model’s information li
     Version 2.0, January 2004    
 ```
 
-You can play with the other commands you run in the running model context. You can also chat with the model, asking it questions like `what is the speed of light?` gave me the following output with the smollm2 135M parameter model:
+You can play with the other commands you run in the running model context. You can also chat with the model; asking it questions like `what is the speed of light?` gave me the following output with the smollm2 135M parameter model:
 
 ```bash
 >>> what is the speed of light?
@@ -138,7 +138,7 @@ So, I have two models, `smollm2:135m` and `deepseek-r1:8b`, which are 270MB and 
 
 ### Ollama pull
 
-You can download other models from the Ollama registry on your machine using the `ollama pull` command. For instance, if you want to pull in Qwen 2.5 half a billion parameter model (398 MB), you can execute:
+You can download other models from the Ollama registry on your machine using the `ollama pull` command. For instance, if you want to pull in the Qwen 2.5 half a billion parameter model (398 MB), you can execute:
 
 ```bash
 ollama pull qwen2.5:0.5b
@@ -174,7 +174,7 @@ Similarly, running the Qwen model now will run directly rather than downloading 
 
 ### Ollama ps
 
-Like other `ps` commands that list processes, the `ollama ps` command will list running models. For this, you will first need to run a model; you can run the Qwen 2.5 0.5B parameters model with `ollama run qwen2.5:0.5b`. Then, in a new CLI tab, you can run `ollama ps`, which will give an output similar to the following:
+Like other `ps` commands that list processes, the `ollama ps` command will list running models. For this, you will first need to run a model; you can run the Qwen 2.5 0.5B parameter model with `ollama run qwen2.5:0.5b`. Then, in a new CLI tab, you can run `ollama ps`, which will give an output similar to the following:
 
 ```bash/0
 ollama ps
@@ -195,7 +195,7 @@ PARAMETER temperature 0.2
 PARAMETER num_ctx 16384
 ```
 
-Like Docker, you are saying to start from the `smollm2:135m`, set the `temperature` parameter to `0.2`, and set the context with the `num_ctx` parameter to `16384`. 
+Like Docker, you are saying to start from `smollm2:135m`, set the `temperature` parameter to `0.2`, and set the context with the `num_ctx` parameter to `16384`. 
 
 Now, to create a new model named `smollm2:135m-16k-ctx` you will run the following command:
 
@@ -232,7 +232,7 @@ In the running model context, where you can type `/?` for help, if you type in `
     Version 2.0, January 2004
 ```
 
-This means the two parameters specified in the model file, `temperature` and context window with `num_ctx`, are applied to the model. Because the temperature is set to a low value `0.2`, if you ask this model variant, `why is the sky blue? give me a 1-sentence answer.` even 3 times consecutively; it will give you almost the same answer as seen below:
+This means the two parameters specified in the model file, `temperature` and context window with `num_ctx`, are applied to the model. Because the temperature is set to a low value `0.2`, if you ask this model variant, `why is the sky blue? give me a 1-sentence answer.` even 3 times consecutively, it will give you almost the same answer as seen below:
 
 <img class="center" src="/images/ollama-commands/07ollama-sky-blue.jpg" loading="lazy" title="Output of asking why the sky is blue, same answer as the temperature is only 0.2" alt="Output of asking why the sky is blue, same answer as the temperature is only 0.2">
 

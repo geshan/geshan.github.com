@@ -9,7 +9,7 @@ tags:
 - Javascript
 cover: "/images/nodejs-read-write-csv/01nodejs-read-write-csv.jpg"
 pagetitle: "How to read and write CSV files with Node.js"
-description: "Learn how to read and write CSV files with Node.js using Fast CSV with working code example."
+description: "Learn how to read and write CSV files with Node.js using Fast CSV with working code examples."
 keywords: node.js read csv, node.js write csv, nodejs read csv, nodejs write csv, node read csv, node write csv
 
 ---
@@ -31,7 +31,7 @@ Comma-separated values more commonly known as CSV has been used for a long time 
 
 ## More on CSV
 
-A CSV file is a plain text file that contains data formatted as per the CSV [standard](https://datatracker.ietf.org/doc/html/rfc4180#page-2). Every line represents a record and each field in the record is separated from the other using a special character which is comma `,` in the case of CSV. It is easy to represent tabular data in CSV. Below is a snippet of COVID-19 vaccination data about NSW suburbs:
+A CSV file is a plain text file that contains data formatted as per the CSV [standard](https://datatracker.ietf.org/doc/html/rfc4180#page-2). Every line represents a record and each field in the record is separated from the other using a special character which is a comma `,` in the case of CSV. It is easy to represent tabular data in CSV. Below is a snippet of COVID-19 vaccination data about NSW suburbs:
 
 ```
 State,Suburb,2019 ERP population,% Vaccinated - Dose 1,% Vaccinated - Dose 2
@@ -47,13 +47,13 @@ New South Wales,Blue Mountains,"64,747",>95%,>95%
 New South Wales,Botany,"45,823",>95%,>95%
 ```
 
-CSV files are used for many things, one of the prominent usages is for data import and export. Even if there is no UI created for a particular new system, data can be imported in the form of CSV mainly taken out of some spreadsheet program. This can be used as a quick start to get needed data into the system. 
+CSV files are used for many things. One of the prominent usages is for data import and export. Even if there is no UI created for a particular new system, data can be imported in the form of CSV mainly taken out of some spreadsheet program. This can be used as a quick start to get needed data into the system. 
 
-Similarly, CSVs are great to export data out of some tables/reports. They act as a starting point that can be opened up in a spreadsheet program to do further data analysis. Undoubtedly, Node.js can be used to both parse and create CSV files, we will delve into the options in the following section.
+Similarly, CSVs are great to export data out of some tables/reports. They act as a starting point that can be opened up in a spreadsheet program to do further data analysis. Undoubtedly, Node.js can be used to both parse and create CSV files. We will delve into the options in the following section.
 
 ## Options to read and write CSV in Node.js
 
-There are multiple NPM packages to read and/or write CSV files with Node.js. The most popular one is [Fast CSV](https://github.com/C2FO/fast-csv), it is a mix of [fast-csv/parse](https://c2fo.io/fast-csv/docs/parsing/getting-started) to read CSV files and [fast-csv/format](https://c2fo.io/fast-csv/docs/formatting/getting-started) to format and write CSV files. Some other options include [csv-parser](https://github.com/mafintosh/csv-parser), [csv-writer](https://github.com/ryu1kn/csv-writer), [neat-csv](https://github.com/sindresorhus/neat-csv) and [csv](https://github.com/adaltas/node-csv) to name some. Details about the popularity in terms of download is discussed towards the end of this piece. It would be a good time to take a refresher on how to [read file line by line in node.js](/blog/2021/10/nodejs-read-file-line-by-line/) if that interests you. 
+There are multiple NPM packages to read and/or write CSV files with Node.js. The most popular one is [Fast CSV](https://github.com/C2FO/fast-csv). It is a mix of [fast-csv/parse](https://c2fo.io/fast-csv/docs/parsing/getting-started) to read CSV files and [fast-csv/format](https://c2fo.io/fast-csv/docs/formatting/getting-started) to format and write CSV files. Some other options include [csv-parser](https://github.com/mafintosh/csv-parser), [csv-writer](https://github.com/ryu1kn/csv-writer), [neat-csv](https://github.com/sindresorhus/neat-csv) and [csv](https://github.com/adaltas/node-csv) to name some. Details about the popularity in terms of downloads are discussed towards the end of this piece. It would be a good time to take a refresher on how to [read file line by line in Node.js](/blog/2021/10/nodejs-read-file-line-by-line/) if that interests you. 
 
 All the code below will be run on Node 18 and it is expected that you know how to install npm packages with npm install. Let’s look at how to use Fast CSV to read an existing CSV file with Node.js next.
 
@@ -82,11 +82,11 @@ fs.createReadStream(path.resolve(__dirname, 'confirmed_cases_au_by_location.csv'
   });
 ```
 
-Let’s analyze the code a bit now. First, we require the native fs and path modules. Then we require the `parse` function from `fast-csv` npm package. After that, we create an empty array called “rows” where we will put in all the rows read from the CSV file.
+Let’s analyze the code a bit now. First, we require the native fs and path modules. Then we require the `parse` function from the `fast-csv` npm package. After that, we create an empty array called “rows” where we will put in all the rows read from the CSV file.
 
-Next up, a readable stream is created from the file and piped to the parse function with headers true. The headers true value means to parse the header information from each row. In case of any error, it is shown in the console, and on each row, we are logging the row and pushing it to the `rows` array as well. When the reading ends, we `console.log` the number for rows parsed and the `postcode` from the last row. The above code can be referenced on [Github](https://github.com/geshan/nodejs-csv-examples/blob/master/read-csv.js) too.
+Next up, a readable stream is created from the file and piped to the parse function with headers true. The headers true value means to parse the header information from each row. In case of any error, it is shown in the console, and on each row, we are logging the row and pushing it to the `rows` array as well. When the reading ends, we `console.log` the number of rows parsed and the `postcode` from the last row. The above code can be referenced on [GitHub](https://github.com/geshan/nodejs-csv-examples/blob/master/read-csv.js) too.
 
-This data could easily be written to [MySQL](/blog/2020/11/nodejs-mysql-tutorial/), [PostgreSQL](/blog/2021/01/nodejs-postgresql-tutorial/), or [SQLite](/blog/2021/10/nodejs-sqlite/) database using Node.js. We can run the above script with `time node read-csv.js` which will end with the following output:
+This data could easily be written to a [MySQL](/blog/2020/11/nodejs-mysql-tutorial/), [PostgreSQL](/blog/2021/01/nodejs-postgresql-tutorial/), or [SQLite](/blog/2021/10/nodejs-sqlite/) database using Node.js. We can run the above script with `time node read-csv.js` which will end with the following output:
 
 <img class="center" loading="lazy" src="/images/nodejs-read-write-csv/02nodejs-read-csv.jpg" title="Read CSV file with Node.js using Fast CSV" alt="Read CSV file with Node.js using Fast CSV">
 
@@ -122,11 +122,11 @@ stream.end();
 console.log(`${fileName} written with stream and ${noOfRows} rows`);
 ```
 
-Upon checking the code further, we can find out what is being done. First, the native file system (fs) module is required. Then, the format method from `fast-csv/format` is also included. Subsequently, we define two variables one for the filename and the other one is a writable stream that points to a CSV file.
+Upon checking the code further, we can find out what is being done. First, the native file system (fs) module is required. Then, the format method from `fast-csv/format` is also included. Subsequently, we define two variables: one for the filename and the other one is a writable stream that points to a CSV file.
 
 Consequently, we define some more constants that will help us generate a random array of objects with 80K random strings and numbers as seen in the above loop. Before generating the number we pipe the CSV stream to the csvFile which means each time we write anything to the CSV stream it will also be written to the file.
 
-Finally, we console log the random number from the last row and end the stream. Then we also console log the filename and number of rows the example CSV file has. The above file is also available on [Github](https://github.com/geshan/nodejs-csv-examples/blob/master/write-csv.js).
+Finally, we console log the random number from the last row and end the stream. Then we also console log the filename and number of rows the example CSV file has. The above file is also available on [GitHub](https://github.com/geshan/nodejs-csv-examples/blob/master/write-csv.js).
 
 When we run the above script with `time node write-csv.js` it renders the following output:
 
@@ -139,11 +139,11 @@ All the above code is available as a public [GitHub repository](https://github.c
 
 ## Popular npm packages for CSV
 
-Fast CSV is surely not the only package to parse and write CSVs, there are other packages too. A quick comparison on [NPM trends](https://www.npmtrends.com/csv-parser-vs-csv-writer-vs-fast-csv-vs-neat-csv-vs-csv) for 5 popular CSV packages show the following results:
+Fast CSV is surely not the only package to parse and write CSVs; there are other packages too. A quick comparison on [NPM trends](https://www.npmtrends.com/csv-parser-vs-csv-writer-vs-fast-csv-vs-neat-csv-vs-csv) for 5 popular CSV packages shows the following results:
 
 <img class="center" loading="lazy" src="/images/nodejs-read-write-csv/04nodejs-csv-libs-compare.jpg" title="Compare popular Node.js CSV packages on NPM Trends" alt="Compare popular Node.js CSV packages on NPM Trends">
 
-Fast CSV has more than 900K downloads a week that is one of the most popular options to work with CSV in Node.js. [CSV parse](https://github.com/adaltas/node-csv) which is not compared here has more than 1.8 million downloads a week, still, it is not super easy to use as Fast CSV but surely has a host of other features. The choice of the right package can be left on the needs of the project.
+Fast CSV has more than 900K downloads a week and is one of the most popular options to work with CSV in Node.js. [CSV parse](https://github.com/adaltas/node-csv) which is not compared here has more than 1.8 million downloads a week; still, it is not as easy to use as Fast CSV but surely has a host of other features. The choice of the right package can be left to the needs of the project.
 
 ## Conclusion
 

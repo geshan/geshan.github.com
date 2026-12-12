@@ -59,7 +59,7 @@ It will look something like the below:
 
 After that, click the blue `Build` button. It will use a code agent/assistant like [Google Jules AI](https://jules.google/), starting to “think” and write the whole application as seen below:
 
-<img class="center" src="/images/google-ai-studio-apps/04google-ai-studio-building-app.jpg" loading="lazy" title="It thinks for some time (under a minute) and then starts creating the files for the Javascript (React, vite) app" alt="It thinks for some time (under a minute) and then starts creating the files for the Javascript (React, vite) app">
+<img class="center" src="/images/google-ai-studio-apps/04google-ai-studio-building-app.jpg" loading="lazy" title="It thinks for some time (under a minute) and then starts creating the files for the JavaScript (React, Vite) app" alt="It thinks for some time (under a minute) and then starts creating the files for the JavaScript (React, Vite) app">
 
 It will take a couple of minutes (or a bit longer), and then it will generate the full app in React and TypeScript. It uses Tailwind CSS for styling. When the app generation is complete, it will look as follows:
 
@@ -91,7 +91,7 @@ To deploy the generated (vibe-coded) application that you have tested, go back t
 
 <img class="center" src="/images/google-ai-studio-apps/10google-ai-studio-deploy.jpg" loading="lazy" title="Click deployment icon on top of the Preview section in Google AI Studio Build page" alt="Click deployment icon on top of the Preview section in Google AI Studio Build page">
 
-Then, search and select the project you just created on Google Cloud Console; in my case, it is `geo-location-app`, then click the `Deploy app` blue button as follows:
+Then, search and select the project you just created on Google Cloud Console; in my case, it is `geo-location-app`. Then click the `Deploy app` blue button as follows:
 
 <img class="center" src="/images/google-ai-studio-apps/11select-project.jpg" loading="lazy" title="To deploy the generated app to Cloud Run select the project you just created - geo-location-app in my case" alt="To deploy the generated app to Cloud Run select the project you just created - geo-location-app in my case">
 
@@ -113,7 +113,7 @@ You can upload the same Statue of Liberty [photo](/images/google-ai-studio-apps/
 
 You can also upload a picture of the Eiffel Tower, and it will guess the location as Paris, France. Give it a shot. You can also switch from light to dark theme and back.
 
-Your app is auto-saved and you can find it in the `Your Apps` tab in the Google AI Studio’s `Build` page:
+Your app is auto-saved and you can find it in the `Your Apps` tab in Google AI Studio’s `Build` page:
 
 <img class="center" src="/images/google-ai-studio-apps/16app-saved.jpg" loading="lazy" title="The Geo location guessing React App is auto saved by Google AI Studio and available in the Your apps tab" alt="The Geo location guessing React App is auto saved by Google AI Studio and available in the Your apps tab">
 
@@ -157,7 +157,7 @@ There you have it—you vibe coded a fully functioning app that started with a s
 
 In my case, the primary prompt and calling the API were in the [services/geminiService.ts](https://github.com/geshan/geo-guesser-ai/blob/master/services/geminiService.ts) file, which was using `gemini-2.5-flash-preview-04-17` with a pretty well-crafted prompt. The whole app is available in this open-source [GitHub repository](https://github.com/geshan/geo-guesser-ai/tree/master). From the code I read, it looks like a frontend-only app, so how it handles the API key and its security is your responsibility.
 
-You can read the [FAQs](https://aistudio.google.com/apps?source=faq) on Google AI Studio Build/Apps page, which tell you that it is a frontend-only app and other details about how it runs in an Iframe on Google Cloud Run.
+You can read the [FAQs](https://aistudio.google.com/apps?source=faq) on the Google AI Studio Build/Apps page, which tell you that it is a frontend-only app and other details about how it runs in an Iframe on Google Cloud Run.
 
 <img class="center" src="/images/google-ai-studio-apps/23google-ai-studio-apps-faq.jpg" loading="lazy" title="Google AI Studio Build (apps) page FAQs" alt="Google AI Studio Build (apps) page FAQs">
 
@@ -165,6 +165,6 @@ The goal was to have a working app, and you have it, even with a dark and light 
 
 ## Conclusion
 
-In this tutorial, you started with the goal of having a working Gen AI-powered and generated app that can guess the geolocation from a picture. You then generated the full app using Google AI Studio Apps/build feature. After that, you created and deployed a Google Cloud project to Google Cloud Run. Finally, you made changes to remove the `OSINT` mention from the user interface and redeployed the app to Google Cloud Run in the same Google Cloud Project.
+In this tutorial, you started with the goal of having a working Gen AI-powered and generated app that can guess the geolocation from a picture. You then generated the full app using the Google AI Studio Apps/Build feature. After that, you created and deployed a Google Cloud project to Google Cloud Run. Finally, you made changes to remove the `OSINT` mention from the user interface and redeployed the app to Google Cloud Run in the same Google Cloud Project.
 
 It is pretty easy to go from an idea and prompt to a fully functional app accessible over the Internet and deployed on Google Cloud Run. To manage costs effectively, remember to monitor your Google Cloud billing and stop the app if needed. Keep learning and using Gemini and Google AI Studio!

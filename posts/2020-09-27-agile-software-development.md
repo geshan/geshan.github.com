@@ -7,9 +7,9 @@ tags:
 - Software Engineering
 - Agile
 cover: "/images/agile-software-development/02agile-software-development-apple.jpg"
-pagetitle: 'Agile software development: explain to me like I’m five'
+pagetitle: 'Agile software development: explain it to me like I’m five'
 description: 'In this post, we will define what agile software development is with
-  a simple analogy that a five-year-old can understand. Analogy:  serving an apple
+  a simple analogy that a five-year-old can understand. Analogy: serving an apple
   to 4 kids, carry on reading.'
 keywords: agile software development, agile software development methodology, what
   is agile software development
@@ -27,21 +27,21 @@ Atlassian, in their [guide](https://www.atlassian.com/agile), defines agile as:
 
 > Agile is an iterative approach to project management and software development that helps teams deliver value to their customers faster and with fewer headaches. Instead of betting everything on a "big bang" launch, an agile team delivers work in small, but consumable, increments.
 
-Wikipedia has an [article](https://en.wikipedia.org/wiki/Agile_software_development) on Agile software development, that says:
+Wikipedia has an [article](https://en.wikipedia.org/wiki/Agile_software_development) on Agile software development that says:
 
 > In software development, agile practices approach discovering requirements and developing solutions through the collaborative effort of self-organizing and cross-functional teams and their customer(s)/end user(s). It advocates adaptive planning, evolutionary development, early delivery, and continual improvement, and it encourages flexible responses to change.
 
 Till now we have not understood what it actually means. Let me give a go at it:
 
-> Agile software development means developing software in such a way that the end-user feels value in being delivered frequently in the form of working software. This surely includes having the end-users get heavily involved in the agile software development process.
+> Agile software development means developing software in such a way that the end-user feels value is being delivered frequently in the form of working software. This surely includes having the end-users get heavily involved in the agile software development process.
 
-The software engineering team does not take months to write up requirements, then again months to design/architect the software. After that writes the code and delivers the product to the customer.
+The software engineering team does not take months to write up requirements, then again months to design/architect the software, and after that write the code and deliver the product to the customer.
 
 Rather than that, the team understands the most important part, gets requirements for that section, designs/architects it, builds it and delivers usable software in weeks, not months or years. That is agile software development, in a nutshell. Don’t be [agile just on paper](/blog/2018/11/5-signs-that-reveal-your-software-development-process-is-agile-only-on-paper-and-solutions-for-them/), implement it practically.
 
 ## Agile Manifesto
 
-Around 20 years back in 2001, 17 blokes met in Utah and wrote up this amazing [manifesto](https://agilemanifesto.org/) as guiding principles for agile software development. There is a long [backstory](https://www.atlassian.com/agile/manifesto) to the manifesto, if you are interested in it, please read it. Still, below are the 4 main values:
+Around 20 years back in 2001, 17 blokes met in Utah and wrote up this amazing [manifesto](https://agilemanifesto.org/) as guiding principles for agile software development. There is a long [backstory](https://www.atlassian.com/agile/manifesto) to the manifesto; if you are interested in it, please read it. Still, below are the 4 main values:
 
 > Individuals and interactions over processes and tools
 > Working software over comprehensive documentation
@@ -50,7 +50,7 @@ Around 20 years back in 2001, 17 blokes met in Utah and wrote up this amazing [m
 
 You can always argue how relevant these points are if you work in an agency setting where you do customer projects, not company products. Anyhow, these are the guiding principles for agile software development.
 
-In addition to the above values, there are [12 principles](https://agilemanifesto.org/principles.html) of agile software. The first one being:
+In addition to the above values, there are [12 principles](https://agilemanifesto.org/principles.html) of agile software. The first one is:
 
 > Our highest priority is to satisfy the customer through early and continuous delivery of valuable software.
 
@@ -66,21 +66,21 @@ Imagine this, you have four hungry children and one apple. You need to serve tha
 
 ### Waterfall approach to serving an apple
 
-If you follow a waterfall software development, you would do the following steps:
+If you follow waterfall software development, you would do the following steps:
 
 1. Wash the sole apple you have got
 2. After that, cut it into four similar-sized pieces (halve the apple then halve both the halves)
 3. Peel all the four pieces of apple one by one
 4. Cut the seed out
 5. Dice all the four pieces of apple
-6. Put the dices in four plates
+6. Put the dice in four plates
 7. Then you serve it to the four children
 
 Now, notice some of the things that happened in this process:
 
 * None of the children could satisfy their hunger until step 6 was done
-* There was no way to give feedback about the size of the apple’s dices, you had to eat what you got
-* The children got served all the apple dices of their portion in one go. This may be a good or a bad thing depending on how you translate it.
+* There was no way to give feedback about the size of the apple dice, you had to eat what you got
+* The children got served all the apple dice of their portion in one go. This may be a good or a bad thing depending on how you translate it.
 * Surely there was no feedback loop in this process, the children felt a bit left out.
 
 All in all, the process looked normal. Unfortunately, software development is not as easy as serving an apple to four hungry children. So let’s have a look at how agile software development would attempt to solve the same problem. This is where the analogy gets interesting. If you're looking for a project management solution, check out this guide by [Cloudwards](https://www.cloudwards.net/best-project-management-software-for-small-business/).
@@ -102,7 +102,7 @@ Again, let us take note of the things that are better this time:
 
 * The children got served a lot faster even though it was a smaller portion of apple
 * They had the opportunity to say if the dice was big or small, so in the next iteration, the size could be customized following the child’s wish. This is a simple example of early user feedback.
-* Every iteration could be better in terms of the size of the dice if the apple was sour the children would know it faster. These are the advantages of early feedback.
+* Every iteration could be better in terms of the size of the dice. If the apple was sour, the children would know it faster. These are the advantages of early feedback.
 * This approach also enables a test and learn phase. You could easily give one child smaller apple dice if the child was having any issue chewing bigger pieces of apple.
 
 On the whole, the agile software development method was more collaborative and provided more satisfaction to the four children.
@@ -113,9 +113,9 @@ On the whole, the agile software development method was more collaborative and p
 
 You can easily draw parallels between both the processes of agile software development and serving the apple together. Requirements analysis can be mapped to washing the apple.
 
-Similarly, software design and architecture can be linked to cutting the apple. If you don’t cut the apple correctly, it will be difficult to get well-shaped dices and so forth. The same goes for software development.
+Similarly, software design and architecture can be linked to cutting the apple. If you don’t cut the apple correctly, it will be difficult to get well-shaped dice and so forth. The same goes for software development.
 
-Even serving the apple can be associated with deploying the software. In agile will you deploy and release software early providing time and scope for feedback.
+Even serving the apple can be associated with deploying the software. In agile, you will deploy and release software early providing time and scope for feedback.
 
 Agile software development might not be the best methodology for all types of software development. In my experience, it is well-suited for the development of web applications at least.
 
