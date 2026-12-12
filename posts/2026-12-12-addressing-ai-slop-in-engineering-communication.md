@@ -7,10 +7,10 @@ tags:
 - Software Engineering
 - AI
 - Gen AI
-cover: "/images/fighting-ai-slop-in-engineering-communication/01fighting-ai-slop-in-engineering-communication.jpg"
+cover: "/images/addressing-ai-slop-in-engineering-communication/01addressing-ai-slop-in-engineering-communication.jpg"
 pagetitle: "Respecting the limited human attention: Addressing AI slop in engineering communication"
 description: "AI made writing long docs effortless, but human attention is still limited. Learn how to fight AI slop in engineering communication across PRDs, RFCs, PRs, and Slack."
-keywords: engineering communication in the ai era, ai slop in software engineering, fighting ai slop, limited human attention, async engineering communication, technical writing with ai
+keywords: engineering communication in the ai era, ai slop in software engineering, addressing ai slop, limited human attention, async engineering communication, technical writing with ai
 ---
 Think of good engineering communication like a blueprint: "Detailed enough to build the house, clean enough to read at a glance". Lately, many engineering docs feel less like blueprints and more like walls of text. Everyone talks about AI code slop, yet AI communication slop is quietly slowing teams down just as much. Writing became almost free, while human attention stayed strictly limited. In this post, we look at where AI communication slop creeps in and how to protect your teammates' time. Let’s get started!
 
