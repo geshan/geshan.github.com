@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "How to query and index JSONB in Postgres with practical examples"
-date: 2026-12-14T07:45:00.000+11:00
+date: 2026-12-14T22:45:00.000+11:00
 comments: true
 tags:
 - Postgres
