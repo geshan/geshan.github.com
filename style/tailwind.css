@@ -525,19 +525,26 @@
   .entry-content > div > img {
     border-radius: 50%;
   }
-  .entry-content > table {
-    display: block;
+  .entry-content .table-wrapper {
     overflow-x: auto;
-    white-space: nowrap;
-    margin: 1em 0;
+    max-inline-size: 100%;
+    margin: 1.5rem 0;
     -webkit-overflow-scrolling: touch;
   }
-  .entry-content > table thead,
-  .entry-content > table tbody,
-  .entry-content > table tr {
-    display: table;
+  .entry-content .table-wrapper > table,
+  .entry-content > table {
     width: 100%;
-    table-layout: auto;
+    border-collapse: collapse;
+    font-size: 18px;
+  }
+  .entry-content table th,
+  .entry-content table td {
+    padding: 10px 14px;
+    vertical-align: top;
+  }
+  .entry-content table thead th {
+    background-color: #f3f6ef;
+    font-weight: 700;
   }
 
   .hentry ul,

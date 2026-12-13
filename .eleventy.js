@@ -222,6 +222,16 @@ module.exports = async function (eleventyConfig) {
       symbol: "#",
     }),
   });
+  const defaultTableOpen =
+    markdownLibrary.renderer.rules.table_open ||
+    ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
+  const defaultTableClose =
+    markdownLibrary.renderer.rules.table_close ||
+    ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
+  markdownLibrary.renderer.rules.table_open = (tokens, idx, options, env, self) =>
+    `<div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable table">${defaultTableOpen(tokens, idx, options, env, self)}`;
+  markdownLibrary.renderer.rules.table_close = (tokens, idx, options, env, self) =>
+    `${defaultTableClose(tokens, idx, options, env, self)}</div>`;
   eleventyConfig.setLibrary("md", markdownLibrary);
 
   // Browsersync Overrides
