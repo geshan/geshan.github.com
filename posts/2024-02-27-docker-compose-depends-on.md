@@ -160,7 +160,7 @@ volumes:
     driver: local
 ```
 
-In this example, similar to the one above, you have two services: `db` and `api`. The `db` service uses the official PostgreSQL 14.1 Alpine image and exposes port `5432`. It also defines environment variables for the database user, password, and database name. The `api` service represents your Node.js application, which depends on the `db` service. This dependency is specified using the `depends_on` option. 
+In this example, similar to the one above, you have two services: `db` and `api`. The `db` service uses the official PostgreSQL 14.1 Alpine image and exposes port `5432`. It also defines environment variables for the database user, password, and database name (to move credentials into a `.env` file, see [Docker Compose environment variables](/blog/2023/08/docker-compose-environment-variables/)). The `api` service represents your Node.js application, which depends on the `db` service. This dependency is specified using the `depends_on` option. 
 
 The Node.js app specifies that it depends on the `db` service. The additional condition on the `depends_on` option you have specified is that the dependent service must be healthy (`service_healthy`). This has been highlighted in the above code. This ensures that the `api` service starts only after the `db` service is healthy (ready to receive connections).
 
