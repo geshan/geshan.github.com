@@ -139,7 +139,7 @@ Among them `db` is the first service; this service defines a Postgres database c
 
 * `image`: `postgres:14.1-alpine` - This specifies the Docker image to use, which is the official Postgres image with version 14.1 and the Alpine Linux base.
 * `restart`: always - Ensures the database container restarts automatically if it crashes or the system reboots.
-* `environment` - Sets environment variables for the container:
+* `environment` - Sets environment variables for the container (see [Docker Compose environment variables and .env files](/blog/2023/08/docker-compose-environment-variables/) for substitution and precedence):
     * `POSTGRES_USER=postgres` & `POSTGRES_PASSWORD=postgres` - Credentials for accessing the database. (Note: Consider using environment secrets management in production for better security).
 * `ports` - Maps the container's port 5432 (default Postgres port) to the host machine's port 5432. This allows you to connect to the database from the host using `localhost:5432`.
 * `volumes` - Defines persistent storage for the database:

@@ -221,7 +221,7 @@ If you open `http://localhost:8089`, you will see a similar output of the modifi
 
 <img class="center" loading="lazy" src="/images/nginx-docker-compose/05summrzer-api.jpg" title="Summarzer API running with Nginx and Docker compose with reverse proxy to a Node.js app" alt="Summarzer API running with Nginx and Docker compose with reverse proxy to a Node.js app">
 
-There you have it: you have successfully run two examples with Nginx and Docker Compose. The first one with Nginx only serves static files, and the second one with Nginx serves both static files and acts as a reverse proxy for a simple Node.js app.
+There you have it: you have successfully run two examples with Nginx and Docker Compose. The first one with Nginx only serves static files, and the second one with Nginx serves both static files and acts as a reverse proxy for a simple Node.js app. If you want to make ports or `NODE_ENV` configurable across environments without hardcoding them in `compose.yaml`, check out [Docker Compose environment variables](/blog/2023/08/docker-compose-environment-variables/).
 
 ### Conclusion
 
