@@ -1,7 +1,8 @@
 ---
 layout: post
-title: A beginner’s guide to using TypeScript Record Type with examples
+title: "TypeScript Record Type: Practical Examples, Lookup Safety, and Trade-Offs"
 date: 2022-12-20T22:47:55.000+11:00
+lastModified: 2026-12-15T11:30:00.000+11:00
 comments: true
 tags:
 - Typescript
@@ -9,123 +10,145 @@ tags:
 - Javascript
 - Web Development
 cover: "/images/typescript-record/01typescript-record.jpg"
-pagetitle: A beginner’s guide to using TypeScript Record Type with examples
-description: In this tutorial, learn how to use TypeScript Record Utility Type with a couple of examples and how it converts to JavaScript.
-keywords: typescript record, record typescript, typescript record type
-
+pagetitle: "TypeScript Record Type: Practical Examples, Lookup Safety, and Trade-Offs"
+description: "Learn how to use TypeScript Record<K, V> in production: union-key enforcement, safe key lookups with noUncheckedIndexedAccess and Partial, Record vs index signatures vs Map, and typed Object.entries iteration."
+keywords: typescript record, record typescript, typescript record type, typescript record get value by key, typescript record example
 ---
-The TypeScript Record type is a utility type that can be used as a structured dictionary. You can construct a new Type with the allowed Keys and value types. In this post, you will learn how to use the TypeScript record type to represent some data and how it translates to compiled JavaScript. Let’s get going!
+The TypeScript `Record<K, V>` utility type lets you define a strongly typed key-value object without falling back to `any`. When used with union keys, it guarantees at compile time that every expected key is present and every value matches the right shape. In this guide, you will learn how `Record<K, V>` works in real TypeScript codebases, how to read values safely by key, when to choose `Record` over index signatures or `Map`, and how to iterate over records without losing key types. Let's get going!
 
 <!-- more -->
 
-<img class="center" loading="lazy" src="/images/typescript-record/01typescript-record.jpg" title="TypeScript Record Type illustrated with a music Record player" alt="TypeScript Record Type illustrated with a music Record player">
+<img class="center" loading="lazy" src="/images/typescript-record/01typescript-record.jpg" title="TypeScript Record Type: Practical Examples, Lookup Safety, and Trade-Offs" alt="TypeScript Record Type illustrated with a music Record player">
 
 ## Table of contents
 
-* [What is the Record type in TypeScript](#what-is-the-record-type-in-typescript)
-* [Example of Quotes](#example-of-quotes)
-    * [TypeScript Record in JavaScript](#typescript-record-in-javascript)
-* [Conclusion](#conclusion)
+- [Syntax and union-key enforcement](#syntax-and-union-key-enforcement)
+  - [Basic Record example](#basic-record-example)
+  - [Enforcing union keys with a Quotes lookup table](#enforcing-union-keys-with-a-quotes-lookup-table)
+- [Reading values safely by key](#reading-values-safely-by-key)
+  - [The hidden undefined bug with string keys](#the-hidden-undefined-bug-with-string-keys)
+  - [Enable noUncheckedIndexedAccess](#enable-nouncheckedindexedaccess)
+  - [Use Partial with Record for sparse maps](#use-partial-with-record-for-sparse-maps)
+- [Record vs index signatures vs Map](#record-vs-index-signatures-vs-map)
+- [Iterating over a Record cleanly](#iterating-over-a-record-cleanly)
+- [TypeScript Record in JavaScript](#typescript-record-in-javascript)
+- [Conclusion](#conclusion)
 
-## What is the Record type in TypeScript
+## Syntax and union-key enforcement
 
-TypeScript has some handy [utility types](https://www.typescriptlang.org/docs/handbook/utility-types.html) to facilitate common type transformations that are available globally. Among them, Record Type is also a utility type which is officially defined as:
+TypeScript ships with globally available [utility types](https://www.typescriptlang.org/docs/handbook/utility-types.html) for common type transformations. Under the hood, `Record` is a single mapped type:
 
->  Constructs an object type whose property keys are Keys and whose property values are Type. This utility can be used to map the properties of a type to another type.
+```ts
+type Record<K extends keyof any, T> = {
+  [P in K]: T;
+};
+```
 
-It is not easy to understand and the cat example used in the official docs is also not very useful. In simple words, the Record type is a type available in TypeScript that can ensure consistency in implementing a dictionary (key-value pairs) with fixed values/type for Keys and a defined type for the values. Another feature the Record type provides is keys have to be unique. 
+Here, `keyof any` resolves to `string | number | symbol` (the valid JavaScript object key types, also aliased as `PropertyKey`), and `T` is the value type for every key in `K`.
 
-Before you proceed with the example code, you should have Node.js running and some prior knowledge of Node.js, NPM, and TypeScript. Below is a quick example of the TypeScript Record Utility type:
+In practice, `Record<K, V>` does two different jobs depending on what you pass as `K`:
 
-```js
-const record:Record<number, string> = {
+1. **Broad key type** (`Record<string, V>` or `Record<number, V>`): Acts as an open dictionary where any string or number key is allowed and all values share type `V`.
+2. **Finite union or enum key type** (`Record<'a' | 'b', V>`): Acts as an exhaustive map where the TypeScript compiler requires every key in the union to exist and rejects any unknown or duplicate key.
+
+### Basic Record example
+
+Here is a minimal example (`src/simple-record.ts`) using `Record<number, string>`:
+
+```ts
+const record: Record<number, string> = {
   1: 'first',
   2: 'second',
-  //1: 'another a as key is not allowed'
-  //a: 'not allowed type'
+  // 1: 'duplicate key is a compile error'
+  // a: 'string key is not allowed when K is number'
 };
 
-console.log(`first in the record : ${record[1]}`);
+console.log(`first in the record: ${record[1]}`);
 ```
 
-The file can be named `simple-record.ts` in your `src` folder. I am using Node.js 18 with a quick TypeScript set up as detailed in this post about [Node.js and TypeScript](https://blog.appsignal.com/2022/01/19/how-to-set-up-a-nodejs-project-with-typescript.html). The code is simple, you define a constant called `record` of type `Record`. This type can have any number as the key and the value must be a string. It is represented below with the data pairs of `1: ‘first’` and so on, where a key is a number and the value is a string. As `record` is an object the value for the index `1` is printed with console.log.
+If you repeat key `1`, the compiler fails with `An object literal cannot have multiple properties with the same name`. If you add a string key like `a`, TypeScript rejects it because `K` is `number`.
 
-A couple of important properties of a Record type are: it will not allow the same key more than once. So if you define the key `1` again the TypeScript compiler will throw a relevant error. Similarly, if you define a string for the key where the key is expected to be a number it will also show an error. 
-
-You can run the above file with the command `npx ts-node src/simple-record.ts` given TypeScript is set up properly and it will show:
+Running the file with Node.js (or `npx ts-node src/simple-record.ts`) outputs:
 
 ```bash
-first in the record : first
+first in the record: first
 ```
 
-In the next section, you will see another example that is closer to a real-life data structure. 
+### Enforcing union keys with a Quotes lookup table
 
-## Example of Quotes
+Where `Record<K, V>` pays off most in production is pairing it with a [union type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types) or a [TypeScript enum](/blog/2024/01/typescript-enum/). Suppose you load quotes (similar to the database table in the [Node.js PostgreSQL tutorial](/blog/2021/01/nodejs-postgresql-tutorial/)) or maintain a fixed set of IDs or statuses that must all be mapped:
 
-Let’s analyze the TypeScript record type more with an example closer to a real-life data structure. In this example imagine you have queried some Quotes from a database table that has id, quote, and author as seen in the [Node.js PostgreSQL](/blog/2021/01/nodejs-postgresql-tutorial/) post. The Ids are unique and you want to represent the quotes in a structure to easily find by a given Id. The Quotes data can be easily illustrated as:
-
-```js
+```ts
 type Quote = {
-  quote: string,
-  author: string
-}
+  quote: string;
+  author: string;
+};
 
-type id = 1 | 2 | 3 | 4 | 5;
+type QuoteId = 1 | 2 | 3 | 4 | 5;
 
-type QuotesList = Record<id, Quote>;
-```
+type QuotesList = Record<QuoteId, Quote>;
 
-Here you have defined a new type `Quote` that has the `quote` and `author` attributes, both are of type string. Next, you define a type id which can be a number between 1 to 5 using [Union Type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types). After that, you define a type called `QuotesList` that is a Record type that can have the Keys as the id type so between numbers 1 to 5. The Quotes list can have values associated with each Key as the `Quote` type which forms a structured dictionary with set types and where the Key cannot be repeated.
-
-Below is some data represented in the above types:
-
-```js
-const quotes:QuotesList = {
+const quotes: QuotesList = {
   1: {
     quote: 'There are only two kinds of languages: the ones people complain about and the ones nobody uses.',
-    author: 'Bjarne Stroustrup'
+    author: 'Bjarne Stroustrup',
   },
   2: {
     quote: 'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.',
-    author: 'Martin Fowler'
+    author: 'Martin Fowler',
   },
   3: {
     quote: 'First, solve the problem. Then, write the code.',
-    author: 'John Johnson'
-    },
+    author: 'John Johnson',
+  },
   4: {
     quote: 'Java is to JavaScript what car is to Carpet.',
-    author: 'Chris Heilmann'
-    },
+    author: 'Chris Heilmann',
+  },
   5: {
     quote: 'Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.',
-    author: 'John Woods'
-    },  
-  // 5: { //will show a syntax error - An object literal cannot have multiple properties with the same name.ts(1117)
+    author: 'John Woods',
+  },
+  // 5: { // error ts(1117): An object literal cannot have multiple properties with the same name.
   //   quote: 'Truth can only be found in one place: the code.',
-  //   author: 'Robert C. Martin'
-  // }
-  
-  // 6: { // error - Object literal may only specify known properties, and '6' does not exist in type 'QuotesList'.ts(2322)
+  //   author: 'Robert C. Martin',
+  // },
+  // 6: { // error ts(2322): Object literal may only specify known properties, and '6' does not exist in type 'QuotesList'.
   //   quote: 'SQL, Lisp, and Haskell are the only programming languages that I’ve seen where one spends more time thinking than typing.',
-  //   author: 'Philip Greenspun'
-  // }
-}
+  //   author: 'Philip Greenspun',
+  // },
+};
 
-if (3 in quotes) {
-  console.log(`quotes: `, quotes[3]);
-}
+console.log('quote 3:', quotes[3]);
 ```
 
-The data is put in a constant called `quotes` of the above-defined type `QuotesList`. This data can be transformed from a query that pulls in the quotes from one or more database tables. Something to take note of here is, as the `quotes` constant is still an object the `in` operator can be used easily for the console log part. Given the TypeScript Record type works a bit like a hash table the [time complexity](https://www.freecodecamp.org/news/big-o-cheat-sheet-time-complexity-chart/) is O(1) which is always constant even if the object size grows.
+Because `QuoteId` is the union `1 | 2 | 3 | 4 | 5`, TypeScript enforces exhaustiveness:
 
-Another important thing is the commented parts that remind you that the same key `5` cannot be reused and a key `6` outside of the allowed Keys will also throw an error. You can run this full example as seen in this [file](https://github.com/geshan/typescript-record/blob/master/src/typescript-record.ts) named `typescript-record.ts` with:
+- Omitting key `4` causes a compile error (`Property '4' is missing in type ...`).
+- Adding key `6` causes an excess property error (`ts(2322)`).
+- Looking up `quotes[3]` is an `O(1)` hash-table property lookup and is guaranteed to return a `Quote`.
+
+This same pattern shines for mapping domain states, such as HTTP status labels, role permissions, or billing plan limits:
+
+```ts
+type Plan = 'free' | 'pro' | 'enterprise';
+
+const rateLimitPerMinute: Record<Plan, number> = {
+  free: 60,
+  pro: 600,
+  enterprise: 5000,
+};
+```
+
+If someone later adds `'team'` to the `Plan` union, every `Record<Plan, ...>` lookup table in your codebase immediately surfaces a compile error until `'team'` is handled.
+
+You can run the full Quotes example from this [GitHub repository](https://github.com/geshan/typescript-record) (see [`src/typescript-record.ts`](https://github.com/geshan/typescript-record/blob/master/src/typescript-record.ts)):
 
 ```bash
 npx ts-node src/typescript-record.ts
 ```
 
-It will give the following output with the console.log included at the end of the file:
+It prints:
 
 ```bash
 quotes:  {
@@ -134,55 +157,218 @@ quotes:  {
 }
 ```
 
-You can view both code examples with TypeScript set up and running in this [GitHub repository](https://github.com/geshan/typescript-record). You can fork/clone the repository and explore the code examples on your own. If you use a method, you can try out the [TypeScript optional parameters](/blog/2022/06/typescript-optional-parameters/) to pass in parameters that are not compulsory.
+## Reading values safely by key
 
-TypeScript always needs to be compiled to JavaScript to execute, in the next section you will find out what TypeScript Record gets compiled to when converted to JavaScript/ES6. 
+A common question is how to get a value by key from a TypeScript `Record` without risking runtime crashes. The safety depends entirely on whether `K` is a closed union or an open `string`/`number` type.
 
-### TypeScript Record in JavaScript
+### The hidden undefined bug with string keys
 
-If you look at the compiled JavaScript (which can be done by running `npx tsc`), you will see that the code looks like the below:
+When `K` is `string` (or `number`), TypeScript's default compiler settings assume every possible string key exists in the object:
+
+```ts
+type User = {
+  id: string;
+  email: string;
+};
+
+const usersById: Record<string, User> = {
+  u1: { id: 'u1', email: 'alice@example.com' },
+};
+
+// Default tsconfig: TypeScript infers `user` as `User`, NOT `User | undefined`!
+const user = usersById['does-not-exist'];
+
+// Compiles cleanly, then throws TypeError at runtime:
+// Cannot read properties of undefined (reading 'email')
+console.log(user.email);
+```
+
+This is one of the most frequent sources of `undefined` crashes in TypeScript codebases. Even though `usersById` only has one entry, indexing with an arbitrary string tells the compiler to return `User`.
+
+### Enable noUncheckedIndexedAccess
+
+The cleanest project-wide fix is enabling `noUncheckedIndexedAccess` in `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  }
+}
+```
+
+With `noUncheckedIndexedAccess` turned on, reading any dynamic key from `Record<string, User>` returns `User | undefined`. TypeScript now forces you to handle the missing-key case before touching properties:
+
+```ts
+function getUserEmail(users: Record<string, User>, id: string): string {
+  const user = users[id];
+  if (!user) {
+    return 'unknown@example.com';
+  }
+
+  return user.email;
+}
+```
+
+Notice that finite union records are unaffected by this flag when you index with a member of the union. For `rateLimitPerMinute: Record<Plan, number>`, `rateLimitPerMinute['pro']` still has type `number` because the compiler already proved `'pro'` is present.
+
+### Use Partial with Record for sparse maps
+
+Sometimes you have a known union of keys, like feature flags or locale overrides, where only a subset of keys will be populated at runtime. In that case, wrap `Record` in `Partial`:
+
+```ts
+type FeatureFlag = 'darkMode' | 'betaSearch' | 'newCheckout';
+
+const tenantOverrides: Partial<Record<FeatureFlag, boolean>> = {
+  darkMode: true,
+};
+
+function isFlagEnabled(
+  overrides: Partial<Record<FeatureFlag, boolean>>,
+  flag: FeatureFlag,
+  fallback = false
+): boolean {
+  return overrides[flag] ?? fallback;
+}
+
+console.log(isFlagEnabled(tenantOverrides, 'darkMode'));    // true
+console.log(isFlagEnabled(tenantOverrides, 'betaSearch'));  // false
+```
+
+`Partial<Record<FeatureFlag, boolean>>` gives you both benefits at once:
+
+- Only valid `FeatureFlag` keys are allowed (typos fail at compile time).
+- Every key lookup returns `boolean | undefined`, so callers must handle missing keys (using nullish coalescing `??` or an explicit guard), even if `noUncheckedIndexedAccess` is disabled.
+
+When keys come from external input (such as query strings or parsed JSON), avoid the `in` operator for membership checks because `'toString' in obj` evaluates to `true` via `Object.prototype`. Use `Object.hasOwn(obj, key)` instead:
+
+```ts
+function getSafeUser(users: Record<string, User>, id: string): User | undefined {
+  if (!Object.hasOwn(users, id)) {
+    return undefined;
+  }
+
+  return users[id];
+}
+```
+
+If your lookup function also accepts optional fallback arguments, see [TypeScript optional parameters](/blog/2022/06/typescript-optional-parameters/) for clean parameter typing.
+
+## Record vs index signatures vs Map
+
+Engineers often ask whether to reach for `Record<K, V>`, an index signature `{ [key: string]: V }`, or JavaScript's built-in `Map<K, V>`. Each solves a slightly different problem:
+
+| Aspect | `Record<K, V>` | Index signature `{ [id: string]: V }` | `Map<K, V>` |
+| :--- | :--- | :--- | :--- |
+| Key types allowed | `string`, `number`, `symbol`, or literal unions / enums | `string`, `number`, `symbol`, or template literal strings (not finite unions directly) | Any type (strings, numbers, objects, functions) |
+| Exhaustive union checks | Yes | No | No |
+| Missing-key return type | `V` by default (`V \| undefined` with `noUncheckedIndexedAccess` or `Partial`) | `V` by default (`V \| undefined` with `noUncheckedIndexedAccess`) | Always `V \| undefined` via `.get(key)` |
+| Prototype key collisions (`__proto__`, `constructor`) | Possible unless created with `Object.create(null)` | Possible unless created with `Object.create(null)` | Immune |
+| JSON serialization | Direct (`JSON.stringify`) | Direct (`JSON.stringify`) | Requires conversion (`Object.fromEntries(map)`) |
+| Frequent dynamic add/delete and `.size` | Plain object overhead; `Object.keys(obj).length` | Plain object overhead; `Object.keys(obj).length` | Built-in `.size`, `.delete()`, and guaranteed insertion order |
+
+**Quick rules of thumb:**
+
+- **Use `Record<K, V>`** when keys come from a fixed union or enum (for compile-time exhaustiveness), or as concise shorthand for `Record<string, V>` in DTOs and JSON payloads.
+- **Use an index signature** when you want a self-documenting key name (such as `{ [userId: string]: User }`), when you need known named properties alongside dynamic keys, or for recursive object types where `Record` triggers a circular reference error:
+
+```ts
+// Index signature documents the key meaning and supports recursion
+type JsonObject = {
+  [property: string]: string | number | boolean | null | JsonObject | JsonObject[];
+};
+```
+
+- **Use `Map<K, V>`** for runtime caches, counters, or lookups built from untrusted user keys. `.get(key)` always returns `V | undefined`, keys never collide with `Object.prototype`, and `.size` is `O(1)`.
+
+## Iterating over a Record cleanly
+
+Iterating over a union-keyed `Record` is a classic TypeScript friction point. Look at what happens when you call `Object.entries()` on a `Record<Plan, number>`:
+
+```ts
+type Plan = 'free' | 'pro' | 'enterprise';
+
+const rateLimitPerMinute: Record<Plan, number> = {
+  free: 60,
+  pro: 600,
+  enterprise: 5000,
+};
+
+// Inferred type: [string, number][] (NOT [Plan, number][])
+const entries = Object.entries(rateLimitPerMinute);
+```
+
+TypeScript widens the keys to `string` intentionally. Because TypeScript uses structural typing, a function accepting `Record<Plan, number>` could legally receive an object with extra properties at runtime, so `Object.keys` and `Object.entries` refuse to promise that only `Plan` keys exist.
+
+Here are the three cleanest ways to iterate depending on what you need:
+
+1. **If you only need values**, use `Object.values(rateLimitPerMinute)`. TypeScript preserves the value type (`number[]`) without any cast.
+2. **If your keys are already `string`** (`Record<string, User>`), `Object.entries(users)` gives `[string, User][]`, which is already exact.
+3. **If you control the union-keyed object and need typed `[K, V]` pairs**, isolate the assertion in a small reusable helper instead of scattering `as Plan` [type casts](/blog/2023/08/typescript-cast/) across your codebase:
+
+```ts
+function typedEntries<K extends PropertyKey, V>(
+  record: Record<K, V>
+): [K, V][] {
+  return Object.entries(record) as [K, V][];
+}
+
+for (const [plan, limit] of typedEntries(rateLimitPerMinute)) {
+  // `plan` is inferred as `Plan`, `limit` is inferred as `number`
+  console.log(`${plan}: ${limit} req/min`);
+}
+```
+
+Use `typedEntries` only on records you created and own (such as config maps or static lookup tables). For untrusted JSON coming over the network, keep the `string` key type from `Object.entries` and validate keys at runtime.
+
+If the record is a `Partial<Record<K, V>>`, type the helper parameter as `Partial<Record<K, V>>` and return `[K, V | undefined][]` (or filter out `undefined` values before returning `[K, V][]`).
+
+## TypeScript Record in JavaScript
+
+JavaScript itself does not have a native `Record` type. `Record<K, V>` exists only in TypeScript's type system to check your code at compile time, and the compiler strips it away when emitting JavaScript.
+
+When you compile the Quotes example with `npx tsc`, the emitted JavaScript is just a plain object literal:
 
 ```js
 "use strict";
 const quotes = {
-    1: {
-        quote: 'There are only two kinds of languages: the ones people complain about and the ones nobody uses.',
-        author: 'Bjarne Stroustrup'
-    },
-    2: {
-        quote: 'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.',
-        author: 'Martin Fowler'
-    },
-    3: {
-        quote: 'First, solve the problem. Then, write the code.',
-        author: 'John Johnson'
-    },
-    4: {
-        quote: 'Java is to JavaScript what car is to Carpet.',
-        author: 'Chris Heilmann'
-    },
-    5: {
-        quote: 'Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.',
-        author: 'John Woods'
-    },
-    // 5: { //will show a syntax error - An object literal cannot have multiple properties with the same name.ts(1117)
-    //   quote: 'Truth can only be found in one place: the code.',
-    //   author: 'Robert C. Martin'
-    // }
-    // 6: { // error - Object literal may only specify known properties, and '6' does not exist in type 'QuotesList'.ts(2322)
-    //   quote: 'SQL, Lisp, and Haskell are the only programming languages that I’ve seen where one spends more time thinking than typing.',
-    //   author: 'Philip Greenspun'
-    // }
+  1: {
+    quote: 'There are only two kinds of languages: the ones people complain about and the ones nobody uses.',
+    author: 'Bjarne Stroustrup',
+  },
+  2: {
+    quote: 'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.',
+    author: 'Martin Fowler',
+  },
+  3: {
+    quote: 'First, solve the problem. Then, write the code.',
+    author: 'John Johnson',
+  },
+  4: {
+    quote: 'Java is to JavaScript what car is to Carpet.',
+    author: 'Chris Heilmann',
+  },
+  5: {
+    quote: 'Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.',
+    author: 'John Woods',
+  },
 };
-if (3 in quotes) {
-    console.log(`quotes: `, quotes[3]);
-}
+
+console.log('quote 3:', quotes[3]);
 ```
 
-In JavaScript, unlike TypeScript, there are no custom types except Object. So the Record Type is converted to a regular JavaScript object as seen above. Thereby, the custom type is available while writing TypeScript, but it is not used when executing the code as JavaScript similar to many other TypeScript features.
+Because `Record<K, V>` disappears at runtime, it adds zero runtime overhead, and it also provides zero runtime validation. If data crosses a network boundary (for example, an API response fetched with [Axios and TypeScript](/blog/2023/11/axios-typescript/)), validate it at runtime before trusting it as a `Record`.
 
 ## Conclusion
 
-In this post, you learned about what the TypeScript Record utility type is. Then you saw a small and simple example of using TypeScript Record. After that, you wrote a longer complex example using TypeScript Record utility types to represent some Quotes. 
+The TypeScript `Record<K, V>` utility type is more than a shorthand for key-value objects. Paired with literal unions or enums, it gives you compile-time exhaustiveness checks that catch missing cases before code ships.
 
-Finally, you looked at how the TypeScript Record type is compiled into a regular JavaScript object by the TypeScript compiler to produce executable JavaScript. I hope you learned more about TypeScript Record type and will use it when needed in your projects.
+To use `Record` safely in production:
+
+- Prefer finite union keys (`Record<Plan, number>`) when the key set is known ahead of time.
+- Turn on `noUncheckedIndexedAccess` (or use `Partial<Record<K, V>>`) so missing-key lookups cannot slip past the compiler as `undefined`.
+- Reach for `Map<K, V>` instead of `Record<string, V>` when keys are dynamic, untrusted, or non-string.
+- Keep `Object.entries` assertions localized in a small helper for records you own, and remember that `Record` compiles to a plain JavaScript object with no runtime checks.
+
+Keep coding!

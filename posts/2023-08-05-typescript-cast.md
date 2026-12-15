@@ -184,7 +184,7 @@ While type casting is a powerful tool, it should be used with caution to avoid p
 * Type Guarding: Whenever possible, use type guards to narrow down the type of a value before resorting to type casting. Type guards enhance code safety and reduce the risk of errors.
 * Compiler Warnings: Be mindful of the TypeScript compiler warnings related to type casting. These warnings can help catch potential issues early on and improve code quality.
 
-Every tool comes with its own pros and cons and it applies to Type casting as well. Know the tradeoffs and don’t overuse type casting to the point that the whole Type system of TypeScript can feel dysfunctional. Use it optimally and in the right ways.
+Every tool comes with its own pros and cons and it applies to Type casting as well. Know the tradeoffs and don’t overuse type casting to the point that the whole Type system of TypeScript can feel dysfunctional. If you often reach for `as` casts when iterating over key-value objects with `Object.entries`, see the [TypeScript Record guide](/blog/2022/12/typescript-record/) for safer lookup and iteration patterns. Use it optimally and in the right ways.
 
 ## Conclusion
 
