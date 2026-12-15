@@ -145,7 +145,7 @@ There are a couple of extra spaces when only the first name and last name are pr
 
 ## Conclusion
 
-In this useful guide, we saw how to use optional parameters in a TypeScript function with a simple yet practical example.
+In this useful guide, we saw how to use optional parameters in a TypeScript function with a simple yet practical example. When your functions accept structured key-value lookup tables alongside optional parameters, you can pair them with the [TypeScript Record type](/blog/2022/12/typescript-record/).
 
 > I hope it has helped you unravel how optional and default parameters work in TypeScript. 
 

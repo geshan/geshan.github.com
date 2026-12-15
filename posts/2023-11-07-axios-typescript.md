@@ -165,7 +165,7 @@ Most things are similar to the above example. The main difference is in the line
     const response: AxiosResponse = await client.post(`/post`, data , config);
 ```
 
-An HTTP POST call is made here and the data with a message of `Hello World!` is passed to the HTTP Bin API. The third parameter is the config which is adding a header with accept JSON. The output of the above code when run with `npx ts-node src/post.ts` looks like the below:
+An HTTP POST call is made here and the data with a message of `Hello World!` is passed to the HTTP Bin API. The third parameter is the config which is adding a header with accept JSON. When working with dynamic JSON request payloads, headers, or key-value API response maps, you can type them cleanly using the [TypeScript Record type](/blog/2022/12/typescript-record/). The output of the above code when run with `npx ts-node src/post.ts` looks like the below:
 
 ```bash
 200 

@@ -139,7 +139,7 @@ enum OrderStatus {
 }
 ```
 
-This approach can be beneficial when you want more descriptive values or use the enum values as keys in an object.
+This approach can be beneficial when you want more descriptive values or use the enum values as keys in an object. Pairing string enums with the [TypeScript Record type](/blog/2022/12/typescript-record/) ensures every enum member is mapped to a value at compile time.
 
 Next, you will learn about more concepts related to TypeScript enums like heterogeneous enums and extracting object types of Enums.
 
