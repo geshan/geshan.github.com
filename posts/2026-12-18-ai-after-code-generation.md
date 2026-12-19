@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Using AI after code is generated for QA, Code review and production observability"
-date: 2026-12-18T08:15:00.000+11:00
+title: "Using AI after code is generated for QA, code review and production observability"
+date: 2026-12-18T22:17:00.000+11:00
 comments: true
 tags:
 - Software Engineering
@@ -9,11 +9,11 @@ tags:
 - Gen AI
 - devops
 cover: "/images/ai-after-code-generation/01ai-after-code-generation.jpg"
-pagetitle: "Using AI after code is generated for QA, Code review and production observability"
+pagetitle: "Using AI after code is generated for QA, code review and production observability"
 description: "Most teams do not leverage AI after code generation to a high degree. Learn how to use AI for first-pass code review, automated QA, and production observability with feature flags."
 keywords: ai after code generation, ai automated code review, ai automated qa testing, ai post deployment verification, ai log monitoring observability, qure tests, feature flags ai deployments
 ---
-Most teams do not leverage AI after code generation to a high degree. They invest heavily in coding agents to write code faster, then hand the resulting pull requests to the same manual review, QA, and deployment checks built for human speed. In this post, we look at how to use AI after code is generated—for first-pass code review, automated QA and verification, and post-deployment log and observability checks, with feature flags as your safety net. Let’s get started!
+Most teams do not leverage AI much after code generation. They invest heavily in coding agents to ~write~ generate code faster, then test the changes manually at human speed. In this post, we will explore ways to use AI after code is generated for first-pass code review, automated QA and verification, and post-deployment log and observability checks, with feature flags as your safety net. Let’s get started!
 
 <!-- more -->
 
@@ -36,11 +36,15 @@ Code generation is now the easy part of the software development lifecycle. As I
 
 > If code is generated at AI speed, QA, verification, and production observation should also be AI-aided.
 
-Otherwise, you create an unsustainable mismatch: agents open large pull requests in minutes while humans spend hours reviewing diffs, clicking through staging environments by hand, and scanning dashboards after every deploy. Putting AI to work across the second half of the delivery pipeline—**Review → Verify → Deploy Safely → Observe**—is where teams see a bigger return on investment than squeezing another 10% out of code generation.
+Otherwise, you create an unsustainable mismatch: agents open large pull requests in minutes while humans spend hours reviewing diffs, clicking through staging environments by hand, and scanning dashboards after every deploy. Putting AI to work across the second half of the delivery pipeline **Review → Verify → Deploy Safely → Observe** is where teams can see a bigger return on investment than squeezing another 10% out of code generation.
+
+A feature reaches the customer when it is deployed and released to production, now when the PR is open and ready to review.
 
 ## First-pass automated AI code review
 
 Before a teammate reads line one of a pull request, an AI reviewer should handle the first pass. Tools like CodeRabbit, or running Codex or Claude Code in CI with repository-specific review skills, can scan every diff automatically.
+
+> AI code review now is like the linting, and verfying unit tests are passing 2 years ago.
 
 A good first-pass AI review focuses on mechanical and high-risk checks:
 
@@ -52,6 +56,8 @@ The key is keeping feedback high-signal. Just as teams need to fight [AI slop in
 
 > Let AI clear the mechanical noise on the first pass so human reviewers can spend their limited context window on architecture, domain correctness, and long-term maintainability.
 
+AI code review still does not catch things humans can at times notice. Like a API being called too many times on a page load. Having large pull requests do not help with the scenario, that is where concepts like [small changes](https://lethain.com/small-changes/) can help.  
+
 ## Automated QA and verification harnesses
 
 Passing unit tests is no longer enough proof that an AI-generated feature actually works. Coding agents can write 40 green unit tests that mock away the exact integration bug waiting to break in the browser.
@@ -59,9 +65,12 @@ Passing unit tests is no longer enough proof that an AI-generated feature actual
 That is why automated, end-to-end verification in a running app is becoming essential:
 
 * **Browser QA agents:** Skills like [Browser Agent](https://github.com/vercel-labs/agent-browser) or Claude in Chrome let an agent open your preview or staging environment, click through real user journeys, inspect console and network errors, and verify UI state before a human even looks at the PR. I saw this firsthand when a QA worker verified rendered pages automatically in [updating NPM dependencies with Antigravity /swarm](/blog/2026/11/google-antigravity-swarm/).
+
 * **Spec-to-browser verification with Qure:** Tools like [Qure](https://quretests.com/) take this a step further. Running as a local plugin inside coding agents like Claude Code, Codex, or Cursor, Qure turns your specs, issues, and chat decisions into browser test scenarios, flags hidden assumptions, and runs checks in parallel across browsers so you can replay failures and ask your agent to fix them. Once a scenario proves valuable, you can promote it straight into your repository's CI test suite using your existing fixtures and helpers.
 
 > Combining deterministic unit and integration suites with AI-driven browser QA catches the bugs that heavily mocked tests quietly miss.
+
+When the test cases get large, using AI to determine which tests are relevant to run can also be helpful. You can possibly use decision models like Jev or [Gemini Decision](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) to decide which tests to run for a given pull request.
 
 ## Post-deployment verification with logs and observability
 
@@ -77,7 +86,7 @@ There is one practical prerequisite: **clean, structured telemetry**. Good [appl
 
 ## Feature flags as the safety net for AI-speed releases
 
-Even with first-pass AI code review, automated browser QA, and AI-assisted observability, production will still surprise you occasionally. That is where [feature flags](/blog/2018/10/deployment-is-not-release/) shine.
+Even with first pass AI code review, automated browser QA, and AI-assisted observability, production will still surprise you occasionally. That is where [feature flags](/blog/2018/10/deployment-is-not-release/) shine.
 
 Decoupling deployment from release pairs naturally with AI-aided post-deployment verification:
 
@@ -85,24 +94,30 @@ Decoupling deployment from release pairs naturally with AI-aided post-deployment
 2. Enable it for internal users or 1% to 5% of live traffic while your AI observability check watches logs and metrics.
 3. If an anomaly surfaces, flip the flag off in seconds instead of waiting on a full rollback pipeline, then expand to 100% once the numbers stay clean.
 
-> Feature flags turn a stressful all-or-nothing deployment into a controlled experiment, giving you [software resilience](/blog/2020/12/software-resilience/) through fast recovery rather than slow release gates.
+> Feature flags turn a stressful all or nothing deployment into a controlled experiment, giving you [software resilience](/blog/2020/12/software-resilience/) through fast recovery rather than slow release gates.
+
+With a lot of changes being deployed feature flags are the safety net you can rely on to not cause chaos.
 
 ## Guardrails to keep humans accountable
 
 Using AI after code is generated does not mean removing humans from production decisions. A few simple guardrails keep automation helpful instead of chaotic:
 
 * **Keep production access read-only by default:** Let observability agents query logs, metrics, and traces freely, while requiring explicit human approval before triggering rollbacks, toggling flags, or mutating infrastructure.
+
 * **Compress alerts and summaries:** Configure review bots and post-deploy checks to output a short pass/fail summary with links to evidence—not ten-paragraph walls of text that cause alert fatigue.
+
 * **Humans stay accountable:** AI can review, test, and monitor, but engineers remain responsible for what ships and runs in production.
 
 ## My experience using AI after code is generated
 
 In my day-to-day workflow, the biggest wins lately have come *after* the code is drafted. For large pull requests, pairing automated first-pass AI code reviews with visual diff skills like `/show-me` makes it much easier to spot risky changes before merging. On the verification side, letting an agent run browser QA via `agent-browser` after dependency upgrades in [Antigravity `/swarm`](/blog/2026/11/google-antigravity-swarm/) saved manual clicking while catching issues early.
 
-The next frontier for most teams—mine included—is wiring observability and logs into that same loop so checking whether a deployment behaved cleanly in production becomes as routine as running tests before a merge.
+The next frontier for most teams is wiring observability and logs into that same loop so checking whether a deployment behaved cleanly in production after a deploy is done.
 
 ## Conclusion
 
-Most teams already get value from AI while writing code, yet leave bigger gains on the table once the pull request is opened. When code is generated at AI speed, your code review, QA verification, and production observability need AI assistance to keep up.
+Most teams already get value from AI while writing code, yet leave bigger gains on the table once the pull request is opened. 
+
+> When code is generated at AI speed, your code review, QA verification, and production observability need AI assistance to keep up.
 
 Start small: add a focused first-pass AI code reviewer, automate browser QA on critical user journeys with tools like `agent-browser` or Qure, connect your logs and metrics to verify changes after shipping to `main/master`, and wrap risky rollouts behind feature flags. Code generation is table stakes; confidence in production is what ships real value. Keep experimenting!
