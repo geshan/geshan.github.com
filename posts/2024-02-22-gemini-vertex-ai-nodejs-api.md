@@ -11,7 +11,7 @@ tags:
 - Gemini
 cover: "/images/gemini-vertex-ai-nodejs-api/01gemini-vertex-ai-nodejs-api.jpg"
 pagetitle: "How to create a text summarizer API using Gemini on Vertex AI with Node.js a step-by-step guide [Part 2]"
-description: "Learn how to create a simple summarizer with Gemini API on Vertex AI with Node.js that runs on the CLI."
+description: "Learn how to build a text summarizer API with Gemini on Vertex AI, Node.js, and Express.js that scrapes and summarizes content from any URL."
 keywords: Gemini, Gemini api, vertex ai, gemini node.js, vertex ai nodejs, vertex ai node.js, google gemini, gemini pro nodejs
 ---
 Gemini by Google is a powerful LLM. In this tutorial, you will use the Gemini Pro 1.0 version to summarize text from a URL. In the previous [part](https://geshan.com.np/blog/2024/02/gemini-vertex-ai-nodejs/) you learned how to set up a GCP project, try out the prompt on Vertex AI Studio and then try the code on the CLI. In this part, you will refactor and convert that code to take in a URL, scrape its content, and use it to create the summary. Let's get going!
