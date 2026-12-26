@@ -34,16 +34,92 @@ function cleanText(value) {
     .trim();
 }
 
+function findTagEnd(html, startIndex) {
+  let quote = null;
+  for (let i = startIndex; i < html.length; i++) {
+    const ch = html[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === ">") {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function findClosingTagEnd(lowerHtml, tagName, fromIndex) {
+  const needle = `</${tagName}`;
+  let idx = lowerHtml.indexOf(needle, fromIndex);
+  while (idx !== -1) {
+    const afterName = idx + needle.length;
+    const nextChar = lowerHtml[afterName];
+    if (
+      nextChar === ">" ||
+      nextChar === "/" ||
+      nextChar === " " ||
+      nextChar === "\t" ||
+      nextChar === "\n" ||
+      nextChar === "\r" ||
+      nextChar === "\f"
+    ) {
+      const closeGt = lowerHtml.indexOf(">", afterName);
+      return closeGt === -1 ? lowerHtml.length : closeGt + 1;
+    }
+    idx = lowerHtml.indexOf(needle, afterName);
+  }
+  return lowerHtml.length;
+}
+
 function stripHtmlForWordCount(html) {
   if (!html || typeof html !== "string") return "";
-  return decodeHtmlEntities(
-    html
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-      .replace(/<[^>]+>/g, " ")
-  )
-    .replace(/\s+/g, " ")
-    .trim();
+  const lower = html.toLowerCase();
+  let out = "";
+  let i = 0;
+
+  while (i < html.length) {
+    const lt = html.indexOf("<", i);
+    if (lt === -1) {
+      out += html.slice(i);
+      break;
+    }
+    if (lt > i) {
+      out += html.slice(i, lt);
+    }
+
+    if (lower.startsWith("<!--", lt)) {
+      const commentEnd = lower.indexOf("-->", lt + 4);
+      out += " ";
+      i = commentEnd === -1 ? html.length : commentEnd + 3;
+      continue;
+    }
+
+    const tagEnd = findTagEnd(html, lt + 1);
+    if (tagEnd === -1) {
+      out += html.slice(lt);
+      break;
+    }
+
+    const nameStart = lt + 1;
+    let nameEnd = nameStart;
+    while (nameEnd < tagEnd && /[a-z0-9-]/i.test(lower[nameEnd])) {
+      nameEnd++;
+    }
+    const tagName = lower.slice(nameStart, nameEnd);
+    out += " ";
+
+    if (
+      (tagName === "script" || tagName === "style") &&
+      (nameEnd === tagEnd || /[\s/>]/.test(lower[nameEnd]))
+    ) {
+      i = findClosingTagEnd(lower, tagName, tagEnd + 1);
+    } else {
+      i = tagEnd + 1;
+    }
+  }
+
+  return decodeHtmlEntities(out).replace(/\s+/g, " ").trim();
 }
 
 function toIsoDateString(value) {

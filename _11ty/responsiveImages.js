@@ -117,6 +117,92 @@ function escapeHtmlAttr(value) {
     .replace(/>/g, "&gt;");
 }
 
+function findTagEnd(html, startIndex) {
+  let quote = null;
+  for (let i = startIndex; i < html.length; i++) {
+    const ch = html[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === ">") {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function findClosingTagEnd(lowerHtml, tagName, fromIndex) {
+  const needle = `</${tagName}`;
+  let idx = lowerHtml.indexOf(needle, fromIndex);
+  while (idx !== -1) {
+    const afterName = idx + needle.length;
+    const nextChar = lowerHtml[afterName];
+    if (
+      nextChar === ">" ||
+      nextChar === "/" ||
+      nextChar === " " ||
+      nextChar === "\t" ||
+      nextChar === "\n" ||
+      nextChar === "\r" ||
+      nextChar === "\f"
+    ) {
+      const closeGt = lowerHtml.indexOf(">", afterName);
+      return closeGt === -1 ? lowerHtml.length : closeGt + 1;
+    }
+    idx = lowerHtml.indexOf(needle, afterName);
+  }
+  return lowerHtml.length;
+}
+
+function findContentImgTags(region) {
+  const lower = region.toLowerCase();
+  const matches = [];
+  let i = 0;
+
+  while (i < region.length) {
+    const lt = region.indexOf("<", i);
+    if (lt === -1) break;
+
+    if (lower.startsWith("<!--", lt)) {
+      const commentEnd = lower.indexOf("-->", lt + 4);
+      i = commentEnd === -1 ? region.length : commentEnd + 3;
+      continue;
+    }
+
+    const tagEnd = findTagEnd(region, lt + 1);
+    if (tagEnd === -1) break;
+
+    const nameStart = lt + 1;
+    let nameEnd = nameStart;
+    while (nameEnd < tagEnd && /[a-z0-9-]/i.test(lower[nameEnd])) {
+      nameEnd++;
+    }
+    const tagName = lower.slice(nameStart, nameEnd);
+    const hasWordBoundary = nameEnd === tagEnd || /[\s/>]/.test(lower[nameEnd]);
+
+    if (
+      hasWordBoundary &&
+      (tagName === "picture" || tagName === "script" || tagName === "style")
+    ) {
+      i = findClosingTagEnd(lower, tagName, tagEnd + 1);
+      continue;
+    }
+
+    if (hasWordBoundary && tagName === "img") {
+      matches.push({
+        tag: region.slice(lt, tagEnd + 1),
+        index: lt,
+        end: tagEnd + 1,
+      });
+    }
+
+    i = tagEnd + 1;
+  }
+
+  return matches;
+}
+
 async function responsiveImagesTransform(content, outputPath) {
   if (!isEligibleOutputPath(outputPath)) {
     return content;
@@ -132,19 +218,7 @@ async function responsiveImagesTransform(content, outputPath) {
   const region = content.slice(startIdx + START_MARKER.length, endIdx);
   const after = content.slice(endIdx);
 
-  const tokenRegex =
-    /<!--[\s\S]*?-->|<picture\b[\s\S]*?<\/picture>|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|(<img\b(?:[^>"']|"[^"]*"|'[^']*')*>)/gi;
-  const matches = [];
-  let m;
-  while ((m = tokenRegex.exec(region)) !== null) {
-    if (m[1]) {
-      matches.push({
-        tag: m[1],
-        index: m.index,
-        end: m.index + m[1].length,
-      });
-    }
-  }
+  const matches = findContentImgTags(region);
 
   if (matches.length === 0) {
     return content;

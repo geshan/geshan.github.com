@@ -447,6 +447,22 @@ function verifyPre2026Post(html, relPath) {
   }
 }
 
+const SITE_ORIGIN = "https://geshan.com.np";
+
+function hasUrlWithOrigin(text, expectedOrigin) {
+  const candidates = text.match(/https?:\/\/[^\s<>)"']+/g) || [];
+  for (const raw of candidates) {
+    try {
+      if (new URL(raw).origin === expectedOrigin) {
+        return true;
+      }
+    } catch {
+      // ignore non-URL tokens
+    }
+  }
+  return false;
+}
+
 function verifyArtifacts(totalPostCount) {
   // Ensure ignored dirs were never emitted into _site
   for (const forbidden of [".agents", ".cache", "scripts", "tests"]) {
@@ -463,7 +479,7 @@ function verifyArtifacts(totalPostCount) {
     const llms = fs.readFileSync(llmsPath, "utf8");
     if (llms.trim().length < 200) fail("[artifact] _site/llms.txt is unexpectedly short");
     if (!llms.includes("18+ years")) fail("[artifact] _site/llms.txt missing aligned '18+ years' text");
-    if (!llms.includes("https://geshan.com.np/")) fail("[artifact] _site/llms.txt missing site URL");
+    if (!hasUrlWithOrigin(llms, SITE_ORIGIN)) fail("[artifact] _site/llms.txt missing site URL");
     if (/\{\{|\{%/.test(llms)) fail("[artifact] _site/llms.txt contains unrendered template tags");
     if (llms.includes("\r")) fail("[artifact] _site/llms.txt contains raw CR (\\r) characters");
   }
@@ -487,7 +503,21 @@ function verifyArtifacts(totalPostCount) {
     fail("[artifact] Missing _site/sitemap.xml");
   } else {
     const sitemap = fs.readFileSync(sitemapPath, "utf8");
-    if (!sitemap.includes("<urlset") || !sitemap.includes("https://geshan.com.np/")) {
+    const locMatches = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
+    let validLocCount = 0;
+    for (const match of locMatches) {
+      const loc = match[1].trim();
+      try {
+        if (new URL(loc).origin === SITE_ORIGIN) {
+          validLocCount++;
+        } else {
+          fail(`[artifact] _site/sitemap.xml unexpected origin in <loc>: ${loc}`);
+        }
+      } catch {
+        fail(`[artifact] _site/sitemap.xml invalid URL in <loc>: ${loc}`);
+      }
+    }
+    if (!sitemap.includes("<urlset") || validLocCount === 0) {
       fail("[artifact] _site/sitemap.xml invalid content");
     }
   }
