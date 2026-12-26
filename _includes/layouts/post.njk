@@ -3,48 +3,7 @@ layout: layouts/base.njk
 templateClass: tmpl-post
 ---
 
-{% set coverImage %}{{ cover or metadata.defaultCoverImage }}{% endset %} {% set logoUrl %}{{
-"images/favicons/favicon-32x32.png" | url | absoluteUrl(metadata.url) }}{% endset %} {% set
-absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "{{ title }}",
-    "image": "{{ coverImage | url | absoluteUrl(metadata.url) }}",
-    "editor": "{{ metadata.author.name }}",
-    "genre": "{{ tags[1] }}",
-    "keywords": "{{ renderData.keywords or keywords or metadata.keywords }}",
-    "url": "{{ absolutePostUrl }}",
-    "datePublished": "{{ date | htmlDateString }}",
-    "dateCreated": "{{ date | htmlDateString }}",
-    "dateModified": "{{ (lastModified or date) | htmlDateString }}",
-    "description": "{{ renderData.description or description or metadata.description }}",
-    "articleBody": "{{ content | stripTags }}",
-    "author": {
-      "@type": "Person",
-      "name": "{{ metadata.author.name }}",
-      "url": "https://geshan.com.np/about/",
-      "jobTitle": "Technical Lead",
-      "sameAs": [
-        "https://github.com/geshan",
-        "https://linkedin.com/in/geshan",
-        "https://twitter.com/geshan",
-        "https://bsky.app/profile/geshan.com.np",
-        "https://developers.google.com/community/experts/directory/profile/profile-geshan_manandhar",
-        "https://builder.aws.com/community/@geshan",
-        "https://stackoverflow.com/users/112849/geshan"
-      ]
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "{{ metadata.author.name }}",
-      "url": "https://geshan.com.np/about/",
-      "logo": { "@type": "ImageObject", "url": "{{ logoUrl }}" }
-    },
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ absolutePostUrl }}" }
-  }
-</script>
+{% set absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
 <div class="progress-bar"></div>
 <div class="max-w-6xl py-3 mx-auto grid-cols-12 grid px-4 md:px-0 mb-20">
   <div class="col-span-12">
@@ -62,6 +21,9 @@ absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
               <img
                 src="/images/favicons/favicon-32x32-pp.png"
                 alt="Geshan Manandhar"
+                width="40"
+                height="40"
+                decoding="async"
                 class="w-10 h-10 rounded-full object-cover shrink-0"
               />
               <!-- Author Name -->
@@ -86,7 +48,7 @@ absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
             aria-label="Share this post"
             onclick="toggleShareIcons(); ga('send', 'event', 'share', 'clickShareOnPost');"
           >
-            <img src="/images/shareIcon.svg" alt="Share this post" class="w-6 h-6">
+            <img src="/images/shareIcon.svg" alt="Share this post" width="24" height="24" decoding="async" class="w-6 h-6">
           </button>
         </div>
         <!-- Share Icons (Hidden by default) -->
@@ -97,7 +59,7 @@ absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
         </div>
       </header> 
    
-      <div class="entry-content clearfix font-body text-xl text-gray">{{ content | safe }}</div>
+      <div class="entry-content clearfix font-body text-xl text-gray"><!-- responsive-images:start -->{{ content | safe }}<!-- responsive-images:end --></div>
    <div
           class="flex items-center justify-between gap-3 md:gap-4 flex-wrap md:flex-nowrap py-2 border-y border-lightbg mt-4"
         >
@@ -107,6 +69,10 @@ absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
               <img
                 src="/images/favicons/favicon-32x32-pp.png"
                 alt="Geshan Manandhar"
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
                 class="w-10 h-10 rounded-full object-cover shrink-0"
               />
               <!-- Author Name -->
@@ -131,7 +97,7 @@ absolutePostUrl %}{{ page.url | url | absoluteUrl(metadata.url) }}{% endset %}
             aria-label="Share this post"
             onclick="toggleShareIconsBottom(); ga('send', 'event', 'share', 'clickShareOnPost');"
           >
-            <img src="/images/shareIcon.svg" alt="Share this post" class="w-6 h-6">
+            <img src="/images/shareIcon.svg" alt="Share this post" width="24" height="24" loading="lazy" decoding="async" class="w-6 h-6">
           </button>
         </div>
         <!-- Share Icons (Hidden by default) -->

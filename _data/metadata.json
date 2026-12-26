@@ -10,10 +10,28 @@
   },
   "author": {
     "name": "Geshan Manandhar",
-    "email": "geshan@gmail.com"
+    "email": "geshan@gmail.com",
+    "url": "https://geshan.com.np/about/",
+    "image": "/images/geshan.jpg",
+    "jobTitle": "Technical Lead",
+    "worksFor": {
+      "name": "ELMO Software",
+      "url": "https://elmosoftware.com.au"
+    },
+    "sameAs": [
+      "https://github.com/geshan",
+      "https://linkedin.com/in/geshan",
+      "https://twitter.com/geshan",
+      "https://bsky.app/profile/geshan.com.np",
+      "https://developers.google.com/community/experts/directory/profile/profile-geshan_manandhar",
+      "https://builder.aws.com/community/@geshan",
+      "https://stackoverflow.com/users/112849/geshan"
+    ]
   },
+  "logo": "/images/favicons/android-chrome-512x512.png",
+  "language": "en",
   "defaultCoverImage": "/images/generic/blog.jpg",
-  "disqusShortname" : "geshanblog",
+  "disqusShortname": "geshanblog",
   "gaId": "G-P3NXCVQEPE",
   "gtmId": "GTM-TWT2D9T"
 }

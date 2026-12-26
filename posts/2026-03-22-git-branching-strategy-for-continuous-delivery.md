@@ -49,7 +49,7 @@ When discussing version control workflows, it is impossible not to start with Gi
 
 In the Gitflow model, the `master` branch is reserved exclusively for code currently running in production. You never commit directly to `master`. Alongside it lives the `develop` branch, which serves as the integration branch for all new features. When you want to build a new feature, you branch off from `develop` to create a `feature/your-feature-name` branch. Once your work is done, you merge it back into `develop`. 
 
-<img class="center" src="/images/git-branching-strategy-for-continuous-delivery/02gitflow.jpg" title="The complexity of Gitflow as a Git branching model" alt="The complexity of Gitflow as a Git branching model" >
+<img class="center" src="/images/git-branching-strategy-for-continuous-delivery/02gitflow.jpg" title="The complexity of Gitflow as a Git branching model" alt="The complexity of Gitflow as a Git branching model" loading="lazy">
 
 The Image is taken from this [blog post](https://medium.com/@zaghdoudi.mohamed/the-secret-to-better-version-control-gitflow-explained-6cbb094780a4).
 
@@ -69,7 +69,7 @@ GitHub Flow is beautifully simple. Unlike Gitflow, it operates on the principle 
 
 When you want to work on a new feature or fix a bug, you create a descriptively named branch directly off of `master`. You write your code, commit your changes, and push the branch to the remote repository. Then, you open a Pull Request. The Pull Request is the heart of GitHub Flow. It is where code reviews happen, where automated tests are run by your Continuous Integration (CI) server, and where discussions about the architecture and logic take place. Once the code is reviewed and approved, it is merged into `master`.
 
-<img class="center" src="/images/git-branching-strategy-for-continuous-delivery/03github-flow.jpg" title="GitHub flow is simpler than GitFlow" alt="GitHub flow is simpler than GitFlow" >
+<img class="center" src="/images/git-branching-strategy-for-continuous-delivery/03github-flow.jpg" title="GitHub flow is simpler than GitFlow" alt="GitHub flow is simpler than GitFlow" loading="lazy">
 
 The image is taken from this [blog post](https://www.alexhyett.com/git-flow-github-flow/).
 
@@ -103,7 +103,7 @@ If GitHub Flow simplifies things by having only one long-lived branch, then Trun
 
 However, there is often a subtle confusion surrounding Trunk-based development. The confusion usually stems from whether it means having literally only one branch (`master` or "trunk") where everyone commits directly, or doing extremely small, short-lived feature branches that are merged multiple times a day. 
 
-<img class="center" src="/images/git-branching-strategy-for-continuous-delivery/04trunk-based-dev.jpg" title="Trunk-based development enables speed but has engineering team maturity as a requirement" alt="Trunk-based development enables speed but has engineering team maturity as a requirement" >
+<img class="center" src="/images/git-branching-strategy-for-continuous-delivery/04trunk-based-dev.jpg" title="Trunk-based development enables speed but has engineering team maturity as a requirement" alt="Trunk-based development enables speed but has engineering team maturity as a requirement" loading="lazy">
 
 The image is taken from [Trunk Based Development](https://trunkbaseddevelopment.com/) website.
 

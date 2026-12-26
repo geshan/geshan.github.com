@@ -5,27 +5,46 @@ on:
     branches:
       - source
       - staging
+  pull_request:
+    branches:
+      - source
+      - staging
   schedule:
     # everyday at 8 PM UTC
     - cron: '0 20 * * *'
+
+permissions:
+  contents: write
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Use Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
           node-version: '22.x'
+          cache: 'npm'
+      - name: Cache responsive images
+        uses: actions/cache@v4
+        with:
+          path: .cache/@11ty/img
+          key: eleventy-img-${{ runner.os }}-${{ hashFiles('images/**', '_11ty/responsiveImages.js') }}
+          restore-keys: |
+            eleventy-img-${{ runner.os }}-
       - run: npm ci
       - run: npm run build
         env:
           GA_API_ENDPOINT: ${{ secrets.GA_API_ENDPOINT }}
+      - name: Verify built HTML & JSON-LD
+        run: npm run verify:html
+      - name: Verify rendered pages in headless Chromium
+        run: npm run verify:browser
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v1.1.0
-        env:
-          PUBLISH_DIR: _site
-          PUBLISH_BRANCH: master
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GA_API_ENDPOINT: ${{ secrets.GA_API_ENDPOINT }}
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          publish_branch: master
