@@ -87,18 +87,20 @@ function isEligibleOutputPath(outputPath) {
 }
 
 function resolveLocalImagePath(src) {
+  const rootDir = path.resolve(process.cwd());
+  const rootPrefix = rootDir.endsWith(path.sep) ? rootDir : `${rootDir}${path.sep}`;
   const cleanSrc = src.split(/[?#]/)[0];
   const relativePath = cleanSrc.replace(/^\/+/, "");
-  const directPath = path.join(process.cwd(), relativePath);
-  if (fs.existsSync(directPath)) {
+  const directPath = path.resolve(rootDir, relativePath);
+  if (directPath.startsWith(rootPrefix) && fs.existsSync(directPath)) {
     return directPath;
   }
   try {
-    const decodedPath = path.join(
-      process.cwd(),
+    const decodedPath = path.resolve(
+      rootDir,
       decodeURIComponent(relativePath)
     );
-    if (fs.existsSync(decodedPath)) {
+    if (decodedPath.startsWith(rootPrefix) && fs.existsSync(decodedPath)) {
       return decodedPath;
     }
   } catch {
@@ -121,7 +123,7 @@ async function responsiveImagesTransform(content, outputPath) {
   }
 
   const startIdx = content.indexOf(START_MARKER);
-  const endIdx = content.indexOf(END_MARKER);
+  const endIdx = content.lastIndexOf(END_MARKER);
   if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
     return content;
   }
@@ -130,15 +132,18 @@ async function responsiveImagesTransform(content, outputPath) {
   const region = content.slice(startIdx + START_MARKER.length, endIdx);
   const after = content.slice(endIdx);
 
-  const imgRegex = /<img\b[^>]*>/gi;
+  const tokenRegex =
+    /<!--[\s\S]*?-->|<picture\b[\s\S]*?<\/picture>|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|(<img\b(?:[^>"']|"[^"]*"|'[^']*')*>)/gi;
   const matches = [];
   let m;
-  while ((m = imgRegex.exec(region)) !== null) {
-    matches.push({
-      tag: m[0],
-      index: m.index,
-      end: m.index + m[0].length,
-    });
+  while ((m = tokenRegex.exec(region)) !== null) {
+    if (m[1]) {
+      matches.push({
+        tag: m[1],
+        index: m.index,
+        end: m.index + m[1].length,
+      });
+    }
   }
 
   if (matches.length === 0) {
@@ -185,9 +190,11 @@ async function responsiveImagesTransform(content, outputPath) {
       continue;
     }
 
+    const formats =
+      ext === ".png" ? ["avif", "webp", "png"] : ["avif", "webp", "jpeg"];
     const metadata = await Image(localPath, {
       widths: [400, 768, "auto"],
-      formats: ["avif", "webp", "jpeg"],
+      formats,
       outputDir: IMAGE_CACHE_DIR,
       urlPath: IMAGE_URL_PATH,
       sharpAvifOptions: { quality: 50, effort: 4 },
@@ -195,7 +202,8 @@ async function responsiveImagesTransform(content, outputPath) {
       sharpJpegOptions: { quality: 82, mozjpeg: true },
     });
 
-    const fallbackList = metadata.jpeg || Object.values(metadata)[0];
+    const fallbackList =
+      metadata.png || metadata.jpeg || Object.values(metadata)[0];
     const largest = fallbackList[fallbackList.length - 1];
     const sizes = computeSizes(largest.width);
 
@@ -243,20 +251,29 @@ async function responsiveImagesTransform(content, outputPath) {
     // Ensure the fallback <img> carries natural (largest) intrinsic width & height
     // so CSS max-width:100% renders full natural width on desktop with zero CLS.
     if (largest && largest.width && largest.height) {
-      pictureHtml = pictureHtml.replace(/<img\b([^>]*)>/i, (imgMatch, imgAttrs) => {
-        let updated = imgAttrs;
-        if (/\bwidth="[^"]*"/i.test(updated)) {
-          updated = updated.replace(/\bwidth="[^"]*"/i, `width="${largest.width}"`);
-        } else {
-          updated += ` width="${largest.width}"`;
+      pictureHtml = pictureHtml.replace(
+        /<img\b((?:[^>"']|"[^"]*"|'[^']*')*)>/i,
+        (imgMatch, imgAttrs) => {
+          let updated = imgAttrs;
+          if (/(^|\s)width="[^"]*"/i.test(updated)) {
+            updated = updated.replace(
+              /(^|\s)width="[^"]*"/i,
+              `$1width="${largest.width}"`
+            );
+          } else {
+            updated += ` width="${largest.width}"`;
+          }
+          if (/(^|\s)height="[^"]*"/i.test(updated)) {
+            updated = updated.replace(
+              /(^|\s)height="[^"]*"/i,
+              `$1height="${largest.height}"`
+            );
+          } else {
+            updated += ` height="${largest.height}"`;
+          }
+          return `<img${updated}>`;
         }
-        if (/\bheight="[^"]*"/i.test(updated)) {
-          updated = updated.replace(/\bheight="[^"]*"/i, `height="${largest.height}"`);
-        } else {
-          updated += ` height="${largest.height}"`;
-        }
-        return `<img${updated}>`;
-      });
+      );
     }
 
     if (imgIndex === 0 && metadata.avif && metadata.avif.length > 0) {

@@ -643,8 +643,8 @@ test(1, "T1-F2-01", "F2", "Every 2026 post transforms body raster images into <p
       assert.ok(pic.img, `${siteFileToRoute(file)} <picture> missing fallback <img>`);
       assert.match(
         pic.img.src || "",
-        /^\/images\/optimized\/.+\.jpe?g$/,
-        `${siteFileToRoute(file)} fallback img src should point to /images/optimized/*.jpeg`
+        /^\/images\/optimized\/.+\.(?:jpe?g|png)$/,
+        `${siteFileToRoute(file)} fallback img src should point to /images/optimized/*.{jpeg,png}`
       );
     }
   }

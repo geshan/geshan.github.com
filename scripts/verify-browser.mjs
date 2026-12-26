@@ -63,8 +63,11 @@ function resolveChromiumExecutable() {
     const dirs = fs
       .readdirSync(browsersDir)
       .filter((d) => /^chromium-\d+$/.test(d))
-      .sort()
-      .reverse();
+      .sort(
+        (a, b) =>
+          parseInt(b.replace("chromium-", ""), 10) -
+          parseInt(a.replace("chromium-", ""), 10)
+      );
     for (const d of dirs) {
       for (const rel of [
         "chrome-linux/chrome",
@@ -404,11 +407,23 @@ async function verifyRouteOnViewport(browser, baseUrl, route, viewport) {
           );
         }
 
-        // Verify zero double-download of hero preload!
+        // Verify zero double-download of hero preload (exact URL + cross-width/format variants)!
         const heroFetchCount = optimizedRequests.get(heroPath) || 0;
-        if (heroFetchCount !== 1) {
+        const heroBase = path.basename(heroPath);
+        const heroHash = heroBase.replace(/-\d+\.[^.]+$/, "");
+        let heroVariantTotal = 0;
+        const heroVariantPaths = [];
+        if (heroHash && heroHash !== heroBase) {
+          for (const [reqPath, count] of optimizedRequests.entries()) {
+            if (path.basename(reqPath).startsWith(`${heroHash}-`)) {
+              heroVariantTotal += count;
+              heroVariantPaths.push(`${reqPath} (${count}x)`);
+            }
+          }
+        }
+        if (heroFetchCount !== 1 || heroVariantTotal !== 1) {
           failures.push(
-            `${label}: hero image "${heroPath}" was fetched ${heroFetchCount} time(s) (expected 1 — double-download or missed preload!)`
+            `${label}: hero image "${heroPath}" exact fetches=${heroFetchCount}, total "${heroHash}-*" variant fetches=${heroVariantTotal} [${heroVariantPaths.join(", ")}] (expected 1 — double-download or missed preload!)`
           );
         }
 

@@ -3,10 +3,14 @@ const { DateTime } = require("luxon");
 function decodeHtmlEntities(str) {
   if (!str || typeof str !== "string") return "";
   return str
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16))
-    )
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (full, hex) => {
+      const cp = parseInt(hex, 16);
+      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full;
+    })
+    .replace(/&#(\d+);/g, (full, dec) => {
+      const cp = parseInt(dec, 10);
+      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full;
+    })
     .replace(/&nbsp;/g, " ")
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
@@ -218,7 +222,7 @@ function buildJsonLd(context = {}) {
       about: { "@id": personId },
     });
   } else if (isAboutPage) {
-    const modifiedIso = toIsoDateString(lastModified || date);
+    const modifiedIso = toIsoDateString(lastModified) || toIsoDateString(date);
     const profileNode = {
       "@type": "ProfilePage",
       "@id": `${absoluteUrl}#profilepage`,
@@ -263,13 +267,10 @@ function buildJsonLd(context = {}) {
       1,
       plainText ? plainText.split(/\s+/).filter(Boolean).length : 0
     );
-    const readingMinutes =
-      helpers && typeof helpers.getReadingTime === "function" && content
-        ? Math.max(1, Number(helpers.getReadingTime(content)) || 1)
-        : Math.max(1, Math.ceil(wordCount / 250));
+    const readingMinutes = Math.max(1, Math.round(wordCount / 200));
 
     const datePublished = toIsoDateString(date);
-    const dateModified = toIsoDateString(lastModified || date);
+    const dateModified = toIsoDateString(lastModified) || datePublished;
     const coverImage = toAbsoluteUrl(
       cover || metadata.defaultCoverImage || "/images/generic/blog.jpg",
       siteUrl

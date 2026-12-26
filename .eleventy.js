@@ -296,7 +296,7 @@ module.exports = async function (eleventyConfig) {
       globIgnores: ["images/optimized/**"],
       runtimeCaching: [
         {
-          urlPattern: /^.*\.(html|jpg|png|gif|webp|avif|ico|svg|woff2|woff|eot|ttf|otf|ttc|json|css)$/,
+          urlPattern: /^.*\.(html|jpg|jpeg|png|gif|webp|avif|ico|svg|woff2|woff|eot|ttf|otf|ttc|json|css)$/,
           handler: `StaleWhileRevalidate`,
         },
         {
