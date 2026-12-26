@@ -1,5 +1,6 @@
 const { DateTime } = require("luxon");
 const fs = require("fs");
+const path = require("path");
 const pluginSyntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const pluginNavigation = require("@11ty/eleventy-navigation");
 const markdownIt = require("markdown-it");
@@ -7,9 +8,18 @@ const markdownItAnchor = require("markdown-it-anchor");
 const blogTools = require("eleventy-plugin-blog-tools");
 const workbox = require("workbox-build");
 const { execSync } = require("child_process");
+const {
+  IMAGE_CACHE_DIR,
+  IMAGE_URL_PATH,
+  DEFAULT_IMAGE_SIZES,
+  responsiveImagesPrePlugin,
+  responsiveImagesPostPlugin,
+} = require("./_11ty/responsiveImages");
+const { buildJsonLd } = require("./_11ty/jsonLd");
 
 module.exports = async function (eleventyConfig) {
   const { default: pluginRss } = await import("@11ty/eleventy-plugin-rss");
+  const { eleventyImageTransformPlugin } = await import("@11ty/eleventy-img");
   const htmlmin = await import("html-minifier");
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginNavigation);
@@ -190,7 +200,56 @@ module.exports = async function (eleventyConfig) {
     return uniquePosts.sort((a, b) => b.date - a.date).slice(0, 10);
   });
 
+  eleventyConfig.addFilter("jsonLd", buildJsonLd);
+
+  eleventyConfig.addFilter("normalizeWhitespace", (value) => {
+    return String(value || "")
+      .replace(/[\r\n\t]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  });
+
   eleventyConfig.addShortcode("excerptMore", require("./_custom/excerptMore"));
+
+  eleventyConfig.htmlTransformer.addPosthtmlPlugin(
+    "html",
+    responsiveImagesPrePlugin,
+    {
+      priority: 0,
+      name: "responsive-images-pre",
+    }
+  );
+
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    extensions: "html",
+    formats: ["avif", "webp", "auto"],
+    widths: [400, 768, "auto"],
+    urlPath: IMAGE_URL_PATH,
+    outputDir: IMAGE_CACHE_DIR,
+    failOnError: false,
+    transformOnRequest: process.env.ELEVENTY_RUN_MODE === "serve",
+    sharpAvifOptions: { quality: 50, effort: 4 },
+    sharpWebpOptions: { quality: 80 },
+    sharpJpegOptions: { quality: 82, mozjpeg: true },
+    htmlOptions: {
+      imgAttributes: {
+        loading: "lazy",
+        decoding: "async",
+        sizes: DEFAULT_IMAGE_SIZES,
+      },
+      pictureAttributes: {},
+      fallback: "largest",
+    },
+  });
+
+  eleventyConfig.htmlTransformer.addPosthtmlPlugin(
+    "html",
+    responsiveImagesPostPlugin,
+    {
+      priority: -2,
+      name: "responsive-images-post",
+    }
+  );
 
   eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {
@@ -254,6 +313,16 @@ module.exports = async function (eleventyConfig) {
   //PWA
 
   eleventyConfig.on("eleventy.after", async () => {
+    const cacheDir = path.resolve(IMAGE_CACHE_DIR);
+    const optimizedOutDir = path.resolve("_site/images/optimized");
+    if (fs.existsSync(cacheDir)) {
+      fs.mkdirSync(optimizedOutDir, { recursive: true });
+      fs.cpSync(cacheDir, optimizedOutDir, { recursive: true });
+    }
+
+    console.log("Building tailwind");
+    console.log(execSync("npm run build:tailwind").toString());
+
     // see https://developer.chrome.com/docs/workbox/reference/workbox-build/#type-GenerateSWOptions
     const options = {
       cacheId: "sw",
@@ -266,9 +335,10 @@ module.exports = async function (eleventyConfig) {
       globPatterns: [
         "**/*.{html,css,js,mjs,map,jpg,png,gif,webp,ico,svg,woff2,woff,eot,ttf,otf,ttc,json}",
       ],
+      globIgnores: ["images/optimized/**"],
       runtimeCaching: [
         {
-          urlPattern: /^.*\.(html|jpg|png|gif|webp|ico|svg|woff2|woff|eot|ttf|otf|ttc|json|css)$/,
+          urlPattern: /^.*\.(html|jpg|jpeg|png|gif|webp|avif|ico|svg|woff2|woff|eot|ttf|otf|ttc|json|css)$/,
           handler: `StaleWhileRevalidate`,
         },
         {
@@ -281,9 +351,6 @@ module.exports = async function (eleventyConfig) {
     const genSW = await workbox.generateSW(options);
     const size = (genSW.size / 1048576).toFixed(2);
     console.log(`${genSW.count} files will be precached, totaling ${size} MB.`);
-
-    console.log("Building tailwind");
-    console.log(execSync("npm run build:tailwind").toString());
   });
 
   eleventyConfig.addPassthroughCopy("images");

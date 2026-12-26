@@ -8,6 +8,9 @@
 /images/*
   cache-control: public,max-age=604800,immutable
 
+/images/optimized/*
+  cache-control: public,max-age=31536000,immutable
+
 /fonts/*
   cache-control: public,max-age=31536000,immutable
 

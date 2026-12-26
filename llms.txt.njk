@@ -1,6 +1,8 @@
 ---
 permalink: /llms.txt
 eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: ["posts", "latestPosts"]
 ---
 # {{ metadata.title | safe }}
 
@@ -14,7 +16,7 @@ This site provides full-content feeds and structured indexes for LLMs and AI sea
 ## Core Pages
 
 - [Home]({{ metadata.url }}): Latest posts, popular picks, side projects, and author overview.
-- [About Me]({{ '/about/' | url | absoluteUrl(metadata.url) }}): Author biography, 17+ years of software engineering experience, public speaking, Gen AI workshops, and side projects.
+- [About Me]({{ '/about/' | url | absoluteUrl(metadata.url) }}): Author biography, 18+ years of software engineering experience, public speaking, Gen AI workshops, and side projects.
 - [Blog Archives]({{ '/blog/archives/' | url | absoluteUrl(metadata.url) }}): Chronological archive of all blog posts since 2007.
 - [Newsletter](https://newsletter.geshan.com.np/): Subscribe to new software engineering and AI posts.
 
@@ -24,7 +26,7 @@ This site provides full-content feeds and structured indexes for LLMs and AI sea
 - [{{ post.title | safe }}]({{ post.url | url | absoluteUrl(metadata.url) }}){% endfor %}
 
 {% endif %}## Recent Posts
-{% for post in collections.latestPosts | head(25) %}{% set postUrl %}{{ post.url | url | absoluteUrl(metadata.url) }}{% endset %}{% set postDesc = (post.data.description or helpers.getMetaDescription(post.templateContent)) | replace("\n", " ") | trim %}
+{% for post in collections.latestPosts | head(25) %}{% set postUrl %}{{ post.url | url | absoluteUrl(metadata.url) }}{% endset %}{% set postDesc = (post.data.description or helpers.getMetaDescription(post.templateContent)) | normalizeWhitespace %}
 - [{{ post.data.title | safe }}]({{ postUrl }}){% if postDesc %}: {{ postDesc | safe }}{% endif %} ({{ post.date | htmlDateString }}){% endfor %}
 
 ## Optional

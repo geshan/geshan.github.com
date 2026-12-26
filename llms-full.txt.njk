@@ -1,6 +1,8 @@
 ---
 permalink: /llms-full.txt
 eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: ["posts", "latestPosts"]
 ---
 # {{ metadata.title | safe }} — Complete Post Index
 
@@ -9,5 +11,5 @@ eleventyExcludeFromCollections: true
 For a concise overview and curated popular/recent posts, see [llms.txt]({{ '/llms.txt' | url | absoluteUrl(metadata.url) }}).
 
 ## All Posts ({{ collections.latestPosts | length }})
-{% for post in collections.latestPosts %}{% set postUrl %}{{ post.url | url | absoluteUrl(metadata.url) }}{% endset %}{% set postDesc = (post.data.description or helpers.getMetaDescription(post.templateContent)) | replace("\n", " ") | trim %}
+{% for post in collections.latestPosts %}{% set postUrl %}{{ post.url | url | absoluteUrl(metadata.url) }}{% endset %}{% set postDesc = (post.data.description or helpers.getMetaDescription(post.templateContent)) | normalizeWhitespace %}
 - [{{ post.data.title | safe }}]({{ postUrl }}) ({{ post.date | htmlDateString }}){% if postDesc %}: {{ postDesc | safe }}{% endif %}{% endfor %}

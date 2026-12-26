@@ -12,7 +12,10 @@
     "build:tailwind": "npx @tailwindcss/cli -i style/tailwind.css -o _site/css/tw-007.css --minify",
     "build:eleventy": "ELEVENTY_PRODUCTION=true npx @11ty/eleventy",
     "dev": "eleventy --serve --incremental",
-    "build": "NODE_ENV=production npm-run-all clean build:eleventy"
+    "build": "NODE_ENV=production npm-run-all clean build:eleventy",
+    "verify:html": "node scripts/verify-html.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "verify": "npm run verify:html && npm run verify:browser"
   },
   "repository": {
     "type": "git",
@@ -30,6 +33,7 @@
   "homepage": "https://github.com/11ty/eleventy-base-blog#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
@@ -42,6 +46,7 @@
     "markdown-it": "^15.0.3",
     "markdown-it-anchor": "^10.1.0",
     "npm-run-all": "^4.1.5",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.1",
     "rimraf": "^6.1.4",
     "tailwindcss": "^4.3.5",

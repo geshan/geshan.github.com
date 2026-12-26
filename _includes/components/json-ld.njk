@@ -1,0 +1,19 @@
+{%- set jsonLdOutput = {
+  page: page,
+  metadata: metadata,
+  title: title,
+  pagetitle: pagetitle,
+  description: description,
+  renderData: renderData,
+  date: date,
+  lastModified: lastModified,
+  cover: cover,
+  tags: tags,
+  keywords: keywords,
+  templateClass: templateClass,
+  content: content,
+  helpers: helpers
+} | jsonLd -%}
+{%- if jsonLdOutput %}
+<script type="application/ld+json">{{ jsonLdOutput | safe }}</script>
+{%- endif -%}
