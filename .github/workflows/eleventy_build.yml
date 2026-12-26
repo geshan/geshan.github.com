@@ -30,7 +30,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/@11ty/img
-          key: eleventy-img-${{ runner.os }}-${{ hashFiles('images/**', '_11ty/responsiveImages.js') }}
+          key: eleventy-img-${{ runner.os }}-${{ hashFiles('images/**', '_11ty/responsiveImages.js', '.eleventy.js') }}
           restore-keys: |
             eleventy-img-${{ runner.os }}-
       - run: npm ci

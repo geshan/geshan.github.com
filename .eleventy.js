@@ -9,13 +9,17 @@ const blogTools = require("eleventy-plugin-blog-tools");
 const workbox = require("workbox-build");
 const { execSync } = require("child_process");
 const {
-  responsiveImagesTransform,
   IMAGE_CACHE_DIR,
+  IMAGE_URL_PATH,
+  DEFAULT_IMAGE_SIZES,
+  responsiveImagesPrePlugin,
+  responsiveImagesPostPlugin,
 } = require("./_11ty/responsiveImages");
 const { buildJsonLd } = require("./_11ty/jsonLd");
 
 module.exports = async function (eleventyConfig) {
   const { default: pluginRss } = await import("@11ty/eleventy-plugin-rss");
+  const { eleventyImageTransformPlugin } = await import("@11ty/eleventy-img");
   const htmlmin = await import("html-minifier");
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginNavigation);
@@ -207,7 +211,45 @@ module.exports = async function (eleventyConfig) {
 
   eleventyConfig.addShortcode("excerptMore", require("./_custom/excerptMore"));
 
-  eleventyConfig.addTransform("responsiveImages", responsiveImagesTransform);
+  eleventyConfig.htmlTransformer.addPosthtmlPlugin(
+    "html",
+    responsiveImagesPrePlugin,
+    {
+      priority: 0,
+      name: "responsive-images-pre",
+    }
+  );
+
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    extensions: "html",
+    formats: ["avif", "webp", "auto"],
+    widths: [400, 768, "auto"],
+    urlPath: IMAGE_URL_PATH,
+    outputDir: IMAGE_CACHE_DIR,
+    failOnError: false,
+    transformOnRequest: process.env.ELEVENTY_RUN_MODE === "serve",
+    sharpAvifOptions: { quality: 50, effort: 4 },
+    sharpWebpOptions: { quality: 80 },
+    sharpJpegOptions: { quality: 82, mozjpeg: true },
+    htmlOptions: {
+      imgAttributes: {
+        loading: "lazy",
+        decoding: "async",
+        sizes: DEFAULT_IMAGE_SIZES,
+      },
+      pictureAttributes: {},
+      fallback: "largest",
+    },
+  });
+
+  eleventyConfig.htmlTransformer.addPosthtmlPlugin(
+    "html",
+    responsiveImagesPostPlugin,
+    {
+      priority: -2,
+      name: "responsive-images-post",
+    }
+  );
 
   eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {

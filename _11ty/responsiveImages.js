@@ -4,70 +4,19 @@ const path = require("path");
 const RESPONSIVE_IMAGE_MIN_YEAR = 2026;
 const IMAGE_CACHE_DIR = ".cache/@11ty/img";
 const IMAGE_URL_PATH = "/images/optimized/";
+const DEFAULT_IMAGE_SIZES =
+  "(min-width: 1152px) 1152px, (min-width: 768px) 100vw, calc(100vw - 2rem)";
 
-const START_MARKER = "<!-- responsive-images:start -->";
-const END_MARKER = "<!-- responsive-images:end -->";
+const SKIP_EXTENSIONS = new Set([".svg", ".gif", ".ico"]);
+const SERVE_IMAGE_PREFIX = "/.11ty/image/";
 
-const SKIP_EXTENSIONS = new Set([".svg", ".gif"]);
-const STRIP_ATTRS = new Set([
-  "src",
-  "srcset",
-  "sizes",
-  "width",
-  "height",
-  "loading",
-  "decoding",
-  "fetchpriority",
-]);
-
-let eleventyImagePromise;
-async function getEleventyImage() {
-  if (!eleventyImagePromise) {
-    eleventyImagePromise = import("@11ty/eleventy-img").then(
-      (mod) => mod.default || mod
-    );
-  }
-  return eleventyImagePromise;
-}
-
-function decodeBasicEntities(str) {
-  if (!str || typeof str !== "string") return "";
-  return str
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-
-function parseAttributes(tagStr) {
-  const attrs = {};
-  // Strip leading <img and trailing /?>
-  const inner = tagStr.replace(/^<img\b/i, "").replace(/\/?>$/, "");
-  const attrRegex =
-    /([a-zA-Z0-9_:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-  let match;
-  while ((match = attrRegex.exec(inner)) !== null) {
-    const name = match[1].toLowerCase();
-    const rawVal =
-      match[2] !== undefined
-        ? match[2]
-        : match[3] !== undefined
-        ? match[3]
-        : match[4] !== undefined
-        ? match[4]
-        : true;
-    attrs[name] =
-      typeof rawVal === "string" ? decodeBasicEntities(rawVal) : true;
-  }
-  return attrs;
+function hasOwn(obj, key) {
+  return Boolean(obj) && Object.prototype.hasOwnProperty.call(obj, key);
 }
 
 function computeSizes(naturalWidth) {
   const w = Number(naturalWidth);
-  if (!Number.isFinite(w) || w >= 1152) {
-    return "(min-width: 1152px) 1152px, (min-width: 768px) 100vw, calc(100vw - 2rem)";
-  }
+  if (!Number.isFinite(w) || w <= 0 || w >= 1152) return DEFAULT_IMAGE_SIZES;
   if (w >= 768) {
     return `(min-width: ${w}px) ${w}px, (min-width: 768px) 100vw, calc(100vw - 2rem)`;
   }
@@ -75,327 +24,383 @@ function computeSizes(naturalWidth) {
 }
 
 function isEligibleOutputPath(outputPath) {
-  if (!outputPath || !outputPath.endsWith(".html")) {
-    return false;
+  if (typeof outputPath !== "string" || !outputPath.endsWith(".html")) return false;
+  const segments = outputPath.replaceAll("\\", "/").split("/");
+  for (let i = 0; i < segments.length - 1; i++) {
+    const seg = segments[i + 1];
+    if (
+      segments[i] === "blog" &&
+      seg.length === 4 &&
+      [...seg].every((ch) => ch >= "0" && ch <= "9")
+    ) {
+      return Number(seg) >= RESPONSIVE_IMAGE_MIN_YEAR;
+    }
   }
-  const normalized = outputPath.replace(/\\/g, "/");
-  const match = /\/blog\/(\d{4})\//.exec(normalized);
-  if (!match) {
-    return false;
-  }
-  return Number(match[1]) >= RESPONSIVE_IMAGE_MIN_YEAR;
+  return false;
 }
 
-function resolveLocalImagePath(src) {
+function hasClass(node, className) {
+  const cls = hasOwn(node?.attrs, "class") ? node.attrs.class : "";
+  return typeof cls === "string" && cls.trim().split(/\s+/).includes(className);
+}
+
+function isRemoteOrDataUrl(src) {
+  if (src.startsWith("//")) return true;
+  try {
+    return Boolean(new URL(src).protocol);
+  } catch {
+    return false;
+  }
+}
+
+function stripQueryAndHash(src) {
+  const queryIdx = src.indexOf("?");
+  const hashIdx = src.indexOf("#");
+  let end = src.length;
+  if (queryIdx !== -1 && queryIdx < end) end = queryIdx;
+  if (hashIdx !== -1 && hashIdx < end) end = hashIdx;
+  return src.slice(0, end);
+}
+
+function getLocalImageExtension(cleanSrc) {
+  try {
+    return path.extname(new URL(cleanSrc, "https://local.invalid").pathname).toLowerCase();
+  } catch {
+    return path.extname(cleanSrc).toLowerCase();
+  }
+}
+
+function resolveLocalImagePath(cleanSrc, inputPath) {
   const rootDir = path.resolve(process.cwd());
   const rootPrefix = rootDir.endsWith(path.sep) ? rootDir : `${rootDir}${path.sep}`;
-  const cleanSrc = src.split(/[?#]/)[0];
-  const relativePath = cleanSrc.replace(/^\/+/, "");
-  const directPath = path.resolve(rootDir, relativePath);
-  if (directPath.startsWith(rootPrefix) && fs.existsSync(directPath)) {
-    return directPath;
+  const isRootRelative = cleanSrc.startsWith("/");
+  const baseDir = isRootRelative
+    ? rootDir
+    : path.resolve(rootDir, path.dirname(inputPath || "."));
+
+  let rawRelative = cleanSrc;
+  if (isRootRelative) {
+    let i = 0;
+    while (i < cleanSrc.length && cleanSrc[i] === "/") i += 1;
+    rawRelative = cleanSrc.slice(i);
   }
+
+  const candidates = [rawRelative];
   try {
-    const decodedPath = path.resolve(
-      rootDir,
-      decodeURIComponent(relativePath)
-    );
-    if (decodedPath.startsWith(rootPrefix) && fs.existsSync(decodedPath)) {
-      return decodedPath;
-    }
+    const decoded = decodeURIComponent(rawRelative);
+    if (decoded !== rawRelative) candidates.push(decoded);
   } catch {
     // ignore malformed URI encoding
+  }
+
+  for (const candidate of candidates) {
+    const resolved = path.resolve(baseDir, candidate);
+    if (resolved.startsWith(rootPrefix) && fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+      return resolved;
+    }
   }
   return null;
 }
 
-function escapeHtmlAttr(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+function responsiveImagesPrePlugin(context) {
+  const outputPath = context?.page?.outputPath || context?.outputPath || "";
+  const inputPath = context?.page?.inputPath || context?.inputPath || "";
+
+  if (!isEligibleOutputPath(outputPath)) {
+    return (tree) => {
+      tree.match({ tag: "img" }, (imgNode) => {
+        imgNode.attrs = imgNode.attrs || {};
+        imgNode.attrs["eleventy:ignore"] = "";
+        return imgNode;
+      });
+      return tree;
+    };
+  }
+
+  return (tree) => {
+    let imgIndex = 0;
+
+    function visit(nodes, inEntryContent, inPicture) {
+      if (!Array.isArray(nodes)) return;
+      for (const node of nodes) {
+        if (!node || typeof node !== "object") continue;
+        const nextInEntry =
+          inEntryContent || (node.tag === "div" && hasClass(node, "entry-content"));
+        const nextInPicture = inPicture || node.tag === "picture";
+
+        if (node.tag === "img") {
+          const attrs = (node.attrs = node.attrs || {});
+          const rawSrc =
+            hasOwn(attrs, "src") && typeof attrs.src === "string"
+              ? attrs.src.trim()
+              : "";
+
+          if (
+            !nextInEntry ||
+            nextInPicture ||
+            (hasOwn(attrs, "eleventy:ignore") && attrs["eleventy:ignore"] !== undefined) ||
+            (hasOwn(attrs, "data-echo") && attrs["data-echo"] !== undefined) ||
+            !rawSrc ||
+            isRemoteOrDataUrl(rawSrc)
+          ) {
+            attrs["eleventy:ignore"] = "";
+            continue;
+          }
+
+          const cleanSrc = stripQueryAndHash(rawSrc);
+          if (SKIP_EXTENSIONS.has(getLocalImageExtension(cleanSrc))) {
+            attrs["eleventy:ignore"] = "";
+            continue;
+          }
+
+          const resolvedPath = resolveLocalImagePath(cleanSrc, inputPath);
+          if (!resolvedPath) {
+            console.warn(
+              `[responsiveImages] Missing local image "${rawSrc}" in ${outputPath}; leaving original <img> untouched.`
+            );
+            attrs["eleventy:ignore"] = "";
+            continue;
+          }
+
+          if (SKIP_EXTENSIONS.has(path.extname(resolvedPath).toLowerCase())) {
+            attrs["eleventy:ignore"] = "";
+            continue;
+          }
+
+          let targetSrc = cleanSrc;
+          try {
+            decodeURIComponent(cleanSrc);
+          } catch {
+            const encodedSrc = cleanSrc.replaceAll("%", "%25");
+            let decodedMatches = false;
+            try {
+              const decoded = decodeURIComponent(encodedSrc);
+              decodedMatches = resolveLocalImagePath(decoded, inputPath) === resolvedPath;
+            } catch {
+              decodedMatches = false;
+            }
+            if (decodedMatches) {
+              targetSrc = encodedSrc;
+            } else {
+              console.warn(
+                `[responsiveImages] Malformed URI in local image "${rawSrc}" in ${outputPath}; leaving original <img> untouched.`
+              );
+              attrs["eleventy:ignore"] = "";
+              continue;
+            }
+          }
+
+          if (targetSrc !== attrs.src) attrs.src = targetSrc;
+          delete attrs.width;
+          delete attrs.height;
+          delete attrs.srcset;
+          delete attrs.sizes;
+          if (!hasOwn(attrs, "alt") || attrs.alt === undefined) attrs.alt = "";
+
+          if (imgIndex === 0) {
+            attrs.loading = "eager";
+            attrs.fetchpriority = "high";
+            attrs.decoding = "async";
+          } else {
+            attrs.loading = "lazy";
+            attrs.decoding = "async";
+            delete attrs.fetchpriority;
+          }
+          imgIndex += 1;
+        }
+
+        if (Array.isArray(node.content)) visit(node.content, nextInEntry, nextInPicture);
+      }
+    }
+
+    visit(tree, false, false);
+    return tree;
+  };
 }
 
-function findTagEnd(html, startIndex) {
-  let quote = null;
-  for (let i = startIndex; i < html.length; i++) {
-    const ch = html[i];
-    if (quote) {
-      if (ch === quote) quote = null;
-    } else if (ch === '"' || ch === "'") {
-      quote = ch;
-    } else if (ch === ">") {
-      return i;
+function isPositiveDigits(str) {
+  if (str.length === 0) return false;
+  let hasNonZero = false;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch < "0" || ch > "9") return false;
+    if (ch !== "0") hasNonZero = true;
+  }
+  return hasNonZero;
+}
+
+function srcsetHasWidthDescriptor(srcset) {
+  if (typeof srcset !== "string" || !srcset.trim()) return false;
+  for (const candidate of srcset.split(",")) {
+    const parts = candidate.trim().split(/\s+/);
+    if (parts.length >= 2) {
+      const descriptor = parts[parts.length - 1];
+      if (descriptor.endsWith("w") && isPositiveDigits(descriptor.slice(0, -1))) {
+        return true;
+      }
     }
   }
-  return -1;
+  return false;
 }
 
-function findClosingTagEnd(lowerHtml, tagName, fromIndex) {
-  const needle = `</${tagName}`;
-  let idx = lowerHtml.indexOf(needle, fromIndex);
-  while (idx !== -1) {
-    const afterName = idx + needle.length;
-    const nextChar = lowerHtml[afterName];
-    if (
-      nextChar === ">" ||
-      nextChar === "/" ||
-      nextChar === " " ||
-      nextChar === "\t" ||
-      nextChar === "\n" ||
-      nextChar === "\r" ||
-      nextChar === "\f"
-    ) {
-      const closeGt = lowerHtml.indexOf(">", afterName);
-      return closeGt === -1 ? lowerHtml.length : closeGt + 1;
+function hasImagePreloadLink(nodes) {
+  if (!Array.isArray(nodes)) return false;
+  for (const node of nodes) {
+    if (!node || typeof node !== "object") continue;
+    if (node.tag === "link" && node.attrs) {
+      const relTokens =
+        hasOwn(node.attrs, "rel") && typeof node.attrs.rel === "string"
+          ? node.attrs.rel.trim().toLowerCase().split(/\s+/)
+          : [];
+      const asVal =
+        hasOwn(node.attrs, "as") && typeof node.attrs.as === "string"
+          ? node.attrs.as.trim().toLowerCase()
+          : "";
+      if (relTokens.includes("preload") && asVal === "image") {
+        return true;
+      }
     }
-    idx = lowerHtml.indexOf(needle, afterName);
+    if (Array.isArray(node.content) && hasImagePreloadLink(node.content)) {
+      return true;
+    }
   }
-  return lowerHtml.length;
+  return false;
 }
 
-function findContentImgTags(region) {
-  const lower = region.toLowerCase();
-  const matches = [];
-  let i = 0;
+function responsiveImagesPostPlugin(context) {
+  const outputPath = context?.page?.outputPath || context?.outputPath || "";
+  if (!isEligibleOutputPath(outputPath)) {
+    return (tree) => tree;
+  }
 
-  while (i < region.length) {
-    const lt = region.indexOf("<", i);
-    if (lt === -1) break;
+  return (tree) => {
+    let seenHeroPicture = false;
+    let heroPreloadNode = null;
+    const prioritizedUntransformedImgs = [];
 
-    if (lower.startsWith("<!--", lt)) {
-      const commentEnd = lower.indexOf("-->", lt + 4);
-      i = commentEnd === -1 ? region.length : commentEnd + 3;
-      continue;
+    function visit(nodes, inEntryContent, inPicture) {
+      if (!Array.isArray(nodes)) return;
+      for (const node of nodes) {
+        if (!node || typeof node !== "object") continue;
+        const nextInEntry =
+          inEntryContent || (node.tag === "div" && hasClass(node, "entry-content"));
+        const nextInPicture = inPicture || node.tag === "picture";
+
+        if (nextInEntry && !nextInPicture && node.tag === "img" && node.attrs) {
+          const hasFetchPriority =
+            hasOwn(node.attrs, "fetchpriority") && node.attrs.fetchpriority !== undefined;
+          const isEager =
+            hasOwn(node.attrs, "loading") &&
+            typeof node.attrs.loading === "string" &&
+            node.attrs.loading.trim().toLowerCase() === "eager";
+          if (hasFetchPriority || isEager) {
+            prioritizedUntransformedImgs.push(node);
+          }
+        }
+
+        if (nextInEntry && node.tag === "picture" && Array.isArray(node.content)) {
+          const imgNode = node.content.find(
+            (child) => child && typeof child === "object" && child.tag === "img"
+          );
+          const imgSrc = typeof imgNode?.attrs?.src === "string" ? imgNode.attrs.src : "";
+          const isTransformed =
+            imgSrc.startsWith(IMAGE_URL_PATH) || imgSrc.startsWith(SERVE_IMAGE_PREFIX);
+
+          if (isTransformed) {
+            const sourceNodes = node.content.filter(
+              (child) => child && typeof child === "object" && child.tag === "source"
+            );
+
+            const naturalWidth = Number(imgNode.attrs.width);
+            if (Number.isFinite(naturalWidth) && naturalWidth > 0 && naturalWidth < 1152) {
+              const cappedSizes = computeSizes(naturalWidth);
+              for (const source of sourceNodes) {
+                if (source.attrs && (source.attrs.sizes || source.attrs.srcset)) {
+                  source.attrs.sizes = cappedSizes;
+                }
+              }
+              if (imgNode.attrs.sizes || imgNode.attrs.srcset) {
+                imgNode.attrs.sizes = cappedSizes;
+              }
+            }
+
+            if (!seenHeroPicture) {
+              seenHeroPicture = true;
+              if (imgNode.attrs.fetchpriority !== "high") {
+                for (const untransformedImg of prioritizedUntransformedImgs) {
+                  delete untransformedImg.attrs.fetchpriority;
+                  untransformedImg.attrs.loading = "lazy";
+                }
+                imgNode.attrs.loading = "eager";
+                imgNode.attrs.fetchpriority = "high";
+              }
+              const avifSource = sourceNodes.find(
+                (source) =>
+                  source.attrs?.type === "image/avif" &&
+                  typeof source.attrs?.srcset === "string" &&
+                  source.attrs.srcset.length > 0
+              );
+              if (avifSource) {
+                const linkAttrs = {
+                  rel: "preload",
+                  as: "image",
+                  type: "image/avif",
+                  imagesrcset: avifSource.attrs.srcset,
+                };
+                if (
+                  avifSource.attrs.sizes &&
+                  srcsetHasWidthDescriptor(avifSource.attrs.srcset)
+                ) {
+                  linkAttrs.imagesizes = avifSource.attrs.sizes;
+                }
+                linkAttrs.fetchpriority = "high";
+                heroPreloadNode = { tag: "link", attrs: linkAttrs };
+              }
+            }
+            continue;
+          }
+        }
+
+        if (Array.isArray(node.content)) visit(node.content, nextInEntry, nextInPicture);
+      }
     }
 
-    const tagEnd = findTagEnd(region, lt + 1);
-    if (tagEnd === -1) break;
+    visit(tree, false, false);
 
-    const nameStart = lt + 1;
-    let nameEnd = nameStart;
-    while (nameEnd < tagEnd && /[a-z0-9-]/i.test(lower[nameEnd])) {
-      nameEnd++;
-    }
-    const tagName = lower.slice(nameStart, nameEnd);
-    const hasWordBoundary = nameEnd === tagEnd || /[\s/>]/.test(lower[nameEnd]);
-
-    if (
-      hasWordBoundary &&
-      (tagName === "picture" || tagName === "script" || tagName === "style")
-    ) {
-      i = findClosingTagEnd(lower, tagName, tagEnd + 1);
-      continue;
-    }
-
-    if (hasWordBoundary && tagName === "img") {
-      matches.push({
-        tag: region.slice(lt, tagEnd + 1),
-        index: lt,
-        end: tagEnd + 1,
+    if (heroPreloadNode) {
+      let injected = false;
+      tree.match({ tag: "head" }, (headNode) => {
+        if (!injected) {
+          const existingChildren = Array.isArray(headNode.content)
+            ? headNode.content
+            : headNode.content !== undefined
+              ? [headNode.content]
+              : [];
+          if (!hasImagePreloadLink(existingChildren)) {
+            if (Array.isArray(headNode.content)) {
+              headNode.content.push(heroPreloadNode);
+            } else if (headNode.content !== undefined) {
+              headNode.content = [headNode.content, heroPreloadNode];
+            } else {
+              headNode.content = [heroPreloadNode];
+            }
+          }
+          injected = true;
+        }
+        return headNode;
       });
     }
 
-    i = tagEnd + 1;
-  }
-
-  return matches;
-}
-
-async function responsiveImagesTransform(content, outputPath) {
-  if (!isEligibleOutputPath(outputPath)) {
-    return content;
-  }
-
-  const startIdx = content.indexOf(START_MARKER);
-  const endIdx = content.lastIndexOf(END_MARKER);
-  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
-    return content;
-  }
-
-  const before = content.slice(0, startIdx + START_MARKER.length);
-  const region = content.slice(startIdx + START_MARKER.length, endIdx);
-  const after = content.slice(endIdx);
-
-  const matches = findContentImgTags(region);
-
-  if (matches.length === 0) {
-    return content;
-  }
-
-  const Image = await getEleventyImage();
-  let imgIndex = 0;
-  let heroPreload = null;
-  let resultRegion = "";
-  let cursor = 0;
-
-  for (const item of matches) {
-    resultRegion += region.slice(cursor, item.index);
-    cursor = item.end;
-
-    const attrs = parseAttributes(item.tag);
-    const src = typeof attrs.src === "string" ? attrs.src.trim() : "";
-
-    // Defensive skips
-    if (
-      attrs["eleventy:ignore"] !== undefined ||
-      attrs["data-echo"] !== undefined ||
-      !src ||
-      /^data:/i.test(src) ||
-      /^(https?:)?\/\//i.test(src)
-    ) {
-      resultRegion += item.tag;
-      continue;
-    }
-
-    const ext = path.extname(src.split(/[?#]/)[0]).toLowerCase();
-    if (SKIP_EXTENSIONS.has(ext)) {
-      resultRegion += item.tag;
-      continue;
-    }
-
-    const localPath = resolveLocalImagePath(src);
-    if (!localPath) {
-      console.warn(
-        `[responsiveImages] Missing local image "${src}" in ${outputPath}; leaving original <img> untouched.`
-      );
-      resultRegion += item.tag;
-      continue;
-    }
-
-    const formats =
-      ext === ".png" ? ["avif", "webp", "png"] : ["avif", "webp", "jpeg"];
-    const metadata = await Image(localPath, {
-      widths: [400, 768, "auto"],
-      formats,
-      outputDir: IMAGE_CACHE_DIR,
-      urlPath: IMAGE_URL_PATH,
-      sharpAvifOptions: { quality: 50, effort: 4 },
-      sharpWebpOptions: { quality: 80 },
-      sharpJpegOptions: { quality: 82, mozjpeg: true },
-    });
-
-    const fallbackList =
-      metadata.png || metadata.jpeg || Object.values(metadata)[0];
-    const largest = fallbackList[fallbackList.length - 1];
-    const sizes = computeSizes(largest.width);
-
-    const imageAttributes = {
-      alt: typeof attrs.alt === "string" ? attrs.alt : "",
-      sizes,
-      decoding: "async",
-    };
-
-    if (typeof attrs.title === "string" && attrs.title.length > 0) {
-      imageAttributes.title = attrs.title;
-    }
-    if (typeof attrs.class === "string" && attrs.class.length > 0) {
-      imageAttributes.class = attrs.class;
-    }
-
-    // Preserve any other non-conflicting custom attributes (e.g., id, data-*)
-    for (const [key, val] of Object.entries(attrs)) {
-      if (
-        STRIP_ATTRS.has(key) ||
-        key === "alt" ||
-        key === "title" ||
-        key === "class"
-      ) {
-        continue;
-      }
-      if (typeof val === "string") {
-        imageAttributes[key] = val;
-      } else if (val === true) {
-        imageAttributes[key] = "";
-      }
-    }
-
-    if (imgIndex === 0) {
-      imageAttributes.loading = "eager";
-      imageAttributes.fetchpriority = "high";
-    } else {
-      imageAttributes.loading = "lazy";
-    }
-
-    let pictureHtml = Image.generateHTML(metadata, imageAttributes, {
-      whitespaceMode: "inline",
-    });
-
-    // Ensure the fallback <img> carries natural (largest) intrinsic width & height
-    // so CSS max-width:100% renders full natural width on desktop with zero CLS.
-    if (largest && largest.width && largest.height) {
-      pictureHtml = pictureHtml.replace(
-        /<img\b((?:[^>"']|"[^"]*"|'[^']*')*)>/i,
-        (imgMatch, imgAttrs) => {
-          let updated = imgAttrs;
-          if (/(^|\s)width="[^"]*"/i.test(updated)) {
-            updated = updated.replace(
-              /(^|\s)width="[^"]*"/i,
-              `$1width="${largest.width}"`
-            );
-          } else {
-            updated += ` width="${largest.width}"`;
-          }
-          if (/(^|\s)height="[^"]*"/i.test(updated)) {
-            updated = updated.replace(
-              /(^|\s)height="[^"]*"/i,
-              `$1height="${largest.height}"`
-            );
-          } else {
-            updated += ` height="${largest.height}"`;
-          }
-          return `<img${updated}>`;
-        }
-      );
-    }
-
-    if (imgIndex === 0 && metadata.avif && metadata.avif.length > 0) {
-      // Extract the exact srcset & sizes emitted in <source type="image/avif">
-      // so the <head> preload matches the <picture> source verbatim.
-      const avifSourceMatch = pictureHtml.match(
-        /<source\b[^>]*type="image\/avif"[^>]*>/i
-      );
-      let avifSrcset = metadata.avif.map((entry) => entry.srcset).join(", ");
-      let avifSizes = sizes;
-      if (avifSourceMatch) {
-        const parsedSource = parseAttributes(avifSourceMatch[0].replace(/^<source\b/i, "<img"));
-        if (typeof parsedSource.srcset === "string" && parsedSource.srcset) {
-          avifSrcset = parsedSource.srcset;
-        }
-        if (typeof parsedSource.sizes === "string" && parsedSource.sizes) {
-          avifSizes = parsedSource.sizes;
-        }
-      }
-      heroPreload = {
-        srcset: avifSrcset,
-        sizes: avifSizes,
-      };
-    }
-
-    resultRegion += pictureHtml;
-    imgIndex += 1;
-  }
-
-  resultRegion += region.slice(cursor);
-  let outputHtml = before + resultRegion + after;
-
-  if (heroPreload) {
-    const preloadLink = `<link rel="preload" as="image" imagesrcset="${escapeHtmlAttr(
-      heroPreload.srcset
-    )}" imagesizes="${escapeHtmlAttr(
-      heroPreload.sizes
-    )}" type="image/avif" fetchpriority="high">`;
-    outputHtml = outputHtml.replace(/<\/head>/i, `${preloadLink}</head>`);
-  }
-
-  return outputHtml;
+    return tree;
+  };
 }
 
 module.exports = {
-  responsiveImagesTransform,
   RESPONSIVE_IMAGE_MIN_YEAR,
   IMAGE_CACHE_DIR,
   IMAGE_URL_PATH,
+  DEFAULT_IMAGE_SIZES,
   computeSizes,
+  responsiveImagesPrePlugin,
+  responsiveImagesPostPlugin,
 };
