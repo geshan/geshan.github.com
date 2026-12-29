@@ -18,7 +18,7 @@
         <h3 class="text-xl font-normal text-gray mb-3 break-words font-ui">
           <a
             href="{{ post.url | url }}"
-            class="hover:text-darkAvocado transition-colors underline-offset-4 hover:underline"
+            class="hover:text-darkAvocado dark:hover:text-accent transition-colors underline-offset-4 hover:underline"
             >{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{%
             endif %}</a
           >
@@ -40,7 +40,7 @@
             {% for tag in post.data.tags | slice(0, 3) %}
             <a
               href="/blog/categories/{{ tag | slug }}/"
-              class="text-darkAvocado hover:text-avocado hover:underline text-xs uppercase"
+              class="text-darkAvocado hover:text-avocado dark:hover:text-blackText hover:underline text-xs uppercase"
             >
               {{ tag }}
             </a>
