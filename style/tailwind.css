@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import '../css/fonts.css';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-heading: 'Source Serif 4', Georgia, serif;
   --font-ui: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -12,6 +14,7 @@
   --color-darkAvocado: #517329;
   --color-secondaryAvocado: #f3f8ec;
   --color-quoteGray: #b8d892;
+  --color-accent: #2f855a;
 
   --color-textColor: #6a6c66;
   --color-blackText: #000000;
@@ -38,6 +41,13 @@
 }
 
 :root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #fafafa;
+  --color-text: #2d3748;
+  --color-primary: #1a202c;
+  --color-accent: #2f855a;
+  --img-filter: none;
   --darkAvocado: #517329;
   --lightAvocado: #f3f8ec;
   --textColor: #6a6c66;
@@ -48,10 +58,54 @@
   --lightbg: #f5f5f5;
 }
 
+html.dark {
+  color-scheme: dark;
+  --color-bg: #121212;
+  --color-surface: #181b17;
+  --color-text: #e2e8f0;
+  --color-primary: #f7fafc;
+  --color-accent: #48bb78;
+  --img-filter: brightness(0.85) contrast(1.1);
+  --color-avocado: #23301c;
+  --color-lightAvocado: #1a2216;
+  --color-secondaryAvocado: #1a2216;
+  --color-quoteGray: #2f4224;
+  --color-textColor: #cbd5e1;
+  --color-blackText: #f7fafc;
+  --color-neutralGray: #2d332b;
+  --color-lightGray: #a3b1c2;
+  --color-gray: #e2e8f0;
+  --color-alternateGray: #181b17;
+  --color-midgrey: #b0b8c4;
+  --color-lightbg: #1e221d;
+  --color-mildgrey: #a3b1c2;
+  --color-darkgrey: #a3b1c2;
+  --color-midblack: #c4b5fd;
+  --darkAvocado: #48bb78;
+  --lightAvocado: #1a2216;
+  --textColor: #cbd5e1;
+  --blackText: #f7fafc;
+  --lightGray: #a3b1c2;
+  --gray: #e2e8f0;
+  --midgrey: #b0b8c4;
+  --lightbg: #1e221d;
+}
+
 @layer base {
   html,
   body {
     font-family: initial;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  img {
+    filter: var(--img-filter);
+    transition: filter 0.3s ease;
   }
 
   h1,
@@ -606,6 +660,148 @@
   .home-hero h1 {
     min-height: 1.2em;
   }
+
+  .honest-takes-bg {
+    background: linear-gradient(115deg, #DEF6BC 0.02%, #F3F8EC 96.45%);
+  }
+}
+
+/* Dark theme element & component overrides */
+html.dark .honest-takes-bg {
+  background: linear-gradient(115deg, #172112 0.02%, #1d2619 96.45%);
+}
+
+html.dark .text-darkAvocado {
+  color: var(--color-accent);
+}
+
+html.dark div > div > article > div > p > a,
+html.dark div > div > article > div > ul > li > a,
+html.dark div > div > article > ul > li > a,
+html.dark div > div > article > div > ol > li > a,
+html.dark div > div > article > ul > ol > a,
+html.dark p > a {
+  color: var(--color-accent);
+}
+
+html.dark code,
+html.dark kbd,
+html.dark pre,
+html.dark samp {
+  background-color: #1e2428;
+  color: #e2e8f0;
+}
+
+html.dark blockquote > p {
+  color: #e2e8f0;
+}
+
+html.dark table,
+html.dark td,
+html.dark th {
+  border-color: var(--color-accent);
+  color: #e2e8f0;
+}
+
+html.dark table tr:nth-of-type(even) {
+  background-color: #1a1e18;
+}
+
+html.dark .entry-content table thead th {
+  background-color: #23301c;
+  color: #f7fafc;
+}
+
+html.dark div > details > summary,
+html.dark div > details > ul li a {
+  color: var(--color-accent);
+}
+
+html.dark code[class*='language-'],
+html.dark pre[class*='language-'] {
+  color: #e2e8f0;
+  text-shadow: none;
+}
+
+html.dark :not(pre) > code[class*='language-'],
+html.dark pre[class*='language-'] {
+  background: #1e222a;
+}
+
+html.dark .token.cdata,
+html.dark .token.comment,
+html.dark .token.doctype,
+html.dark .token.prolog {
+  color: #94a3b8;
+}
+
+html.dark .token.punctuation {
+  color: #cbd5e1;
+}
+
+html.dark .token.constant,
+html.dark .token.deleted,
+html.dark .token.property,
+html.dark .token.symbol,
+html.dark .token.tag {
+  color: #fca5a5;
+}
+
+html.dark .token.boolean,
+html.dark .token.number {
+  color: #c4b5fd;
+}
+
+html.dark .token.attr-name,
+html.dark .token.builtin,
+html.dark .token.char,
+html.dark .token.inserted,
+html.dark .token.selector,
+html.dark .token.string {
+  color: #86efac;
+}
+
+html.dark .language-css .token.string,
+html.dark .style .token.string,
+html.dark .token.entity,
+html.dark .token.operator,
+html.dark .token.url,
+html.dark .token.variable {
+  color: #93c5fd;
+}
+
+html.dark .token.atrule,
+html.dark .token.attr-value,
+html.dark .token.class-name,
+html.dark .token.function {
+  color: #7dd3fc;
+}
+
+html.dark .token.keyword {
+  color: #c4b5fd;
+}
+
+html.dark .token.important,
+html.dark .token.regex {
+  color: #fcd34d;
+}
+
+html.dark #carbonads {
+  background-color: #1e221d;
+  color: #e2e8f0;
+}
+
+html.dark .copy-code-button {
+  background-color: #2d333b;
+  border: 1px solid var(--color-accent);
+}
+
+html.dark .entry-content li::marker {
+  color: var(--color-accent);
+}
+
+html.dark .progress-bar {
+  background: linear-gradient(to right, var(--color-accent) var(--scroll), transparent 0);
 }
 
 /* Print Styles */

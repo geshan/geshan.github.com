@@ -17,7 +17,7 @@
             <div class="border-b border-neutralGray px-4 py-4 font-ui{% if loop.index % 2 == 0 %} bg-alternateGray{% endif %}">
               <h2 class="font-ui font-semibold text-xl md:text-2xl text-gray pt-3">
                 <a
-                  class="list-group-item{% if post.url == page.url %} active{% endif %} break-words font-ui hover:text-darkAvocado"
+                  class="list-group-item{% if post.url == page.url %} active{% endif %} break-words font-ui hover:text-darkAvocado dark:hover:text-accent"
                   href="{{ post.url | url }}"
                   title="{{ post.data.description }}"
                 >
@@ -42,7 +42,7 @@
         </div>
         <div class="w-full">
           <a
-            class="block rounded border-2 text-center font-semibold font-body text-gray hover:text-darkAvocado hover:border-darkAvocado py-3 text-xl border-gray-300 cursor-pointer px-4 w-full"
+            class="block rounded border-2 text-center font-semibold font-body text-gray hover:text-darkAvocado dark:hover:text-accent hover:border-darkAvocado dark:hover:border-accent py-3 text-xl border-gray-300 dark:border-neutralGray cursor-pointer px-4 w-full"
             href="/posts/1/"
             style="width: 100%"
           >
